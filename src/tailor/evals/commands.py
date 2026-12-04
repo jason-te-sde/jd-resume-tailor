@@ -36,6 +36,7 @@ from tailor.evals.pipeline import (
     tree_state,
     write_results,
 )
+from tailor.evals.pool import PoolError, build_pool, call_lines, unpool
 from tailor.evals.residual import (
     ResidualError,
     draw_sample,
@@ -286,6 +287,33 @@ def add_eval_parsers(eval_commands: Any) -> None:
         "--check",
         action="store_true",
         help="rescore the committed labels and compare (passes while no label is committed)",
+    )
+
+    pool = eval_commands.add_parser(
+        "pool",
+        help="pool several samples for one labelling, shuffled under opaque ids",
+        description=(
+            "Put the rows of the samples a spec names into one pool: rows identical in what a "
+            "labeller sees are one item, the items are shuffled with the spec's seed under ids "
+            "p-0001, ... and cut into chunks. Writes the pool and, separately, its map."
+        ),
+    )
+    pool.add_argument("--spec", type=Path, required=True, help="the pool spec, JSON")
+    pool.add_argument("--check", action="store_true", help=_DRAW_CHECK)
+
+    back = eval_commands.add_parser(
+        "unpool",
+        help="map the pool's labels and judgement calls back to each sample",
+        description=(
+            "Write each sample's label file and judgement-calls file, under the sample's own row "
+            "ids, from the pool's labels and judgement calls and its map."
+        ),
+    )
+    back.add_argument("--spec", type=Path, required=True, help="the pool spec, JSON")
+    back.add_argument(
+        "--check",
+        action="store_true",
+        help="map again and compare with the committed files (passes while no label is committed)",
     )
 
 
@@ -868,7 +896,77 @@ def run_judge(args: argparse.Namespace) -> int:
     return EXIT_FINDINGS if any(r["classes"] for r in results) else EXIT_OK
 
 
+# ---- eval pool, unpool -----------------------------------------------------------------------
+
+
+def _pool_inputs(spec: Path) -> tuple[dict[str, Any], dict[str, list[Any]]]:
+    """The spec and the rows of every sample it names, in the spec's order."""
+    document = _read_json(spec)
+    samples = {
+        name: _read_jsonl(Path(entry["sample"])) for name, entry in document["samples"].items()
+    }
+    return document, samples
+
+
+def _eval_pool(args: argparse.Namespace) -> int:
+    try:
+        spec, samples = _pool_inputs(args.spec)
+        items, mapping = build_pool(samples, seed=int(spec["seed"]), chunk=int(spec["chunk"]))
+        mapping = {**mapping, "spec": str(args.spec)}
+        pool, map_path = Path(spec["pool"]), Path(spec["map"])
+        if args.check:
+            problems = differences(str(pool), _read_jsonl(pool), items)
+            problems += differences(str(map_path), _read_json(map_path), mapping)
+            return _checked(problems, f"{pool} and {map_path} are the pool the spec gives")
+        pool.parent.mkdir(parents=True, exist_ok=True)
+        pool.write_text(_jsonl(items), encoding="utf-8")
+        map_path.write_text(json.dumps(mapping, indent=2) + "\n", encoding="utf-8")
+    except (*_ERRORS, PoolError, KeyError) as error:
+        return _fail(error)
+    print(
+        f"wrote {pool} ({len(items)} items from {mapping['rows']} rows of "
+        f"{len(samples)} samples, {mapping['chunks']} chunks of at most {mapping['chunk']}) "
+        f"and {map_path}"
+    )
+    return EXIT_OK
+
+
+def _eval_unpool(args: argparse.Namespace) -> int:
+    try:
+        spec = _read_json(args.spec)
+        labels_path, calls_path = Path(spec["labels"]), Path(spec["calls"])
+        if args.check and not labels_path.exists():
+            print(f"ok: no pool labels ({labels_path}), so there is nothing to map back")
+            return EXIT_OK
+        back = unpool(
+            _read_json(Path(spec["map"])),
+            _read_labels(labels_path),
+            calls=call_lines(calls_path.read_text(encoding="utf-8")),
+        )
+        problems: list[str] = []
+        for name, entry in spec["samples"].items():
+            labels_out, calls_out = Path(entry["labels"]), Path(entry["calls"])
+            if args.check:
+                problems += differences(
+                    str(labels_out), _read_jsonl(labels_out), back[name]["labels"]
+                )
+                if calls_out.read_text(encoding="utf-8") != back[name]["calls"]:
+                    problems.append(f"{calls_out} is not the calls the pool gives")
+                continue
+            labels_out.parent.mkdir(parents=True, exist_ok=True)
+            labels_out.write_text(_jsonl(back[name]["labels"]), encoding="utf-8")
+            calls_out.write_text(back[name]["calls"], encoding="utf-8")
+        if args.check:
+            return _checked(problems, "every sample's labels and calls are what the pool gives")
+    except (*_ERRORS, PoolError, KeyError) as error:
+        return _fail(error)
+    print(f"wrote the labels and judgement calls of {len(back)} samples")
+    return EXIT_OK
+
+
 _HANDLERS: Final = {
+    "pool": _eval_pool,
+    "unpool": _eval_unpool,
     "pipeline": _pipeline,
     "judge": _eval_judge,
     "judge-runs": _eval_judge_runs,
