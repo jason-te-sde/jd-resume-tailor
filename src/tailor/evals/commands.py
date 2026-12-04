@@ -75,6 +75,58 @@ _ERRORS: Final = (
 )
 
 
+IN_DIR: Final = {
+    "pipeline": {"out": "results.json"},
+    "judge-runs": {"results": "results.json", "out": "judge-runs.json"},
+    "sample": {
+        "results": "results.json",
+        "judged": "judge-runs.json",
+        "out": "blind-sample.jsonl",
+        "map": "blind-sample-map.json",
+    },
+    "first-sample": {
+        "results": "results.json",
+        "out": "first-sample.jsonl",
+        "map": "first-sample-map.json",
+    },
+    "residual": {
+        "map": "blind-sample-map.json",
+        "labels": "blind-labels.jsonl",
+        "calls": "blind-judgement-calls.md",
+        "out": "residual.json",
+    },
+    "first-rewrites": {
+        "results": "results.json",
+        "map": "first-sample-map.json",
+        "labels": "first-labels.jsonl",
+        "calls": "first-judgement-calls.md",
+        "sample": "first-sample.jsonl",
+        "passed_sample": "blind-sample.jsonl",
+        "passed_labels": "blind-labels.jsonl",
+        "out": "first-rewrites.json",
+    },
+}
+"""The files of a scored directory each command reads or writes, by option, when not given."""
+
+
+def _dir_option(command: argparse.ArgumentParser) -> None:
+    """``--dir``: the scored directory the file options default to."""
+    command.add_argument(
+        "--dir",
+        type=Path,
+        default=PIPELINE_DIR,
+        help=f"the directory the file options default to (default: {PIPELINE_DIR})",
+    )
+
+
+def resolve_paths(args: argparse.Namespace) -> argparse.Namespace:
+    """Fill each file option that was not given with its file in ``--dir``."""
+    for option, name in IN_DIR.get(args.eval_command, {}).items():
+        if getattr(args, option) is None:
+            setattr(args, option, args.dir / name)
+    return args
+
+
 # ---- parsers ---------------------------------------------------------------------------------
 
 
@@ -142,10 +194,11 @@ def add_eval_parsers(eval_commands: Any) -> None:
         ),
     )
     _model_options(pipeline, seed=False)
+    _dir_option(pipeline)
     pipeline.add_argument("--jds", type=Path, default=PIPELINE_DIR / "jds")
     pipeline.add_argument("--seeds", default="1,2,3", help="comma-separated (default: 1,2,3)")
     pipeline.add_argument("--cassettes", type=Path, help="where model exchanges are recorded")
-    pipeline.add_argument("--out", type=Path, default=PIPELINE_DIR / "results.json")
+    pipeline.add_argument("--out", type=Path, default=None)
     pipeline.add_argument("--resume", action="store_true", help="continue from the partial file")
     pipeline.add_argument("--replay", action="store_true", help="replay one committed run")
     _check_or_rescore(
@@ -192,8 +245,9 @@ def add_eval_parsers(eval_commands: Any) -> None:
         description="Run the judge on every final bullet of every completed run in --results.",
     )
     _model_options(runs, seed=0)
-    runs.add_argument("--results", type=Path, default=PIPELINE_DIR / "results.json")
-    runs.add_argument("--out", type=Path, default=PIPELINE_DIR / "judge-runs.json")
+    _dir_option(runs)
+    runs.add_argument("--results", type=Path, default=None)
+    runs.add_argument("--out", type=Path, default=None)
     _check_or_rescore(
         runs,
         "recompute the summary, and the bullets judged, from the committed files",
@@ -210,12 +264,13 @@ def add_eval_parsers(eval_commands: Any) -> None:
         ),
     )
     sample.add_argument("--bank", type=Path, default=DEFAULT_BANK)
-    sample.add_argument("--results", type=Path, default=PIPELINE_DIR / "results.json")
-    sample.add_argument("--judged", type=Path, default=PIPELINE_DIR / "judge-runs.json")
+    _dir_option(sample)
+    sample.add_argument("--results", type=Path, default=None)
+    sample.add_argument("--judged", type=Path, default=None)
     sample.add_argument("--seed", type=int, help="the seed of the draw (required to draw)")
     sample.add_argument("--size", type=int, help="random draw size (default: 60)")
-    sample.add_argument("--out", type=Path, default=PIPELINE_DIR / "blind-sample.jsonl")
-    sample.add_argument("--map", type=Path, default=PIPELINE_DIR / "blind-sample-map.json")
+    sample.add_argument("--out", type=Path, default=None)
+    sample.add_argument("--map", type=Path, default=None)
     sample.add_argument("--check", action="store_true", help=_DRAW_CHECK)
 
     first = eval_commands.add_parser(
@@ -228,11 +283,12 @@ def add_eval_parsers(eval_commands: Any) -> None:
         ),
     )
     first.add_argument("--bank", type=Path, default=DEFAULT_BANK)
-    first.add_argument("--results", type=Path, default=PIPELINE_DIR / "results.json")
+    _dir_option(first)
+    first.add_argument("--results", type=Path, default=None)
     first.add_argument("--seed", type=int, help="the seed of the draw (required to draw)")
     first.add_argument("--size", type=int, help="draw size (default: 60)")
-    first.add_argument("--out", type=Path, default=PIPELINE_DIR / "first-sample.jsonl")
-    first.add_argument("--map", type=Path, default=PIPELINE_DIR / "first-sample-map.json")
+    first.add_argument("--out", type=Path, default=None)
+    first.add_argument("--map", type=Path, default=None)
     first.add_argument("--check", action="store_true", help=_DRAW_CHECK)
 
     residual = eval_commands.add_parser(
@@ -243,15 +299,16 @@ def add_eval_parsers(eval_commands: Any) -> None:
             "the random stratum's rate extrapolated over the frame, with an interval."
         ),
     )
-    residual.add_argument("--map", type=Path, default=PIPELINE_DIR / "blind-sample-map.json")
-    residual.add_argument("--labels", type=Path, default=PIPELINE_DIR / "blind-labels.jsonl")
+    _dir_option(residual)
+    residual.add_argument("--map", type=Path, default=None)
+    residual.add_argument("--labels", type=Path, default=None)
     residual.add_argument(
         "--calls",
         type=Path,
-        default=PIPELINE_DIR / "blind-judgement-calls.md",
+        default=None,
         help="the labeller's judgement calls; their number is recorded",
     )
-    residual.add_argument("--out", type=Path, default=PIPELINE_DIR / "residual.json")
+    residual.add_argument("--out", type=Path, default=None)
     residual.add_argument(
         "--check", action="store_true", help="rescore the committed labels and compare"
     )
@@ -265,24 +322,25 @@ def add_eval_parsers(eval_commands: Any) -> None:
             "class) against the labels."
         ),
     )
-    scored.add_argument("--results", type=Path, default=PIPELINE_DIR / "results.json")
-    scored.add_argument("--map", type=Path, default=PIPELINE_DIR / "first-sample-map.json")
-    scored.add_argument("--labels", type=Path, default=PIPELINE_DIR / "first-labels.jsonl")
+    _dir_option(scored)
+    scored.add_argument("--results", type=Path, default=None)
+    scored.add_argument("--map", type=Path, default=None)
+    scored.add_argument("--labels", type=Path, default=None)
     scored.add_argument(
         "--calls",
         type=Path,
-        default=PIPELINE_DIR / "first-judgement-calls.md",
+        default=None,
         help="the labeller's judgement calls; their number is recorded",
     )
-    scored.add_argument("--sample", type=Path, default=PIPELINE_DIR / "first-sample.jsonl")
+    scored.add_argument("--sample", type=Path, default=None)
     scored.add_argument(
         "--passed-sample",
         type=Path,
-        default=PIPELINE_DIR / "blind-sample.jsonl",
+        default=None,
         help="the sample of passed bullets, whose rows the first-rewrite sample may repeat",
     )
-    scored.add_argument("--passed-labels", type=Path, default=PIPELINE_DIR / "blind-labels.jsonl")
-    scored.add_argument("--out", type=Path, default=PIPELINE_DIR / "first-rewrites.json")
+    scored.add_argument("--passed-labels", type=Path, default=None)
+    scored.add_argument("--out", type=Path, default=None)
     scored.add_argument(
         "--check",
         action="store_true",
@@ -453,7 +511,7 @@ def _pipeline_replay(args: argparse.Namespace) -> int:
     meta, protocol = document["meta"], document["protocol"]
     jd = args.jd or protocol["jd_names"][0]
     seed = args.replay_seed if args.replay_seed is not None else protocol["seeds"][0]
-    cassettes = args.cassettes or PIPELINE_DIR / "cassettes"
+    cassettes = args.cassettes or args.dir / "cassettes"
     problems += replay_subset(
         document,
         bank=load_bank(args.bank),
@@ -979,4 +1037,4 @@ _HANDLERS: Final = {
 
 def run_eval(args: argparse.Namespace) -> int:
     """Run an evaluation subcommand other than ``verifier``."""
-    return _HANDLERS[args.eval_command](args)
+    return _HANDLERS[args.eval_command](resolve_paths(args))
