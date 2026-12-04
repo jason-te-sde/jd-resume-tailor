@@ -143,3 +143,22 @@ def test_compare_writes_the_comparison_and_the_check_holds_it(
     (spec.parent / "comparison.json").write_text(json.dumps(written), encoding="utf-8")
     assert main(["eval", "compare", "--spec", str(spec), "--check"]) == 1
     assert "bullets_rewritten" in capsys.readouterr().err
+
+
+def test_a_scored_file_the_spec_implies_must_exist(
+    spec: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # A comparison that quietly left out a model's labelled rates would look complete.
+    (spec.parent / "base" / "residual.json").unlink()
+    assert main(["eval", "compare", "--spec", str(spec)]) == 2
+    assert "residual.json" in capsys.readouterr().err
+
+
+def test_an_agreement_the_spec_names_must_have_both_label_files(
+    spec: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    document = json.loads(spec.read_text(encoding="utf-8"))
+    document["agreement"]["passed"]["second"] = "base/missing-labels.jsonl"
+    spec.write_text(json.dumps(document), encoding="utf-8")
+    assert main(["eval", "compare", "--spec", str(spec)]) == 2
+    assert "missing-labels.jsonl" in capsys.readouterr().err

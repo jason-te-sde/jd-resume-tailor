@@ -1038,10 +1038,6 @@ def _eval_unpool(args: argparse.Namespace) -> int:
 # ---- eval compare ----------------------------------------------------------------------------
 
 
-def _optional_json(path: Path) -> Any:
-    return _read_json(path) if path.exists() else None
-
-
 def _eval_compare(args: argparse.Namespace) -> int:
     try:
         spec = _read_json(args.spec)
@@ -1052,14 +1048,13 @@ def _eval_compare(args: argparse.Namespace) -> int:
             price_key = model.get("price")
             entries[name] = model_entry(
                 _read_json(Path(model.get("results", base / "results.json"))),
-                _optional_json(Path(model.get("first_rewrites", base / "first-rewrites.json"))),
-                _optional_json(Path(model.get("residual", base / "residual.json"))),
+                _read_json(Path(model.get("first_rewrites", base / "first-rewrites.json"))),
+                _read_json(Path(model.get("residual", base / "residual.json"))),
                 prices["models"][price_key] if price_key is not None else None,
             )
         agreements = {
             name: agreement(_read_labels(Path(pair["first"])), _read_labels(Path(pair["second"])))
             for name, pair in spec.get("agreement", {}).items()
-            if Path(pair["first"]).exists() and Path(pair["second"]).exists()
         }
         document = build_comparison(
             entries,
