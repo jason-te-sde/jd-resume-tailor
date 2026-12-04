@@ -19,6 +19,7 @@ from typing import Any, Final
 
 from tailor.bank import Bank, BankError, load_bank
 from tailor.evals.citations import count_citations
+from tailor.evals.compare import CompareError, agreement, build_comparison, model_entry
 from tailor.evals.first import draw_first_sample, identical_rows, score_first
 from tailor.evals.judge import judge_rows, score_judged
 from tailor.evals.pipeline import (
@@ -373,6 +374,18 @@ def add_eval_parsers(eval_commands: Any) -> None:
         action="store_true",
         help="map again and compare with the committed files (passes while no label is committed)",
     )
+
+    compare = eval_commands.add_parser(
+        "compare",
+        help="the models side by side: quality and cost per resume, from the scored files",
+        description=(
+            "Build the comparison a spec describes: for each model, the scores of its results, "
+            "its labelled first rewrites and residual rate, and its cost per resume at list "
+            "prices; the agreement of two labellings of the same rows; and the total spend."
+        ),
+    )
+    compare.add_argument("--spec", type=Path, required=True, help="the comparison spec, JSON")
+    compare.add_argument("--check", action="store_true", help="build again and compare")
 
 
 # ---- shared ----------------------------------------------------------------------------------
@@ -1022,7 +1035,53 @@ def _eval_unpool(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+# ---- eval compare ----------------------------------------------------------------------------
+
+
+def _optional_json(path: Path) -> Any:
+    return _read_json(path) if path.exists() else None
+
+
+def _eval_compare(args: argparse.Namespace) -> int:
+    try:
+        spec = _read_json(args.spec)
+        prices = _read_json(Path(spec["prices"]))
+        entries: dict[str, Any] = {}
+        for name, model in spec["models"].items():
+            base = Path(model["dir"])
+            price_key = model.get("price")
+            entries[name] = model_entry(
+                _read_json(Path(model.get("results", base / "results.json"))),
+                _optional_json(Path(model.get("first_rewrites", base / "first-rewrites.json"))),
+                _optional_json(Path(model.get("residual", base / "residual.json"))),
+                prices["models"][price_key] if price_key is not None else None,
+            )
+        agreements = {
+            name: agreement(_read_labels(Path(pair["first"])), _read_labels(Path(pair["second"])))
+            for name, pair in spec.get("agreement", {}).items()
+            if Path(pair["first"]).exists() and Path(pair["second"]).exists()
+        }
+        document = build_comparison(
+            entries,
+            agreements,
+            prices=prices,
+            probe_usd=float(_read_json(Path(spec["probe"]))["total_cost_usd"]),
+        )
+        out = Path(spec["out"])
+        if args.check:
+            return _checked(
+                differences(out.name, _read_json(out), document),
+                f"{out} is what its scored files give",
+            )
+        _write_json(out, document)
+    except (*_ERRORS, CompareError, KeyError) as error:
+        return _fail(error)
+    print(f"wrote {out}: {len(entries)} models, spend ${document['spend']['total_usd']:.2f}")
+    return EXIT_OK
+
+
 _HANDLERS: Final = {
+    "compare": _eval_compare,
     "pool": _eval_pool,
     "unpool": _eval_unpool,
     "pipeline": _pipeline,
