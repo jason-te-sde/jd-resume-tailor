@@ -1,0 +1,26 @@
+{
+  "source": "https://docs.digitalocean.com/products/inference/details/pricing/",
+  "page_last_verified": "2026-12-02",
+  "read_on": "2026-12-04",
+  "unit": "USD per million tokens, billed per thousand",
+  "models": {
+    "kimi-k3.1-pro": {
+      "maker": "Moonshot AI",
+      "input": 2.0,
+      "output": 10.0,
+      "cache_read": 0.2
+    },
+    "deepseek-v4-pro-0813": {
+      "maker": "DeepSeek",
+      "input": 1.32,
+      "output": 3.96,
+      "cache_read": 0.044
+    },
+    "openai-gpt-oss-120b": {
+      "maker": "OpenAI (open weights)",
+      "input": 0.1,
+      "output": 0.7,
+      "cache_read": null
+    }
+  }
+}

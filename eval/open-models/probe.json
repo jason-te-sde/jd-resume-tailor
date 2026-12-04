@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-04",
+  "request": {
+    "cassette": "eval/pipeline/cassettes/74caf31858974f9bb7a70d6cfcb559a20d7988404ed2c17f564611db32c18b5b.json",
+    "jd": "llm-applications-engineer",
+    "seed": 2,
+    "call": "select",
+    "sent": [
+      "model",
+      "messages",
+      "response_format",
+      "seed"
+    ]
+  },
+  "models": {
+    "kimi-k3.1-pro": {
+      "http_status": 200,
+      "finish_reason": "stop",
+      "parsed_by_the_tool": true,
+      "input_tokens": 2905,
+      "output_tokens": 8567,
+      "reasoning_tokens": 7995,
+      "cost_usd": 0.09148
+    },
+    "deepseek-v4-pro-0813": {
+      "http_status": 200,
+      "finish_reason": "stop",
+      "parsed_by_the_tool": true,
+      "input_tokens": 2790,
+      "output_tokens": 17486,
+      "reasoning_tokens": 16710,
+      "cost_usd": 0.07292736
+    },
+    "openai-gpt-oss-120b": {
+      "http_status": 200,
+      "finish_reason": "stop",
+      "parsed_by_the_tool": true,
+      "input_tokens": 2736,
+      "output_tokens": 2013,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0016827
+    }
+  },
+  "total_cost_usd": 0.16609006
+}
