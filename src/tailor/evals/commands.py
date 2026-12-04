@@ -298,9 +298,15 @@ def _fail(error: BaseException) -> int:
 
 
 def _meta(config: LLMConfig) -> dict[str, Any]:
+    """Who ran what, where: the model, its provider and endpoint, the machine and the start time.
+
+    The endpoint is recorded because a model id does not say who served it; the key is not part
+    of the configuration and so never reaches the record.
+    """
     return {
         "model": config.model,
         "provider": config.provider,
+        "base_url": config.base_url,
         "ollama_version": ollama_version(config.base_url),
         "model_digest": ollama_model_digest(config.base_url, config.model),
         "machine": machine_description(),

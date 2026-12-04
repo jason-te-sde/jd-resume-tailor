@@ -106,6 +106,31 @@ def test_a_live_run_writes_every_run_the_meta_and_the_scores(
     assert "gate-off" in capsys.readouterr().out
 
 
+def test_a_live_run_records_the_endpoint_it_called(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # A model id alone does not say who served it: the same id can be a local Ollama tag or a
+    # hosted model, so the record keeps the endpoint (never the key, which is not in the config).
+    monkeypatch.setenv("TAILOR_BASE_URL", "https://inference.example.com/v1/")
+    patch_factory(monkeypatch, good_model)
+    assert live(tmp_path) == 0, capsys.readouterr().err
+    out = repo / "eval" / "pipeline" / "results.json"
+    meta = json.loads(out.read_text(encoding="utf-8"))["meta"]
+    assert meta["base_url"] == "https://inference.example.com/v1/", meta
+
+
+def test_a_live_run_records_no_endpoint_when_the_provider_default_is_used(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("TAILOR_BASE_URL", raising=False)
+    patch_factory(monkeypatch, good_model)
+    assert live(tmp_path) == 0, capsys.readouterr().err
+    out = repo / "eval" / "pipeline" / "results.json"
+    meta = json.loads(out.read_text(encoding="utf-8"))["meta"]
+    assert "base_url" in meta, meta
+    assert meta["base_url"] is None, meta
+
+
 def test_a_live_run_from_a_dirty_tree_refuses_before_any_call(
     repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
