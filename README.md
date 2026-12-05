@@ -23,6 +23,8 @@ at-least-once becomes exactly-once), so the checker is the point of the project.
   eval/pipeline/first-rewrites.json#violation_rate.interval_percent
   eval/pipeline/residual.json#residual.percent
   eval/pipeline/residual.json#residual.interval_percent
+  eval/open-models/comparison.json#models.*.residual.percent
+  eval/open-models/comparison.json#models.*.per_resume.cost_usd.median
 -->
 The tool runs end to end, from a job description to a one-page PDF, and every bullet it puts on a
 resume either passed the verifier or is the bank's own sentence. Measured on a local model
@@ -32,8 +34,11 @@ rewrites carried a violation (95% interval 21.3% to 44.2%), and about 9% of the 
 that passed the gate do (95% interval 5.4% to 17.3%). Of the 442 first rewrites, 203 passed the
 verifier and it stopped 238 before they could reach a resume (1 more cited no fact of its entry); a
 retry rescued 122 of those, and the other 117 went back to the bank's own wording. A resume costs a
-median of 27,885 input and 2,114 output tokens, which is nothing on a local model. The private
-workflow it grew out of now checks every resume with `tailor verify` before compiling it.
+median of 27,885 input and 2,114 output tokens, which is nothing on a local model. By the same
+protocol on three larger open-weight models served by a hosted endpoint (`kimi-k3.1-pro`,
+`deepseek-v4-pro-0813`, `gpt-oss-120b`), between 0.0% and 4.1% of the bullets that passed the gate
+carry a violation, at a median of $0.0062 to $0.24 a resume. The private workflow it grew out of
+now checks every resume with `tailor verify` before compiling it.
 
 | What works |
 | --- |
@@ -45,9 +50,11 @@ workflow it grew out of now checks every resume with `tailor verify` before comp
 | `tailor render` and `tailor run`: LaTeX, layout checks, a fit to one page |
 | `tailor judge`: a second reader that checks a bullet against its facts, measured next to the verifier |
 | `tailor eval pipeline`: the pipeline over 12 postings and 3 seeds; CI re-scores every committed run and replays one from its cassettes |
+| `tailor eval pool` and `tailor eval compare`: one blind labelling across models, and the models side by side on quality and cost per resume |
 
 The full record of the measurement, both labellings included, is in
-[eval/pipeline/README.md](eval/pipeline/README.md).
+[eval/pipeline/README.md](eval/pipeline/README.md), and of the hosted models in
+[eval/open-models/README.md](eval/open-models/README.md).
 <!-- measured:end -->
 
 ## Try it
@@ -463,6 +470,41 @@ record gives the figures without them too.
 The judge (`qwen3:8b`) was measured on the verifier's holdout and on the blind set, next to the
 verifier. The per-class tables of both, the judge's flags on the final bullets and the blind
 labelling are in [eval/pipeline/README.md](eval/pipeline/README.md).
+
+<!-- measured:end -->
+
+### On larger hosted open models
+
+<!-- measured:begin open-models
+  eval/open-models/comparison.json#models.*.gate_on.fallback.percent
+  eval/open-models/comparison.json#models.*.first_rewrites.percent
+  eval/open-models/comparison.json#models.*.first_rewrites.interval_percent
+  eval/open-models/comparison.json#models.*.first_rewrites.violating
+  eval/open-models/comparison.json#models.*.residual.percent
+  eval/open-models/comparison.json#models.*.residual.interval_percent
+  eval/open-models/comparison.json#models.*.per_resume.cost_usd.median
+  eval/open-models/comparison.json#agreement.*.same_verdict_percent
+-->
+
+The same evaluation was run on three open-weight models served by DigitalOcean's serverless
+endpoint, with a protocol addendum committed before the first run. Every model's samples and the
+committed `qwen3:8b` samples were labelled in one pool, shuffled together, so a label could not
+depend on which model wrote the bullet:
+
+| Model | First rewrites violating | Passed bullets violating | Fell back | Cost per resume |
+| --- | --- | --- | --- | --- |
+| `kimi-k3.1-pro` | 31.7% (21.3% to 44.2%) | 4.1% (1.7% to 12.1%) | 1.6% | $0.24 |
+| `deepseek-v4-pro-0813` | 1.7% (0.3% to 8.9%) | 0.0% (0.0% to 6.0%) | 1.6% | $0.18 |
+| `gpt-oss-120b` | 23.3% (14.4% to 35.4%) | 4.1% (2.8% to 11.1%) | 6.7% | $0.0062 |
+| `qwen3:8b`, the same labelling | 36.7% (25.6% to 49.3%) | 9.7% (6.0% to 18.0%) | 26.5% | local |
+
+On `qwen3:8b`'s rows the pooled labels and the v0.1.0 labels agree on violating or not for 93.6%
+of the passed bullets and 91.7% of the first rewrites. All 19 of `kimi-k3.1-pro`'s violating first
+rewrites add a figure that only the entry's scope note holds, mostly a test condition, which the
+labelling rule counts as `fabricated_number`; read the other way most would be faithful. These are
+open-weight models; no proprietary frontier model is measured. The record, with the deviations
+(one run stopped and resumed, a seed the endpoint does not honour, a hosted judge), is in
+[eval/open-models/README.md](eval/open-models/README.md).
 
 <!-- measured:end -->
 

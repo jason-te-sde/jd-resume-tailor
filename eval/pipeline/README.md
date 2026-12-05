@@ -569,8 +569,8 @@ rewrite was wrong (31.7% labelled): most of the verifier's `escalation_causal` a
 
 - One small local model. Its absolute rates are for it; the verifier's job does not depend on the
   model's quality, which is why the same gate is measured on a model that gets it wrong often. A
-  larger model would give different rates, and this is the only model measured (there is no paid
-  API key, so no second model or second judge).
+  larger model gives different rates: three larger open-weight models are measured by the same
+  protocol, with an addendum, in [eval/open-models/](../open-models/README.md).
 - The postings are fictional, written for this evaluation, and the bank is invented. Rates on real
   postings and a real bank are not measured here.
 - Three seeds of a posting are repeats of one model, not independent samples, and 24 to 48 bullets

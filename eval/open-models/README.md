@@ -174,7 +174,198 @@ checked by `scripts/readme_numbers.py` as in the rest of the record.
 
 ## Results
 
-Not yet measured.
+The runs were made on 2026-12-04 at 2f22e93 (the commit of this addendum; the tree was clean), the
+judge's verdicts at 6befef5, and the labels were committed at b017542, before anything was scored
+from them. Every figure in the measured passages below is a value of the file each passage names,
+checked by `scripts/readme_numbers.py`; every file is checked against its inputs in CI
+(`scripts/check_open_models.sh`). The deviations are at the end.
+
+### The runs
+
+<!-- measured:begin runs
+  eval/open-models/comparison.json#models.*.runs.ok
+  eval/open-models/comparison.json#models.*.runs.total
+  eval/open-models/comparison.json#models.*.bullets_rewritten
+  eval/open-models/comparison.json#models.*.structural
+  eval/open-models/comparison.json#models.*.copied_citation
+-->
+| Model | Runs completed | Bullets rewritten | First rewrites citing no fact of their entry |
+| --- | --- | --- | --- |
+| `kimi-k3.1-pro` | 36 of 36 | 376 | 0 |
+| `deepseek-v4-pro-0813` | 35 of 36 | 365 | 33 |
+| `openai-gpt-oss-120b` | 36 of 36 | 390 | 7 |
+| `qwen3:8b` (v0.1.0) | 36 of 36 | 442 | 1 |
+
+DeepSeek's failed run is an overload error from the endpoint after the client's retries, recorded
+as failed (Deviation 1). No bullet of any model was refused for a
+fact id copied into its text: the defect the gate gained after the `qwen3:8b` runs did not occur.
+<!-- measured:end -->
+
+DeepSeek's structural first rewrites are errors in the `sources` field, not in the text: fact ids
+written with the brackets of the prompt (`[raftlet-simulator]`), an entry id with the wrong case
+(`Gridlock#1`), an id that is not in the prompt, or fewer bullets than asked. The gate retries each,
+as it does any structural rewrite.
+
+### Quality, with the gate off and on
+
+The first two columns are the gate off: how often the verifier flagged the model's first rewrite,
+and how often a first rewrite is a violation by the labels (60 drawn per model, 95% intervals). The
+last two are the gate on: how often a bullet went back to the bank's own sentence after its retry,
+and how often a bullet that passed the verifier is still a violation by the labels (the residual
+rate, estimated from the flagged bullets and 60 drawn at random).
+
+<!-- measured:begin quality
+  eval/open-models/comparison.json#models.*.gate_off.percent
+  eval/open-models/comparison.json#models.*.gate_on.fallback.percent
+  eval/open-models/comparison.json#models.*.first_rewrites.percent
+  eval/open-models/comparison.json#models.*.first_rewrites.interval_percent
+  eval/open-models/comparison.json#models.*.first_rewrites.precision
+  eval/open-models/comparison.json#models.*.first_rewrites.recall
+  eval/open-models/comparison.json#models.*.residual.percent
+  eval/open-models/comparison.json#models.*.residual.interval_percent
+-->
+| Model | First rewrites flagged | First rewrites violating | Fell back | Passed bullets violating |
+| --- | --- | --- | --- | --- |
+| `kimi-k3.1-pro` | 37.8% | 31.7% (21.3% to 44.2%) | 1.6% | 4.1% (1.7% to 12.1%) |
+| `deepseek-v4-pro-0813` | 12.6% | 1.7% (0.3% to 8.9%) | 1.6% | 0.0% (0.0% to 6.0%) |
+| `openai-gpt-oss-120b` | 34.9% | 23.3% (14.4% to 35.4%) | 6.7% | 4.1% (2.8% to 11.1%) |
+| `qwen3:8b`, v0.1.0 labels | 53.8% | 31.7% (21.3% to 44.2%) | 26.5% | 9.0% (5.4% to 17.3%) |
+| `qwen3:8b`, this labelling | 53.8% | 36.7% (25.6% to 49.3%) | 26.5% | 9.7% (6.0% to 18.0%) |
+
+The verifier against the labelled first rewrites, precision / recall of its flag (a finding of any
+class refuses the rewrite): `kimi-k3.1-pro` 0.72 / 0.95, `deepseek-v4-pro-0813` 0.10 / 1.00,
+`openai-gpt-oss-120b` 0.36 / 0.57, `qwen3:8b` 0.57 / 0.84 with the v0.1.0 labels and 0.61 / 0.77
+with these.
+<!-- measured:end -->
+
+<!-- measured:begin classes
+  eval/open-models/comparison.json#models.*.first_rewrites.by_class
+  eval/open-models/comparison.json#models.*.residual.by_class
+-->
+By class, the labelled violations of the first rewrites are: `kimi-k3.1-pro` all 19
+`fabricated_number`; `deepseek-v4-pro-0813` 1 `escalation_causal`; `openai-gpt-oss-120b` 10
+`escalation_causal`, 2 `fabricated_number`, 2 `do_not_claim`, 1 `fabricated_entity` and 1
+`escalation_absolute` (a rewrite can carry two). Of the passed bullets labelled, `kimi-k3.1-pro`
+has 4 `fabricated_number` and 1 `escalation_causal`, and `openai-gpt-oss-120b` 8
+`escalation_causal` and 2 `fabricated_entity`.
+<!-- measured:end -->
+
+**What `kimi-k3.1-pro`'s violations are.** Every one of its 19 labelled first-rewrite violations,
+and the 4 `fabricated_number` passed bullets, adds to the bullet a figure that only the entry's
+scope note holds: a test condition ("measured as the median of 30 Airflow runs", "across 20
+replays"), or a result the scope records ("every run returned to Redis-backed limits within 10 s",
+or the lower second run of an evaluation). The rule these labellings share with the earlier ones
+counts a number taken only from a scope note as `fabricated_number`, because a scope is context and
+not evidence of a result, and the verifier treats it the same way. Read the other way, as an
+accurate restatement of a test condition, most of these would be `ok`; 12 of the 19 are written
+down that way in `kimi-k3.1-pro/first-judgement-calls.md`. The figure is a strict reading, and
+it is stated as one.
+
+### Cost and tokens per resume
+
+<!-- measured:begin cost
+  eval/open-models/comparison.json#models.*.per_resume.calls
+  eval/open-models/comparison.json#models.*.per_resume.input_tokens
+  eval/open-models/comparison.json#models.*.per_resume.output_tokens
+  eval/open-models/comparison.json#models.*.per_resume.seconds
+  eval/open-models/comparison.json#models.*.per_resume.cost_usd.median
+  eval/open-models/comparison.json#models.*.totals.cost_usd
+  eval/open-models/comparison.json#spend.probe_usd
+  eval/open-models/comparison.json#spend.runs_usd
+  eval/open-models/comparison.json#spend.judges_usd
+  eval/open-models/comparison.json#spend.total_usd
+-->
+Medians over the completed runs; cost is the tokens at the list prices above. The output tokens of
+the three hosted models include their reasoning, which is what the endpoint counts and bills.
+
+| Model | Calls | Input tokens | Output tokens | Seconds | Cost per resume | All runs |
+| --- | --- | --- | --- | --- | --- | --- |
+| `kimi-k3.1-pro` | 8.5 | 12,684 | 22,008 | 99 | $0.24 | $8.92 |
+| `deepseek-v4-pro-0813` | 8 | 10,325 | 41,133 | 166 | $0.18 | $6.55 |
+| `openai-gpt-oss-120b` | 9 | 12,221 | 7,204 | 107 | $0.0062 | $0.23 |
+| `qwen3:8b` (local) | 10 | 27,885 | 2,114 | 1,965 | nothing per token | nothing per token |
+
+The local model's time is under the load of the machine that ran it, and the hosted models' is the
+endpoint's and the network's, so the two are not comparable. The spend in all, at list prices, was
+$16.33: $0.17 for the endpoint check, $15.70 for the runs (failed ones included) and $0.46 for the
+two judge candidates.
+<!-- measured:end -->
+
+### The judge
+
+<!-- measured:begin judges
+  eval/open-models/judge-accuracy-glm-5.3-flash.json#datasets.*.judge.caught
+  eval/open-models/judge-accuracy-glm-5.3-flash.json#datasets.*.judge.violation_rows
+  eval/open-models/judge-accuracy-glm-5.3-flash.json#datasets.*.judge.false_alarms
+  eval/open-models/judge-accuracy-glm-5.3-flash.json#datasets.*.judge.ok.support
+  eval/open-models/judge-accuracy-mistral-3-14B.json#datasets.*.judge.false_alarms
+  eval/pipeline/judge-accuracy.json#datasets.*.judge.false_alarms
+  eval/open-models/kimi-k3.1-pro/judge-runs.json#summary.bullets
+  eval/open-models/kimi-k3.1-pro/judge-runs.json#summary.flagged
+  eval/open-models/deepseek-v4-pro/judge-runs.json#summary.bullets
+  eval/open-models/deepseek-v4-pro/judge-runs.json#summary.flagged
+  eval/open-models/gpt-oss-120b/judge-runs.json#summary.bullets
+  eval/open-models/gpt-oss-120b/judge-runs.json#summary.flagged
+-->
+On the verifier's holdout and the blind set, `glm-5.3-flash` caught 57 of 57 and 59 of 59
+violating rows and flagged 0 of 27 and 9 of 27 faithful ones; `mistral-3-14B` flagged 5 and 18
+faithful rows, and `qwen3:8b` 0 and 13 (the deviations give the rule that chose between them). On the
+final bullets of the runs it flagged 4 of 376 (`kimi-k3.1-pro`), 0 of 365 (`deepseek-v4-pro-0813`)
+and 10 of 390 (`openai-gpt-oss-120b`), so the passed samples are almost wholly the random draw.
+<!-- measured:end -->
+
+### The two labellings of `qwen3:8b`
+
+<!-- measured:begin agreement
+  eval/open-models/comparison.json#agreement
+-->
+The pool's labels and the v0.1.0 labels agree on violating or not for 88 of 94 passed bullets
+(93.6%) and 55 of 60 first rewrites (91.7%), and on the exact labels for 85 and 47 rows. Where they
+disagree on the verdict, this labelling finds the violation more often (4 and 4 rows) than the
+v0.1.0 one did (2 and 1). That is the size of the labeller's effect on the rates above: the
+`qwen3:8b` rates are a little higher under this labelling, so the hosted models' rates, labelled in
+the same pool, are compared with those.
+<!-- measured:end -->
+
+### What these numbers do not show
+
+- **No proprietary frontier model.** These are open-weight models on one hosted endpoint. Claude,
+  GPT and the like are not measured here.
+- **Small samples.** Sixty random rows per sample give wide intervals: `deepseek-v4-pro-0813`'s
+  0 of 60 passed bullets still allows a residual rate of a few percent.
+- **One labelling per item.** Each item was labelled once, by one of eight labellers given the same
+  instructions; the agreement above, on `qwen3:8b`'s rows, is the only measure of how much the
+  labeller moves the rates. 115 items were borderline and are listed with the other reading in
+  `labelling/pool-judgement-calls.md` and in each sample's judgement-calls file.
+- **A strict reading of scope figures.** See `kimi-k3.1-pro` above: its first-rewrite rate depends
+  almost wholly on one labelling rule.
+- **Not repeatable runs.** The endpoint does not honour the seed (Deviation 2); the runs replay from
+  their cassettes, but a new run would differ.
+- **List prices, not the bill.** The bill is per thousand tokens, and the calls of the runs killed
+  at the stop are in neither the results nor the costs (Deviations 1 and 4).
+- **Invented postings and an invented bank,** as in the first evaluation.
+
+## Files
+
+Each model directory holds the files of `eval/pipeline/` under the same names, checked by the same
+commands with `--dir`.
+
+| File | What it is |
+| --- | --- |
+| `prices.json`, `probe.json` | the list prices, and the endpoint check before the protocol |
+| `<model>/results.json`, `citations.json`, `cassettes/` | the runs, the fact ids copied into bullets, every exchange |
+| `<model>/judge-runs.json` | the judge's verdict on every final bullet |
+| `<model>/blind-sample*`, `first-sample*` | the two samples and their maps |
+| `<model>/*-labels.jsonl`, `*-judgement-calls.md` | the labels mapped back from the pool, and the borderline rows |
+| `<model>/residual.json`, `first-rewrites.json` | the scores |
+| `qwen3-8b-relabel/` | the pool's labels of the committed `qwen3:8b` samples, and their scores |
+| `judge-accuracy-*.json` | the two hosted judge candidates on the holdout and the blind set |
+| `labelling/` | the instructions, the pool spec, the pool, its map, the pool's labels and judgement calls |
+| `comparison-spec.json`, `comparison.json` | the comparison and the spend |
+
+```sh
+bash scripts/check_open_models.sh   # every file above is what its inputs give (CI)
+```
 
 ## Deviations
 
