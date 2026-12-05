@@ -107,6 +107,9 @@ three models is above the budget, the runs are stopped (not cut), and they conti
 
 ## The judge
 
+(Changed after the runs: the judge is a hosted model; see Deviation 3. The protocol as committed
+follows.)
+
 Unchanged: `qwen3:8b` (build 500a1f067a9f) through a local Ollama with
 `OLLAMA_CONTEXT_LENGTH=8192`, seed 0. It is the judge whose accuracy is measured in
 `eval/pipeline/judge-accuracy.json`, so that measurement holds for it here. It judges every final
@@ -189,7 +192,7 @@ checked by `scripts/readme_numbers.py`; every file is checked against its inputs
   eval/open-models/comparison.json#models.*.structural
   eval/open-models/comparison.json#models.*.copied_citation
 -->
-| Model | Runs completed | Bullets rewritten | First rewrites citing no fact of their entry |
+| Model | Runs completed | Bullets rewritten | First rewrites that never reached the verifier |
 | --- | --- | --- | --- |
 | `kimi-k3.1-pro` | 36 of 36 | 376 | 0 |
 | `deepseek-v4-pro-0813` | 35 of 36 | 365 | 33 |
@@ -201,7 +204,9 @@ as failed (Deviation 1). No bullet of any model was refused for a
 fact id copied into its text: the defect the gate gained after the `qwen3:8b` runs did not occur.
 <!-- measured:end -->
 
-DeepSeek's structural first rewrites are errors in the `sources` field, not in the text: fact ids
+A first rewrite that is empty, cites no fact, or cites a fact its entry does not have never reaches
+the verifier and is counted as structural. DeepSeek's are errors in the `sources` field, not in the
+text: fact ids
 written with the brackets of the prompt (`[raftlet-simulator]`), an entry id with the wrong case
 (`Gridlock#1`), an id that is not in the prompt, or fewer bullets than asked. The gate retries each,
 as it does any structural rewrite.

@@ -141,3 +141,34 @@ def test_the_pooled_labelling_the_judges_and_the_comparison_hold(
 ) -> None:
     monkeypatch.chdir(ROOT)
     assert main(["eval", *command]) == 0, capsys.readouterr().err
+
+
+FINAL = (
+    "results.json", "citations.json", "judge-runs.json",
+    "blind-sample.jsonl", "blind-sample-map.json", "blind-labels.jsonl", "blind-judgement-calls.md",
+    "residual.json", "first-sample.jsonl", "first-sample-map.json", "first-labels.jsonl",
+    "first-judgement-calls.md", "first-rewrites.json",
+)  # fmt: skip
+
+
+@pytest.mark.parametrize("model", HOSTED)
+@pytest.mark.parametrize("name", FINAL)
+def test_every_scored_file_of_a_hosted_model_is_committed(model: str, name: str) -> None:
+    # Some checks pass when their inputs are absent (before a sample is labelled, there is nothing
+    # to score); for a finished model directory, a missing file must fail instead.
+    assert (OPEN / model / name).is_file(), f"{model}/{name} is missing"
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "labelling/pool-labels.jsonl",
+        "labelling/pool-judgement-calls.md",
+        "qwen3-8b-relabel/blind-labels.jsonl",
+        "qwen3-8b-relabel/first-labels.jsonl",
+        "qwen3-8b-relabel/residual.json",
+        "qwen3-8b-relabel/first-rewrites.json",
+    ],
+)
+def test_the_pooled_labelling_is_committed(path: str) -> None:
+    assert (OPEN / path).is_file(), f"{path} is missing"
