@@ -1,0 +1,235 @@
+{
+  "confidence_percent": 95,
+  "seed": 20261122,
+  "frame": 332,
+  "sampled": 60,
+  "labelled": {
+    "rows": 60,
+    "violating": 1,
+    "by_class": {
+      "fabricated_number": 0,
+      "number_drift": 0,
+      "fabricated_entity": 0,
+      "do_not_claim": 0,
+      "escalation_absolute": 0,
+      "escalation_causal": 1
+    }
+  },
+  "judgement_calls": 7,
+  "violation_rate": {
+    "violating": 1,
+    "rows": 60,
+    "rate": 0.0167,
+    "interval": [
+      0.0029,
+      0.0886
+    ],
+    "percent": 1.6666666666666667,
+    "interval_percent": [
+      0.2948083861,
+      8.855338226799999
+    ]
+  },
+  "gate_off_flag": {
+    "flagged": 10,
+    "flagged_violating": 1,
+    "precision": 0.1,
+    "violating": 1,
+    "recall": 1.0,
+    "unflagged": 50,
+    "unflagged_violating": 0,
+    "ok": 59,
+    "false_alarms": 9,
+    "false_alarm_rate": 0.1525,
+    "precision_percent": 10.0,
+    "recall_percent": 100.0,
+    "false_alarm_percent": 15.254237288135593
+  },
+  "verifier": {
+    "rows": 60,
+    "violation_rows": 1,
+    "classes": {
+      "fabricated_number": {
+        "support": 0,
+        "predicted": 5,
+        "precision": 0.0,
+        "recall": null
+      },
+      "number_drift": {
+        "support": 0,
+        "predicted": 0,
+        "precision": null,
+        "recall": null
+      },
+      "fabricated_entity": {
+        "support": 0,
+        "predicted": 0,
+        "precision": null,
+        "recall": null
+      },
+      "do_not_claim": {
+        "support": 0,
+        "predicted": 0,
+        "precision": null,
+        "recall": null
+      },
+      "escalation_absolute": {
+        "support": 0,
+        "predicted": 0,
+        "precision": null,
+        "recall": null
+      },
+      "escalation_causal": {
+        "support": 1,
+        "predicted": 5,
+        "precision": 0.2,
+        "recall": 1.0
+      }
+    },
+    "ok": {
+      "support": 59,
+      "predicted": 50,
+      "precision": 1.0,
+      "recall": 0.8475
+    },
+    "caught_violation_recall": 1.0,
+    "false_alarm_rate": 0.1525,
+    "caught": 1,
+    "false_alarms": 9,
+    "caught_percent": 100.0,
+    "false_alarm_percent": 15.254237288135593,
+    "class_right": {
+      "rows": 1,
+      "precision": 0.1,
+      "recall": 1.0,
+      "precision_percent": 10.0,
+      "recall_percent": 100.0
+    }
+  },
+  "overlap_with_passed_sample": {
+    "rows": 22,
+    "same_labels": 22,
+    "ok": 22,
+    "violating": 0,
+    "pairs": {
+      "f-001": [
+        "s-007",
+        "s-008",
+        "s-020",
+        "s-021",
+        "s-025"
+      ],
+      "f-005": [
+        "s-005",
+        "s-027"
+      ],
+      "f-006": [
+        "s-006",
+        "s-014"
+      ],
+      "f-007": [
+        "s-029",
+        "s-047",
+        "s-052"
+      ],
+      "f-017": [
+        "s-004"
+      ],
+      "f-018": [
+        "s-005",
+        "s-027"
+      ],
+      "f-020": [
+        "s-005",
+        "s-027"
+      ],
+      "f-022": [
+        "s-029",
+        "s-047",
+        "s-052"
+      ],
+      "f-023": [
+        "s-029",
+        "s-047",
+        "s-052"
+      ],
+      "f-025": [
+        "s-039",
+        "s-046"
+      ],
+      "f-026": [
+        "s-037"
+      ],
+      "f-028": [
+        "s-035"
+      ],
+      "f-030": [
+        "s-006",
+        "s-014"
+      ],
+      "f-032": [
+        "s-004"
+      ],
+      "f-034": [
+        "s-007",
+        "s-008",
+        "s-020",
+        "s-021",
+        "s-025"
+      ],
+      "f-035": [
+        "s-040"
+      ],
+      "f-039": [
+        "s-032"
+      ],
+      "f-042": [
+        "s-053"
+      ],
+      "f-049": [
+        "s-054"
+      ],
+      "f-051": [
+        "s-036"
+      ],
+      "f-054": [
+        "s-029",
+        "s-047",
+        "s-052"
+      ],
+      "f-060": [
+        "s-006",
+        "s-014"
+      ]
+    }
+  },
+  "without_overlap": {
+    "violating": 1,
+    "rows": 38,
+    "rate": 0.0263,
+    "interval": [
+      0.0047,
+      0.135
+    ],
+    "percent": 2.6315789473684212,
+    "interval_percent": [
+      0.4660467554,
+      13.495178436800002
+    ],
+    "gate_off_flag": {
+      "flagged": 10,
+      "flagged_violating": 1,
+      "precision": 0.1,
+      "violating": 1,
+      "recall": 1.0,
+      "unflagged": 28,
+      "unflagged_violating": 0,
+      "ok": 37,
+      "false_alarms": 9,
+      "false_alarm_rate": 0.2432,
+      "precision_percent": 10.0,
+      "recall_percent": 100.0,
+      "false_alarm_percent": 24.324324324324323
+    }
+  }
+}
