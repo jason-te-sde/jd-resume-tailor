@@ -1,0 +1,49 @@
+{
+  "out": "eval/open-models/comparison.json",
+  "prices": "eval/open-models/prices.json",
+  "probe": "eval/open-models/probe.json",
+  "models": {
+    "qwen3-8b": {
+      "dir": "eval/pipeline",
+      "price": null
+    },
+    "qwen3-8b-relabel": {
+      "dir": "eval/open-models/qwen3-8b-relabel",
+      "results": "eval/pipeline/results.json",
+      "price": null
+    },
+    "kimi-k3.1-pro": {
+      "dir": "eval/open-models/kimi-k3.1-pro",
+      "price": "kimi-k3.1-pro"
+    },
+    "deepseek-v4-pro": {
+      "dir": "eval/open-models/deepseek-v4-pro",
+      "price": "deepseek-v4-pro-0813"
+    },
+    "gpt-oss-120b": {
+      "dir": "eval/open-models/gpt-oss-120b",
+      "price": "openai-gpt-oss-120b"
+    }
+  },
+  "agreement": {
+    "qwen3-8b-passed": {
+      "first": "eval/pipeline/blind-labels.jsonl",
+      "second": "eval/open-models/qwen3-8b-relabel/blind-labels.jsonl"
+    },
+    "qwen3-8b-first": {
+      "first": "eval/pipeline/first-labels.jsonl",
+      "second": "eval/open-models/qwen3-8b-relabel/first-labels.jsonl"
+    }
+  },
+  "judges": {
+    "mistral-3-14B": [
+      "eval/open-models/judge-accuracy-mistral-3-14B.json"
+    ],
+    "glm-5.3-flash": [
+      "eval/open-models/judge-accuracy-glm-5.3-flash.json",
+      "eval/open-models/kimi-k3.1-pro/judge-runs.json",
+      "eval/open-models/deepseek-v4-pro/judge-runs.json",
+      "eval/open-models/gpt-oss-120b/judge-runs.json"
+    ]
+  }
+}

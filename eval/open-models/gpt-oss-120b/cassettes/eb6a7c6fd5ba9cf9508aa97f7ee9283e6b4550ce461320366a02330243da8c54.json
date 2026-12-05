@@ -1,0 +1,119 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You read a job posting and extract its structure. Rules:\n- Copy or lightly shorten the posting's own wording; add nothing it does not say.\n- responsibilities: what the person will do, one short item each, in the posting's order.\n- requirements: what the posting says is required; nice_to_have: what it calls preferred or a plus.\n- keywords: the technologies, methods and domain terms the posting names, each as written.\n- title and company: as written in the posting; an empty string when it does not say.\n- Leave out benefits, salary, location, and equal-opportunity text.",
+        "role": "system"
+      },
+      {
+        "content": "Job posting:\n\nEmbedded Firmware Engineer\nPelican Rock Devices (an invented company, written for this evaluation)\n\nAbout the role\nPelican Rock designs battery-powered soil sensors that run for three years on a cell. The firmware is small, careful and has to work without anyone ever touching the device. We are looking for an engineer to join the three-person firmware team.\n\nWhat you will do\n- Write firmware in C for ARM Cortex-M microcontrollers and bring up new boards.\n- Implement low-power sleep states, interrupts and drivers for I2C, SPI and UART sensors.\n- Build the over-the-air update path and the bootloader, with rollback when an update fails.\n- Work with hardware engineers to debug with oscilloscopes, logic analysers and JTAG.\n- Write unit tests and hardware-in-the-loop tests for the firmware.\n- Profile power draw and bring it down milliamp by milliamp.\n\nWhat we look for\n- Three or more years of embedded C or C++ on microcontrollers.\n- Experience with an RTOS such as FreeRTOS or Zephyr.\n- Comfort reading schematics and datasheets.\n- Experience with BLE or LoRa radio stacks.\n\nNice to have\n- Experience with Rust on embedded targets.\n- Experience with functional safety or medical device standards.",
+        "role": "user"
+      }
+    ],
+    "model": "openai-gpt-oss-120b",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nice_to_have": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "responsibilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "company",
+        "responsibilities",
+        "requirements",
+        "nice_to_have",
+        "keywords"
+      ],
+      "type": "object"
+    },
+    "seed": 1
+  },
+  "response": {
+    "company": "Pelican Rock Devices",
+    "keywords": [
+      "embedded firmware",
+      "C",
+      "C++",
+      "ARM Cortex-M",
+      "microcontrollers",
+      "low-power sleep states",
+      "interrupts",
+      "I2C",
+      "SPI",
+      "UART",
+      "over‑the‑air update",
+      "bootloader",
+      "rollback",
+      "hardware debugging",
+      "oscilloscopes",
+      "logic analysers",
+      "JTAG",
+      "unit tests",
+      "hardware‑in‑the‑loop tests",
+      "power profiling",
+      "RTOS",
+      "FreeRTOS",
+      "Zephyr",
+      "schematics",
+      "datasheets",
+      "BLE",
+      "LoRa",
+      "Rust",
+      "functional safety",
+      "medical device standards"
+    ],
+    "nice_to_have": [
+      "Experience with Rust on embedded targets.",
+      "Experience with functional safety or medical device standards."
+    ],
+    "requirements": [
+      "Three or more years of embedded C or C++ on microcontrollers.",
+      "Experience with an RTOS such as FreeRTOS or Zephyr.",
+      "Comfort reading schematics and datasheets.",
+      "Experience with BLE or LoRa radio stacks."
+    ],
+    "responsibilities": [
+      "Write firmware in C for ARM Cortex-M microcontrollers and bring up new boards.",
+      "Implement low-power sleep states, interrupts and drivers for I2C, SPI and UART sensors.",
+      "Build the over-the-air update path and the bootloader, with rollback when an update fails.",
+      "Work with hardware engineers to debug with oscilloscopes, logic analysers and JTAG.",
+      "Write unit tests and hardware-in-the-loop tests for the firmware.",
+      "Profile power draw and bring it down milliamp by milliamp."
+    ],
+    "title": "Embedded Firmware Engineer"
+  },
+  "usage": {
+    "input_tokens": 454,
+    "output_tokens": 878
+  }
+}

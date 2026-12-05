@@ -1,0 +1,27 @@
+{
+  "first_rewrites": {
+    "bullets": 12,
+    "by_shape": {
+      "sources_label": 0,
+      "fact_label": 0,
+      "cites_label": 0,
+      "bracketed_id": 12,
+      "parenthesized_id": 0,
+      "bare_id": 0
+    },
+    "passed_by_the_verifier": 0,
+    "fabricated_number_only_id_digits": 11,
+    "flagged_only_for_id_digits": 11
+  },
+  "final_bullets": {
+    "bullets": 0,
+    "by_shape": {
+      "sources_label": 0,
+      "fact_label": 0,
+      "cites_label": 0,
+      "bracketed_id": 0,
+      "parenthesized_id": 0,
+      "bare_id": 0
+    }
+  }
+}

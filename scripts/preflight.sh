@@ -47,6 +47,7 @@ for scored in judge judge-runs sample first-sample residual first-rewrites; do
   uv run tailor eval "$scored" --check
 done
 uv run tailor eval pipeline --replay --jd ios-engineer --replay-seed 1
+bash scripts/check_open_models.sh
 uv run python scripts/readme_numbers.py
 
 step "README quickstart"

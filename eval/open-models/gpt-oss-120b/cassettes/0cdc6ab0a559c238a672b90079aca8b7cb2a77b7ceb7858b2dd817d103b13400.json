@@ -1,0 +1,80 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You tailor resume bullets to a job posting without changing what is true. You get facts about one experience, each with an id, and the bullets now on the resume. Rewrite each bullet for the posting and cite the facts it rests on.\n\nRules. A verifier checks them, and a bullet that breaks one is thrown away and replaced by the original, so do not push against them:\n1. No new numbers. Every number must come from a fact you cite; do not add, combine or compute.\n2. No new technologies, products or proper nouns that the cited facts or the tech list do not name.\n3. No absolute words (never, always, guaranteed, zero, every, all, exactly-once, 100%) unless a cited fact says so.\n4. No causes or mechanisms the facts do not state: \"by X\", \"through X\", \"so that X\" only where a fact links X to that result.\n5. Round only the unflattering way: show a number as written or rounded down, never up (3,781 may become 3.7K+, never 3.8K+).\n6. Use the posting's words only where they describe this work accurately.\nAlso: respect the \"must not claim\" list, keep each bullet to one sentence, start it with a past-tense verb, and put every fact you used in sources.\nReturn exactly as many bullets as you are asked for, in the order given.",
+        "role": "system"
+      },
+      {
+        "content": "Posting: Data Platform Engineer at Cobalt Meadow Analytics\nResponsibilities:\n- Build batch data pipelines in Python and SQL that load, test and publish analytics tables.\n- Model data with dbt and schedule it with Airflow.\n- Keep the warehouse fast and the data trustworthy: add tests, track freshness and fix failures.\n- Work with analysts to replace manual reports with automated ones.\nRequirements:\n- Experience with Python, SQL and a columnar warehouse such as Snowflake or DuckDB.\n- Experience with dbt and a workflow scheduler.\n- Care about data quality and the ability to explain a pipeline to non-engineers.\nKeywords:\n- Python\n- SQL\n- columnar warehouse\n- Snowflake\n- DuckDB\n- dbt\n- workflow scheduler\n- Airflow\n- data quality\n- Parquet\n- Docker\n- CI\n\nExperience: Transit Lake: a batch pipeline over public transit feeds\nTech list: Python, DuckDB, dbt, Parquet, Airflow, GitHub Actions\nFacts you may cite:\n[transit-lake#1] Built a batch pipeline that ingests 48 million GTFS-realtime vehicle positions a month into partitioned Parquet files and models them with dbt on DuckDB.\n[transit-lake#2] Loaded one month of data in 6 minutes on a laptop by partitioning by service date and skipping unchanged partitions, down from 41 minutes for a full rebuild.\n[transit-lake#3] Added 37 dbt tests and a freshness check that fails the Airflow run when more than 2% of positions are missing a trip id.\n[transit-lake#4] Published a reproducible sample of 2 million rows and a make target that rebuilds every table and chart in under 10 minutes.\n[transit-lake#scope] EVIDENCE: Airflow run logs on one laptop (8 cores, 16 GB, NVMe), median of 5 runs; volumes from the ingest counters. The agency feed is public; the repository ships only the 2-million-row sample.\nMust not claim:\n- streaming or 'real-time' processing (batch, one load per day)\n- a production deployment (it runs on one laptop and in CI)\n- 'big data' scale (48 million rows a month fits on one machine)\n- data-quality improvements for the agency (the tests check only the pipeline's own inputs)\n\nBullets to rewrite (return exactly 4; bullet k is the rewrite of k):\n1. Built a batch pipeline that ingests 48 million GTFS-realtime vehicle positions a month into partitioned Parquet files and models them with dbt on DuckDB.\n2. Added 37 dbt tests and a freshness check that fails the Airflow run when more than 2% of positions are missing a trip id.\n3. Loaded one month of data in 6 minutes on a laptop by partitioning by service date and skipping unchanged partitions, down from 41 minutes for a full rebuild.\n4. Published a reproducible sample of 2 million rows and a make target that rebuilds every table and chart in under 10 minutes.",
+        "role": "user"
+      }
+    ],
+    "model": "openai-gpt-oss-120b",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bullets": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "sources": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "sources"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "bullets"
+      ],
+      "type": "object"
+    },
+    "seed": 1
+  },
+  "response": {
+    "bullets": [
+      {
+        "sources": [
+          "transit-lake#1"
+        ],
+        "text": "Built a batch pipeline in Python that ingests 48 million GTFS‑realtime vehicle positions per month into partitioned Parquet files and models them with dbt on DuckDB."
+      },
+      {
+        "sources": [
+          "transit-lake#3"
+        ],
+        "text": "Added 37 dbt tests and a freshness check that fails the Airflow run when more than 2 % of positions lack a trip ID, reinforcing data quality."
+      },
+      {
+        "sources": [
+          "transit-lake#2"
+        ],
+        "text": "Reduced the monthly load to 6 minutes on a laptop by partitioning on service date and skipping unchanged partitions, versus a 41‑minute full rebuild."
+      },
+      {
+        "sources": [
+          "transit-lake#4"
+        ],
+        "text": "Published a reproducible 2‑million‑row sample and a make target that rebuilds every table and chart in under 10 minutes, supporting automated reporting."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1012,
+    "output_tokens": 1137
+  }
+}

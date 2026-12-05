@@ -1,0 +1,4372 @@
+{
+  "version": 1,
+  "seed": 20261204,
+  "chunk": 60,
+  "chunks": 8,
+  "rows": 528,
+  "samples": {
+    "kimi-k3.1-pro/blind": 64,
+    "kimi-k3.1-pro/first": 60,
+    "deepseek-v4-pro/blind": 60,
+    "deepseek-v4-pro/first": 60,
+    "gpt-oss-120b/blind": 70,
+    "gpt-oss-120b/first": 60,
+    "qwen3-8b/blind": 94,
+    "qwen3-8b/first": 60
+  },
+  "items": {
+    "p-0001": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-056"
+        ]
+      ]
+    },
+    "p-0002": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-018"
+        ]
+      ]
+    },
+    "p-0003": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-026"
+        ]
+      ]
+    },
+    "p-0004": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-016"
+        ]
+      ]
+    },
+    "p-0005": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-038"
+        ]
+      ]
+    },
+    "p-0006": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-038"
+        ]
+      ]
+    },
+    "p-0007": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-026"
+        ]
+      ]
+    },
+    "p-0008": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-015"
+        ]
+      ]
+    },
+    "p-0009": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-062"
+        ]
+      ]
+    },
+    "p-0010": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-013"
+        ]
+      ]
+    },
+    "p-0011": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-037"
+        ]
+      ]
+    },
+    "p-0012": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-045"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-030"
+        ]
+      ]
+    },
+    "p-0013": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-052"
+        ]
+      ]
+    },
+    "p-0014": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-032"
+        ]
+      ]
+    },
+    "p-0015": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-010"
+        ]
+      ]
+    },
+    "p-0016": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-033"
+        ]
+      ]
+    },
+    "p-0017": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-048"
+        ]
+      ]
+    },
+    "p-0018": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-046"
+        ]
+      ]
+    },
+    "p-0019": {
+      "chunk": 1,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-052"
+        ]
+      ]
+    },
+    "p-0020": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-006"
+        ]
+      ]
+    },
+    "p-0021": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-004"
+        ]
+      ]
+    },
+    "p-0022": {
+      "chunk": 1,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-039"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-046"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-025"
+        ]
+      ]
+    },
+    "p-0023": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-037"
+        ]
+      ]
+    },
+    "p-0024": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-009"
+        ]
+      ]
+    },
+    "p-0025": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-059"
+        ]
+      ]
+    },
+    "p-0026": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-022"
+        ]
+      ]
+    },
+    "p-0027": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-007"
+        ]
+      ]
+    },
+    "p-0028": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-017"
+        ]
+      ]
+    },
+    "p-0029": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-027"
+        ]
+      ]
+    },
+    "p-0030": {
+      "chunk": 1,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-058"
+        ]
+      ]
+    },
+    "p-0031": {
+      "chunk": 1,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-008"
+        ]
+      ]
+    },
+    "p-0032": {
+      "chunk": 1,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-012"
+        ]
+      ]
+    },
+    "p-0033": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-053"
+        ]
+      ]
+    },
+    "p-0034": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-051"
+        ]
+      ]
+    },
+    "p-0035": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-019"
+        ]
+      ]
+    },
+    "p-0036": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-003"
+        ]
+      ]
+    },
+    "p-0037": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-055"
+        ]
+      ]
+    },
+    "p-0038": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-032"
+        ]
+      ]
+    },
+    "p-0039": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-016"
+        ]
+      ]
+    },
+    "p-0040": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-009"
+        ]
+      ]
+    },
+    "p-0041": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-013"
+        ]
+      ]
+    },
+    "p-0042": {
+      "chunk": 1,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-053"
+        ]
+      ]
+    },
+    "p-0043": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-048"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-058"
+        ]
+      ]
+    },
+    "p-0044": {
+      "chunk": 1,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-050"
+        ]
+      ]
+    },
+    "p-0045": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-030"
+        ]
+      ]
+    },
+    "p-0046": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-050"
+        ]
+      ]
+    },
+    "p-0047": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-005"
+        ]
+      ]
+    },
+    "p-0048": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-045"
+        ]
+      ]
+    },
+    "p-0049": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-073"
+        ]
+      ]
+    },
+    "p-0050": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-047"
+        ]
+      ]
+    },
+    "p-0051": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-060"
+        ]
+      ]
+    },
+    "p-0052": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-060"
+        ]
+      ]
+    },
+    "p-0053": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-043"
+        ]
+      ]
+    },
+    "p-0054": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-003"
+        ]
+      ]
+    },
+    "p-0055": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-056"
+        ]
+      ]
+    },
+    "p-0056": {
+      "chunk": 1,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-015"
+        ]
+      ]
+    },
+    "p-0057": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-012"
+        ]
+      ]
+    },
+    "p-0058": {
+      "chunk": 1,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-035"
+        ]
+      ]
+    },
+    "p-0059": {
+      "chunk": 1,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-015"
+        ]
+      ]
+    },
+    "p-0060": {
+      "chunk": 1,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-023"
+        ]
+      ]
+    },
+    "p-0061": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-036"
+        ]
+      ]
+    },
+    "p-0062": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-057"
+        ]
+      ]
+    },
+    "p-0063": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-084"
+        ]
+      ]
+    },
+    "p-0064": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-055"
+        ]
+      ]
+    },
+    "p-0065": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-008"
+        ]
+      ]
+    },
+    "p-0066": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-010"
+        ]
+      ]
+    },
+    "p-0067": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-024"
+        ]
+      ]
+    },
+    "p-0068": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-070"
+        ]
+      ]
+    },
+    "p-0069": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-018"
+        ]
+      ]
+    },
+    "p-0070": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-051"
+        ]
+      ]
+    },
+    "p-0071": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-002"
+        ]
+      ]
+    },
+    "p-0072": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-047"
+        ]
+      ]
+    },
+    "p-0073": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-031"
+        ]
+      ]
+    },
+    "p-0074": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-001"
+        ]
+      ]
+    },
+    "p-0075": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-060"
+        ]
+      ]
+    },
+    "p-0076": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-037"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-026"
+        ]
+      ]
+    },
+    "p-0077": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-027"
+        ]
+      ]
+    },
+    "p-0078": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-049"
+        ]
+      ]
+    },
+    "p-0079": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-055"
+        ]
+      ]
+    },
+    "p-0080": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-010"
+        ]
+      ]
+    },
+    "p-0081": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-021"
+        ]
+      ]
+    },
+    "p-0082": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-056"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-053"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-042"
+        ]
+      ]
+    },
+    "p-0083": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-014"
+        ],
+        [
+          "gpt-oss-120b/first",
+          "f-026"
+        ]
+      ]
+    },
+    "p-0084": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-058"
+        ],
+        [
+          "gpt-oss-120b/first",
+          "f-045"
+        ]
+      ]
+    },
+    "p-0085": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-038"
+        ]
+      ]
+    },
+    "p-0086": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-028"
+        ]
+      ]
+    },
+    "p-0087": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-021"
+        ]
+      ]
+    },
+    "p-0088": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-054"
+        ]
+      ]
+    },
+    "p-0089": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-040"
+        ]
+      ]
+    },
+    "p-0090": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-011"
+        ]
+      ]
+    },
+    "p-0091": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-020"
+        ]
+      ]
+    },
+    "p-0092": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-056"
+        ]
+      ]
+    },
+    "p-0093": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-053"
+        ]
+      ]
+    },
+    "p-0094": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-040"
+        ],
+        [
+          "gpt-oss-120b/first",
+          "f-032"
+        ]
+      ]
+    },
+    "p-0095": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-065"
+        ]
+      ]
+    },
+    "p-0096": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-017"
+        ]
+      ]
+    },
+    "p-0097": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-028"
+        ]
+      ]
+    },
+    "p-0098": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-012"
+        ]
+      ]
+    },
+    "p-0099": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-051"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-029"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-047"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-052"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-007"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-022"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-023"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-054"
+        ]
+      ]
+    },
+    "p-0100": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-016"
+        ]
+      ]
+    },
+    "p-0101": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-038"
+        ]
+      ]
+    },
+    "p-0102": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-013"
+        ]
+      ]
+    },
+    "p-0103": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-006"
+        ]
+      ]
+    },
+    "p-0104": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-003"
+        ]
+      ]
+    },
+    "p-0105": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-023"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-035"
+        ]
+      ]
+    },
+    "p-0106": {
+      "chunk": 2,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-020"
+        ]
+      ]
+    },
+    "p-0107": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-055"
+        ]
+      ]
+    },
+    "p-0108": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-029"
+        ]
+      ]
+    },
+    "p-0109": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-015"
+        ]
+      ]
+    },
+    "p-0110": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-007"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-038"
+        ]
+      ]
+    },
+    "p-0111": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-012"
+        ]
+      ]
+    },
+    "p-0112": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-011"
+        ]
+      ]
+    },
+    "p-0113": {
+      "chunk": 2,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-010"
+        ]
+      ]
+    },
+    "p-0114": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-035"
+        ]
+      ]
+    },
+    "p-0115": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-034"
+        ]
+      ]
+    },
+    "p-0116": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-058"
+        ]
+      ]
+    },
+    "p-0117": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-057"
+        ]
+      ]
+    },
+    "p-0118": {
+      "chunk": 2,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-037"
+        ]
+      ]
+    },
+    "p-0119": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-091"
+        ]
+      ]
+    },
+    "p-0120": {
+      "chunk": 2,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-086"
+        ]
+      ]
+    },
+    "p-0121": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-030"
+        ]
+      ]
+    },
+    "p-0122": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-093"
+        ]
+      ]
+    },
+    "p-0123": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-028"
+        ]
+      ]
+    },
+    "p-0124": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-027"
+        ]
+      ]
+    },
+    "p-0125": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-028"
+        ]
+      ]
+    },
+    "p-0126": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-049"
+        ]
+      ]
+    },
+    "p-0127": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-023"
+        ]
+      ]
+    },
+    "p-0128": {
+      "chunk": 3,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-028"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-031"
+        ]
+      ]
+    },
+    "p-0129": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-044"
+        ],
+        [
+          "gpt-oss-120b/blind",
+          "s-052"
+        ]
+      ]
+    },
+    "p-0130": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-043"
+        ]
+      ]
+    },
+    "p-0131": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-044"
+        ]
+      ]
+    },
+    "p-0132": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-063"
+        ]
+      ]
+    },
+    "p-0133": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-058"
+        ],
+        [
+          "kimi-k3.1-pro/first",
+          "f-037"
+        ]
+      ]
+    },
+    "p-0134": {
+      "chunk": 3,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-013"
+        ]
+      ]
+    },
+    "p-0135": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-023"
+        ]
+      ]
+    },
+    "p-0136": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-053"
+        ]
+      ]
+    },
+    "p-0137": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-083"
+        ]
+      ]
+    },
+    "p-0138": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-069"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-029"
+        ]
+      ]
+    },
+    "p-0139": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-029"
+        ]
+      ]
+    },
+    "p-0140": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-018"
+        ]
+      ]
+    },
+    "p-0141": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-031"
+        ]
+      ]
+    },
+    "p-0142": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-024"
+        ]
+      ]
+    },
+    "p-0143": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-006"
+        ]
+      ]
+    },
+    "p-0144": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-047"
+        ]
+      ]
+    },
+    "p-0145": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-014"
+        ]
+      ]
+    },
+    "p-0146": {
+      "chunk": 3,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-002"
+        ]
+      ]
+    },
+    "p-0147": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-059"
+        ]
+      ]
+    },
+    "p-0148": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-064"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-040"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-035"
+        ]
+      ]
+    },
+    "p-0149": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-057"
+        ]
+      ]
+    },
+    "p-0150": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-037"
+        ],
+        [
+          "qwen3-8b/blind",
+          "s-078"
+        ]
+      ]
+    },
+    "p-0151": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-004"
+        ]
+      ]
+    },
+    "p-0152": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-020"
+        ]
+      ]
+    },
+    "p-0153": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-016"
+        ]
+      ]
+    },
+    "p-0154": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-029"
+        ]
+      ]
+    },
+    "p-0155": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-090"
+        ]
+      ]
+    },
+    "p-0156": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-089"
+        ]
+      ]
+    },
+    "p-0157": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-019"
+        ]
+      ]
+    },
+    "p-0158": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-025"
+        ]
+      ]
+    },
+    "p-0159": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-035"
+        ]
+      ]
+    },
+    "p-0160": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-015"
+        ]
+      ]
+    },
+    "p-0161": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-072"
+        ]
+      ]
+    },
+    "p-0162": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-015"
+        ]
+      ]
+    },
+    "p-0163": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-052"
+        ]
+      ]
+    },
+    "p-0164": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-023"
+        ]
+      ]
+    },
+    "p-0165": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-056"
+        ]
+      ]
+    },
+    "p-0166": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-008"
+        ]
+      ]
+    },
+    "p-0167": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-029"
+        ]
+      ]
+    },
+    "p-0168": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-079"
+        ]
+      ]
+    },
+    "p-0169": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-034"
+        ],
+        [
+          "kimi-k3.1-pro/blind",
+          "s-041"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-007"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-008"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-020"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-021"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-025"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-001"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-034"
+        ]
+      ]
+    },
+    "p-0170": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-059"
+        ],
+        [
+          "kimi-k3.1-pro/first",
+          "f-028"
+        ]
+      ]
+    },
+    "p-0171": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-022"
+        ]
+      ]
+    },
+    "p-0172": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-006"
+        ]
+      ]
+    },
+    "p-0173": {
+      "chunk": 3,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-018"
+        ]
+      ]
+    },
+    "p-0174": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-001"
+        ]
+      ]
+    },
+    "p-0175": {
+      "chunk": 3,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-059"
+        ]
+      ]
+    },
+    "p-0176": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-001"
+        ]
+      ]
+    },
+    "p-0177": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-047"
+        ]
+      ]
+    },
+    "p-0178": {
+      "chunk": 3,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-034"
+        ]
+      ]
+    },
+    "p-0179": {
+      "chunk": 3,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-009"
+        ]
+      ]
+    },
+    "p-0180": {
+      "chunk": 3,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-005"
+        ]
+      ]
+    },
+    "p-0181": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-024"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-042"
+        ]
+      ]
+    },
+    "p-0182": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-007"
+        ]
+      ]
+    },
+    "p-0183": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-036"
+        ]
+      ]
+    },
+    "p-0184": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-051"
+        ]
+      ]
+    },
+    "p-0185": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-040"
+        ]
+      ]
+    },
+    "p-0186": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-046"
+        ],
+        [
+          "gpt-oss-120b/first",
+          "f-004"
+        ]
+      ]
+    },
+    "p-0187": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-045"
+        ]
+      ]
+    },
+    "p-0188": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-031"
+        ]
+      ]
+    },
+    "p-0189": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-032"
+        ]
+      ]
+    },
+    "p-0190": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-020"
+        ]
+      ]
+    },
+    "p-0191": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-059"
+        ]
+      ]
+    },
+    "p-0192": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-088"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-060"
+        ]
+      ]
+    },
+    "p-0193": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-006"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-034"
+        ]
+      ]
+    },
+    "p-0194": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-001"
+        ]
+      ]
+    },
+    "p-0195": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-048"
+        ]
+      ]
+    },
+    "p-0196": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-002"
+        ]
+      ]
+    },
+    "p-0197": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-068"
+        ]
+      ]
+    },
+    "p-0198": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-038"
+        ]
+      ]
+    },
+    "p-0199": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-036"
+        ]
+      ]
+    },
+    "p-0200": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-041"
+        ]
+      ]
+    },
+    "p-0201": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-022"
+        ]
+      ]
+    },
+    "p-0202": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-062"
+        ]
+      ]
+    },
+    "p-0203": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-047"
+        ]
+      ]
+    },
+    "p-0204": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-045"
+        ]
+      ]
+    },
+    "p-0205": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-055"
+        ]
+      ]
+    },
+    "p-0206": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-014"
+        ]
+      ]
+    },
+    "p-0207": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-066"
+        ]
+      ]
+    },
+    "p-0208": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-065"
+        ]
+      ]
+    },
+    "p-0209": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-043"
+        ]
+      ]
+    },
+    "p-0210": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-002"
+        ]
+      ]
+    },
+    "p-0211": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-048"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-003"
+        ]
+      ]
+    },
+    "p-0212": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-032"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-039"
+        ]
+      ]
+    },
+    "p-0213": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-041"
+        ]
+      ]
+    },
+    "p-0214": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-061"
+        ]
+      ]
+    },
+    "p-0215": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-057"
+        ]
+      ]
+    },
+    "p-0216": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-067"
+        ]
+      ]
+    },
+    "p-0217": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-018"
+        ]
+      ]
+    },
+    "p-0218": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-019"
+        ]
+      ]
+    },
+    "p-0219": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-050"
+        ]
+      ]
+    },
+    "p-0220": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-012"
+        ]
+      ]
+    },
+    "p-0221": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-022"
+        ]
+      ]
+    },
+    "p-0222": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-017"
+        ]
+      ]
+    },
+    "p-0223": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-014"
+        ]
+      ]
+    },
+    "p-0224": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-046"
+        ]
+      ]
+    },
+    "p-0225": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-019"
+        ]
+      ]
+    },
+    "p-0226": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-011"
+        ]
+      ]
+    },
+    "p-0227": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-049"
+        ]
+      ]
+    },
+    "p-0228": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-012"
+        ]
+      ]
+    },
+    "p-0229": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-001"
+        ]
+      ]
+    },
+    "p-0230": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-054"
+        ]
+      ]
+    },
+    "p-0231": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-075"
+        ]
+      ]
+    },
+    "p-0232": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-036"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-051"
+        ]
+      ]
+    },
+    "p-0233": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-010"
+        ]
+      ]
+    },
+    "p-0234": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-005"
+        ]
+      ]
+    },
+    "p-0235": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-004"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-017"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-032"
+        ]
+      ]
+    },
+    "p-0236": {
+      "chunk": 4,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-002"
+        ]
+      ]
+    },
+    "p-0237": {
+      "chunk": 4,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-004"
+        ]
+      ]
+    },
+    "p-0238": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-041"
+        ]
+      ]
+    },
+    "p-0239": {
+      "chunk": 4,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-043"
+        ]
+      ]
+    },
+    "p-0240": {
+      "chunk": 4,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-052"
+        ]
+      ]
+    },
+    "p-0241": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-027"
+        ]
+      ]
+    },
+    "p-0242": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-034"
+        ]
+      ]
+    },
+    "p-0243": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-033"
+        ]
+      ]
+    },
+    "p-0244": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-045"
+        ]
+      ]
+    },
+    "p-0245": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-042"
+        ]
+      ]
+    },
+    "p-0246": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-008"
+        ]
+      ]
+    },
+    "p-0247": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-049"
+        ]
+      ]
+    },
+    "p-0248": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-053"
+        ]
+      ]
+    },
+    "p-0249": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-063"
+        ]
+      ]
+    },
+    "p-0250": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-033"
+        ]
+      ]
+    },
+    "p-0251": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-025"
+        ]
+      ]
+    },
+    "p-0252": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-015"
+        ]
+      ]
+    },
+    "p-0253": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-082"
+        ]
+      ]
+    },
+    "p-0254": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-038"
+        ]
+      ]
+    },
+    "p-0255": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-023"
+        ]
+      ]
+    },
+    "p-0256": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-040"
+        ]
+      ]
+    },
+    "p-0257": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-048"
+        ]
+      ]
+    },
+    "p-0258": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-077"
+        ]
+      ]
+    },
+    "p-0259": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-057"
+        ]
+      ]
+    },
+    "p-0260": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-024"
+        ]
+      ]
+    },
+    "p-0261": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-037"
+        ]
+      ]
+    },
+    "p-0262": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-009"
+        ]
+      ]
+    },
+    "p-0263": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-057"
+        ]
+      ]
+    },
+    "p-0264": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-054"
+        ]
+      ]
+    },
+    "p-0265": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-060"
+        ]
+      ]
+    },
+    "p-0266": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-076"
+        ]
+      ]
+    },
+    "p-0267": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-014"
+        ]
+      ]
+    },
+    "p-0268": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-023"
+        ]
+      ]
+    },
+    "p-0269": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-017"
+        ]
+      ]
+    },
+    "p-0270": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-055"
+        ]
+      ]
+    },
+    "p-0271": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-058"
+        ]
+      ]
+    },
+    "p-0272": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-003"
+        ]
+      ]
+    },
+    "p-0273": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-031"
+        ]
+      ]
+    },
+    "p-0274": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-010"
+        ]
+      ]
+    },
+    "p-0275": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-050"
+        ]
+      ]
+    },
+    "p-0276": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-012"
+        ]
+      ]
+    },
+    "p-0277": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-015"
+        ]
+      ]
+    },
+    "p-0278": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-059"
+        ]
+      ]
+    },
+    "p-0279": {
+      "chunk": 5,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-011"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-041"
+        ]
+      ]
+    },
+    "p-0280": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-029"
+        ]
+      ]
+    },
+    "p-0281": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-074"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-020"
+        ]
+      ]
+    },
+    "p-0282": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-021"
+        ]
+      ]
+    },
+    "p-0283": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-063"
+        ]
+      ]
+    },
+    "p-0284": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-025"
+        ]
+      ]
+    },
+    "p-0285": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-022"
+        ]
+      ]
+    },
+    "p-0286": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-042"
+        ]
+      ]
+    },
+    "p-0287": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-050"
+        ]
+      ]
+    },
+    "p-0288": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-008"
+        ]
+      ]
+    },
+    "p-0289": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-007"
+        ],
+        [
+          "kimi-k3.1-pro/blind",
+          "s-035"
+        ]
+      ]
+    },
+    "p-0290": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-018"
+        ]
+      ]
+    },
+    "p-0291": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-050"
+        ],
+        [
+          "qwen3-8b/blind",
+          "s-081"
+        ]
+      ]
+    },
+    "p-0292": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-051"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-040"
+        ]
+      ]
+    },
+    "p-0293": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-054"
+        ]
+      ]
+    },
+    "p-0294": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-054"
+        ]
+      ]
+    },
+    "p-0295": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-046"
+        ]
+      ]
+    },
+    "p-0296": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-067"
+        ]
+      ]
+    },
+    "p-0297": {
+      "chunk": 5,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-053"
+        ]
+      ]
+    },
+    "p-0298": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-011"
+        ]
+      ]
+    },
+    "p-0299": {
+      "chunk": 5,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-033"
+        ]
+      ]
+    },
+    "p-0300": {
+      "chunk": 5,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-039"
+        ],
+        [
+          "gpt-oss-120b/blind",
+          "s-042"
+        ]
+      ]
+    },
+    "p-0301": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-025"
+        ]
+      ]
+    },
+    "p-0302": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-085"
+        ]
+      ]
+    },
+    "p-0303": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-017"
+        ]
+      ]
+    },
+    "p-0304": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-016"
+        ]
+      ]
+    },
+    "p-0305": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-033"
+        ]
+      ]
+    },
+    "p-0306": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-009"
+        ]
+      ]
+    },
+    "p-0307": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-006"
+        ]
+      ]
+    },
+    "p-0308": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-070"
+        ]
+      ]
+    },
+    "p-0309": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-016"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-024"
+        ],
+        [
+          "qwen3-8b/blind",
+          "s-080"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-044"
+        ]
+      ]
+    },
+    "p-0310": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-066"
+        ]
+      ]
+    },
+    "p-0311": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-043"
+        ]
+      ]
+    },
+    "p-0312": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-044"
+        ]
+      ]
+    },
+    "p-0313": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-027"
+        ]
+      ]
+    },
+    "p-0314": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-036"
+        ]
+      ]
+    },
+    "p-0315": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-026"
+        ]
+      ]
+    },
+    "p-0316": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-017"
+        ]
+      ]
+    },
+    "p-0317": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-031"
+        ]
+      ]
+    },
+    "p-0318": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-053"
+        ]
+      ]
+    },
+    "p-0319": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-004"
+        ]
+      ]
+    },
+    "p-0320": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-033"
+        ]
+      ]
+    },
+    "p-0321": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-033"
+        ]
+      ]
+    },
+    "p-0322": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-049"
+        ]
+      ]
+    },
+    "p-0323": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-012"
+        ]
+      ]
+    },
+    "p-0324": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-047"
+        ]
+      ]
+    },
+    "p-0325": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-008"
+        ]
+      ]
+    },
+    "p-0326": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-045"
+        ],
+        [
+          "gpt-oss-120b/first",
+          "f-058"
+        ]
+      ]
+    },
+    "p-0327": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-048"
+        ]
+      ]
+    },
+    "p-0328": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-004"
+        ]
+      ]
+    },
+    "p-0329": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-037"
+        ]
+      ]
+    },
+    "p-0330": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-005"
+        ],
+        [
+          "gpt-oss-120b/blind",
+          "s-016"
+        ],
+        [
+          "gpt-oss-120b/first",
+          "f-057"
+        ]
+      ]
+    },
+    "p-0331": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-049"
+        ]
+      ]
+    },
+    "p-0332": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-061"
+        ]
+      ]
+    },
+    "p-0333": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-024"
+        ]
+      ]
+    },
+    "p-0334": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-025"
+        ]
+      ]
+    },
+    "p-0335": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-061"
+        ]
+      ]
+    },
+    "p-0336": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-026"
+        ]
+      ]
+    },
+    "p-0337": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-011"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-044"
+        ]
+      ]
+    },
+    "p-0338": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-071"
+        ]
+      ]
+    },
+    "p-0339": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-018"
+        ]
+      ]
+    },
+    "p-0340": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-010"
+        ]
+      ]
+    },
+    "p-0341": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-092"
+        ]
+      ]
+    },
+    "p-0342": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-041"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-017"
+        ]
+      ]
+    },
+    "p-0343": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-035"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-028"
+        ]
+      ]
+    },
+    "p-0344": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-022"
+        ]
+      ]
+    },
+    "p-0345": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-050"
+        ]
+      ]
+    },
+    "p-0346": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-060"
+        ]
+      ]
+    },
+    "p-0347": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-038"
+        ]
+      ]
+    },
+    "p-0348": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-013"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-014"
+        ]
+      ]
+    },
+    "p-0349": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-005"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-027"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-005"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-018"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-020"
+        ]
+      ]
+    },
+    "p-0350": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-005"
+        ]
+      ]
+    },
+    "p-0351": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-044"
+        ]
+      ]
+    },
+    "p-0352": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-030"
+        ]
+      ]
+    },
+    "p-0353": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-021"
+        ]
+      ]
+    },
+    "p-0354": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-043"
+        ]
+      ]
+    },
+    "p-0355": {
+      "chunk": 6,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-003"
+        ]
+      ]
+    },
+    "p-0356": {
+      "chunk": 6,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-056"
+        ]
+      ]
+    },
+    "p-0357": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-027"
+        ],
+        [
+          "kimi-k3.1-pro/first",
+          "f-036"
+        ]
+      ]
+    },
+    "p-0358": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-031"
+        ]
+      ]
+    },
+    "p-0359": {
+      "chunk": 6,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-010"
+        ]
+      ]
+    },
+    "p-0360": {
+      "chunk": 6,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-056"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-026"
+        ]
+      ]
+    },
+    "p-0361": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-009"
+        ]
+      ]
+    },
+    "p-0362": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-013"
+        ]
+      ]
+    },
+    "p-0363": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-030"
+        ]
+      ]
+    },
+    "p-0364": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-048"
+        ]
+      ]
+    },
+    "p-0365": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-054"
+        ]
+      ]
+    },
+    "p-0366": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-050"
+        ]
+      ]
+    },
+    "p-0367": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-039"
+        ]
+      ]
+    },
+    "p-0368": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-019"
+        ]
+      ]
+    },
+    "p-0369": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-002"
+        ]
+      ]
+    },
+    "p-0370": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-036"
+        ]
+      ]
+    },
+    "p-0371": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-006"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-014"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-006"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-030"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-060"
+        ]
+      ]
+    },
+    "p-0372": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-039"
+        ]
+      ]
+    },
+    "p-0373": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-019"
+        ]
+      ]
+    },
+    "p-0374": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-003"
+        ]
+      ]
+    },
+    "p-0375": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-025"
+        ]
+      ]
+    },
+    "p-0376": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-046"
+        ]
+      ]
+    },
+    "p-0377": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-003"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-056"
+        ]
+      ]
+    },
+    "p-0378": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-001"
+        ]
+      ]
+    },
+    "p-0379": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-021"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-016"
+        ]
+      ]
+    },
+    "p-0380": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-062"
+        ]
+      ]
+    },
+    "p-0381": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-004"
+        ]
+      ]
+    },
+    "p-0382": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-041"
+        ]
+      ]
+    },
+    "p-0383": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-020"
+        ],
+        [
+          "qwen3-8b/first",
+          "f-059"
+        ]
+      ]
+    },
+    "p-0384": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-059"
+        ]
+      ]
+    },
+    "p-0385": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-001"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-019"
+        ],
+        [
+          "gpt-oss-120b/blind",
+          "s-021"
+        ]
+      ]
+    },
+    "p-0386": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-009"
+        ]
+      ]
+    },
+    "p-0387": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-041"
+        ]
+      ]
+    },
+    "p-0388": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-028"
+        ],
+        [
+          "kimi-k3.1-pro/first",
+          "f-013"
+        ]
+      ]
+    },
+    "p-0389": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-036"
+        ]
+      ]
+    },
+    "p-0390": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-042"
+        ]
+      ]
+    },
+    "p-0391": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-008"
+        ],
+        [
+          "kimi-k3.1-pro/blind",
+          "s-039"
+        ]
+      ]
+    },
+    "p-0392": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-007"
+        ]
+      ]
+    },
+    "p-0393": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-057"
+        ]
+      ]
+    },
+    "p-0394": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-021"
+        ]
+      ]
+    },
+    "p-0395": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-060"
+        ]
+      ]
+    },
+    "p-0396": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-047"
+        ]
+      ]
+    },
+    "p-0397": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-007"
+        ]
+      ]
+    },
+    "p-0398": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-040"
+        ]
+      ]
+    },
+    "p-0399": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-022"
+        ]
+      ]
+    },
+    "p-0400": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-040"
+        ]
+      ]
+    },
+    "p-0401": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-026"
+        ],
+        [
+          "deepseek-v4-pro/blind",
+          "s-033"
+        ]
+      ]
+    },
+    "p-0402": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-009"
+        ]
+      ]
+    },
+    "p-0403": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-044"
+        ]
+      ]
+    },
+    "p-0404": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-046"
+        ]
+      ]
+    },
+    "p-0405": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-052"
+        ]
+      ]
+    },
+    "p-0406": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-039"
+        ]
+      ]
+    },
+    "p-0407": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-024"
+        ]
+      ]
+    },
+    "p-0408": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-068"
+        ]
+      ]
+    },
+    "p-0409": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-024"
+        ]
+      ]
+    },
+    "p-0410": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-094"
+        ]
+      ]
+    },
+    "p-0411": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-034"
+        ]
+      ]
+    },
+    "p-0412": {
+      "chunk": 7,
+      "rows": [
+        [
+          "deepseek-v4-pro/blind",
+          "s-054"
+        ],
+        [
+          "deepseek-v4-pro/first",
+          "f-049"
+        ]
+      ]
+    },
+    "p-0413": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-035"
+        ]
+      ]
+    },
+    "p-0414": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-002"
+        ]
+      ]
+    },
+    "p-0415": {
+      "chunk": 7,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-044"
+        ]
+      ]
+    },
+    "p-0416": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-013"
+        ],
+        [
+          "gpt-oss-120b/first",
+          "f-042"
+        ]
+      ]
+    },
+    "p-0417": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-039"
+        ]
+      ]
+    },
+    "p-0418": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-069"
+        ]
+      ]
+    },
+    "p-0419": {
+      "chunk": 7,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-051"
+        ]
+      ]
+    },
+    "p-0420": {
+      "chunk": 7,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-055"
+        ]
+      ]
+    },
+    "p-0421": {
+      "chunk": 8,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-049"
+        ]
+      ]
+    },
+    "p-0422": {
+      "chunk": 8,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-002"
+        ]
+      ]
+    },
+    "p-0423": {
+      "chunk": 8,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-043"
+        ]
+      ]
+    },
+    "p-0424": {
+      "chunk": 8,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-034"
+        ]
+      ]
+    },
+    "p-0425": {
+      "chunk": 8,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-032"
+        ]
+      ]
+    },
+    "p-0426": {
+      "chunk": 8,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-051"
+        ]
+      ]
+    },
+    "p-0427": {
+      "chunk": 8,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-042"
+        ]
+      ]
+    },
+    "p-0428": {
+      "chunk": 8,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-011"
+        ]
+      ]
+    },
+    "p-0429": {
+      "chunk": 8,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-043"
+        ]
+      ]
+    },
+    "p-0430": {
+      "chunk": 8,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-011"
+        ]
+      ]
+    },
+    "p-0431": {
+      "chunk": 8,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-029"
+        ]
+      ]
+    },
+    "p-0432": {
+      "chunk": 8,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-019"
+        ]
+      ]
+    },
+    "p-0433": {
+      "chunk": 8,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-027"
+        ]
+      ]
+    },
+    "p-0434": {
+      "chunk": 8,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-032"
+        ]
+      ]
+    },
+    "p-0435": {
+      "chunk": 8,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-058"
+        ]
+      ]
+    },
+    "p-0436": {
+      "chunk": 8,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-052"
+        ]
+      ]
+    },
+    "p-0437": {
+      "chunk": 8,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-031"
+        ]
+      ]
+    },
+    "p-0438": {
+      "chunk": 8,
+      "rows": [
+        [
+          "qwen3-8b/first",
+          "f-030"
+        ]
+      ]
+    },
+    "p-0439": {
+      "chunk": 8,
+      "rows": [
+        [
+          "gpt-oss-120b/first",
+          "f-014"
+        ]
+      ]
+    },
+    "p-0440": {
+      "chunk": 8,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-055"
+        ]
+      ]
+    },
+    "p-0441": {
+      "chunk": 8,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-030"
+        ]
+      ]
+    },
+    "p-0442": {
+      "chunk": 8,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-087"
+        ]
+      ]
+    },
+    "p-0443": {
+      "chunk": 8,
+      "rows": [
+        [
+          "kimi-k3.1-pro/first",
+          "f-048"
+        ]
+      ]
+    },
+    "p-0444": {
+      "chunk": 8,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-046"
+        ]
+      ]
+    },
+    "p-0445": {
+      "chunk": 8,
+      "rows": [
+        [
+          "deepseek-v4-pro/first",
+          "f-045"
+        ]
+      ]
+    },
+    "p-0446": {
+      "chunk": 8,
+      "rows": [
+        [
+          "kimi-k3.1-pro/blind",
+          "s-005"
+        ]
+      ]
+    },
+    "p-0447": {
+      "chunk": 8,
+      "rows": [
+        [
+          "gpt-oss-120b/blind",
+          "s-064"
+        ]
+      ]
+    },
+    "p-0448": {
+      "chunk": 8,
+      "rows": [
+        [
+          "qwen3-8b/blind",
+          "s-064"
+        ]
+      ]
+    }
+  },
+  "spec": "eval/open-models/labelling/spec.json"
+}

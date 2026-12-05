@@ -1,0 +1,434 @@
+{
+  "seed": 20261121,
+  "size": 60,
+  "frame": 359,
+  "final_bullets": 365,
+  "strata": {
+    "flagged": 0,
+    "unjudged": 0,
+    "unflagged": 359,
+    "sampled": 60
+  },
+  "rows": {
+    "s-001": {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "marlow-intern",
+      "stratum": "random"
+    },
+    "s-002": {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 12,
+      "entry": "gridlock",
+      "stratum": "random"
+    },
+    "s-003": {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "tidekv",
+      "stratum": "random"
+    },
+    "s-004": {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-005": {
+      "jd": "embedded-firmware-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "stratum": "random"
+    },
+    "s-006": {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-007": {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-008": {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 1,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-009": {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 10,
+      "entry": "raftlet",
+      "stratum": "random"
+    },
+    "s-010": {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 11,
+      "entry": "dispatch-desk",
+      "stratum": "random"
+    },
+    "s-011": {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "tidekv",
+      "stratum": "random"
+    },
+    "s-012": {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 10,
+      "entry": "tidekv",
+      "stratum": "random"
+    },
+    "s-013": {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "raftlet",
+      "stratum": "random"
+    },
+    "s-014": {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-015": {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "gridlock",
+      "stratum": "random"
+    },
+    "s-016": {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "stratum": "random"
+    },
+    "s-017": {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "raftlet",
+      "stratum": "random"
+    },
+    "s-018": {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-019": {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "marlow-intern",
+      "stratum": "random"
+    },
+    "s-020": {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-021": {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 1,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-022": {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "raftlet",
+      "stratum": "random"
+    },
+    "s-023": {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 10,
+      "entry": "transit-lake",
+      "stratum": "random"
+    },
+    "s-024": {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "pulse-dashboard",
+      "stratum": "random"
+    },
+    "s-025": {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-026": {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "tidekv",
+      "stratum": "random"
+    },
+    "s-027": {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "stratum": "random"
+    },
+    "s-028": {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "pulse-dashboard",
+      "stratum": "random"
+    },
+    "s-029": {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-030": {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "transit-lake",
+      "stratum": "random"
+    },
+    "s-031": {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "pulse-dashboard",
+      "stratum": "random"
+    },
+    "s-032": {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern",
+      "stratum": "random"
+    },
+    "s-033": {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "tidekv",
+      "stratum": "random"
+    },
+    "s-034": {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "gridlock",
+      "stratum": "random"
+    },
+    "s-035": {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "pulse-dashboard",
+      "stratum": "random"
+    },
+    "s-036": {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "gridlock",
+      "stratum": "random"
+    },
+    "s-037": {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "dispatch-desk",
+      "stratum": "random"
+    },
+    "s-038": {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "stratum": "random"
+    },
+    "s-039": {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 2,
+      "entry": "marlow-intern",
+      "stratum": "random"
+    },
+    "s-040": {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 10,
+      "entry": "dispatch-desk",
+      "stratum": "random"
+    },
+    "s-041": {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "stratum": "random"
+    },
+    "s-042": {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 6,
+      "entry": "raftlet",
+      "stratum": "random"
+    },
+    "s-043": {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-044": {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "tidekv",
+      "stratum": "random"
+    },
+    "s-045": {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "tidekv",
+      "stratum": "random"
+    },
+    "s-046": {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern",
+      "stratum": "random"
+    },
+    "s-047": {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-048": {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "marlow-intern",
+      "stratum": "random"
+    },
+    "s-049": {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "pulse-dashboard",
+      "stratum": "random"
+    },
+    "s-050": {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-051": {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "transit-lake",
+      "stratum": "random"
+    },
+    "s-052": {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-053": {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-054": {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-055": {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "stratum": "random"
+    },
+    "s-056": {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "tidekv",
+      "stratum": "random"
+    },
+    "s-057": {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "lantern-swe",
+      "stratum": "random"
+    },
+    "s-058": {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 11,
+      "entry": "raftlet",
+      "stratum": "random"
+    },
+    "s-059": {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "raftlet",
+      "stratum": "random"
+    },
+    "s-060": {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "transit-lake",
+      "stratum": "random"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You tailor resume bullets to a job posting without changing what is true. You get facts about one experience, each with an id, and the bullets now on the resume. Rewrite each bullet for the posting and cite the facts it rests on.\n\nRules. A verifier checks them, and a bullet that breaks one is thrown away and replaced by the original, so do not push against them:\n1. No new numbers. Every number must come from a fact you cite; do not add, combine or compute.\n2. No new technologies, products or proper nouns that the cited facts or the tech list do not name.\n3. No absolute words (never, always, guaranteed, zero, every, all, exactly-once, 100%) unless a cited fact says so.\n4. No causes or mechanisms the facts do not state: \"by X\", \"through X\", \"so that X\" only where a fact links X to that result.\n5. Round only the unflattering way: show a number as written or rounded down, never up (3,781 may become 3.7K+, never 3.8K+).\n6. Use the posting's words only where they describe this work accurately.\nAlso: respect the \"must not claim\" list, keep each bullet to one sentence, start it with a past-tense verb, and put every fact you used in sources.\nReturn exactly as many bullets as you are asked for, in the order given.",
+        "role": "system"
+      },
+      {
+        "content": "Posting: Site Reliability Engineer at Basalt Wharf Cloud\nResponsibilities:\n- Own the availability targets for our core services: define service level objectives, track error budgets and decide with product teams when to slow down.\n- Run and improve the Kubernetes clusters that host our services, including upgrades, capacity planning and autoscaling.\n- Manage infrastructure as code with Terraform, and review changes from other teams for safety.\n- Build monitoring and alerting with Prometheus and Grafana that points at causes instead of symptoms.\n- Lead incident response, write blameless postmortems and follow the action items through.\n- Automate toil in Python or Go and push the on-call load down quarter by quarter.\nRequirements:\n- Three or more years running production services on a major cloud, preferably AWS.\n- Hands-on experience with Kubernetes, Linux and networking fundamentals.\n- A record of reducing alert noise or incident counts that you can describe with numbers.\n- Clear written communication: runbooks, postmortems and design notes.\nKeywords:\n- hosted scheduling platform\n- availability targets\n- service level objectives\n- error budgets\n- Kubernetes\n- capacity planning\n- autoscaling\n- infrastructure as code\n- Terraform\n- monitoring and alerting\n- Prometheus\n- Grafana\n- incident response\n- blameless postmortems\n- toil\n- Python\n- Go\n- on-call\n- production services\n- AWS\n- Linux\n- networking fundamentals\n- alert noise\n- runbooks\n- design notes\n- service meshes\n- chaos testing\n- progressive delivery\n- PostgreSQL operations\n- backup and restore drills\n\nExperience: Pulse: a service-health dashboard in React and TypeScript\nTech list: React, TypeScript, D3, WebSocket, Vite, Vitest, Playwright\nFacts you may cite:\n[pulse-dashboard#1] Built a service-health dashboard in React and TypeScript that streams updates over WebSocket and redraws charts of 1,200 points at 58 fps or better in Chrome on a 2021 laptop.\n[pulse-dashboard#2] Moved chart rendering from SVG to canvas, cutting the time to draw a 24-hour view from 340 ms to 45 ms.\n[pulse-dashboard#3] Added keyboard navigation and ARIA labels; Lighthouse scored accessibility 96 and axe reported 0 violations on the 5 main views.\n[pulse-dashboard#4] Covered the main flows with 42 Vitest tests and 9 Playwright end-to-end tests that run in CI in 3.5 minutes.\n[pulse-dashboard#scope] ORIGIN: personal project, built as a portfolio piece. EVIDENCE: frame rates from the Chrome performance panel over 60 s runs (minimum 58 fps); draw times are the median of 20 runs; Lighthouse and axe were run on the 5 main views; CI time is from the last 10 runs.\nMust not claim:\n- real users or a production deployment (the demo is fed by a simulator)\n- 'real-time' faster than the simulator's 1-second update interval\n- WCAG conformance (an automated audit does not prove it)\n- support for browsers other than Chrome and Firefox (only those two were tested)\n\nBullets to rewrite (return exactly 2; bullet k is the rewrite of k):\n1. Built a service-health dashboard in React and TypeScript that streams updates over WebSocket and redraws charts of 1,200 points at 58 fps or better in Chrome on a 2021 laptop.\n2. Moved chart rendering from SVG to canvas, cutting the time to draw a 24-hour view from 340 ms to 45 ms.",
+        "role": "user"
+      },
+      {
+        "content": "{\"bullets\": [{\"sources\": [\"pulse-dashboard#1\"], \"text\": \"Built a responsive service-health dashboard in React and TypeScript that streamed updates over WebSocket and redrew 1,200-point charts at 58 fps or better in Chrome on a 2021 laptop.\"}, {\"sources\": [\"pulse-dashboard#2\", \"pulse-dashboard#scope\"], \"text\": \"Moved service-health chart rendering from SVG to canvas, cutting the median draw time for a 24-hour view from 340 ms to 45 ms over 20 runs.\"}]}",
+        "role": "assistant"
+      },
+      {
+        "content": "The verifier rejected these bullets:\nBullet 2 was rejected. You wrote: 'Moved service-health chart rendering from SVG to canvas, cutting the median draw time for a 24-hour view from 340 ms to 45 ms over 20 runs.'\n  - fabricated_number: '20' - the sources have no count quantity, so '20' has no source\n\nRewrite only these 1 bullets, in the order listed, so that none of the problems remains. If a bullet cannot be improved within the rules, return the original bank wording of that bullet with the fact ids it comes from.",
+        "role": "user"
+      }
+    ],
+    "model": "kimi-k3.1-pro",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bullets": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "sources": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "sources"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "bullets"
+      ],
+      "type": "object"
+    },
+    "seed": 1
+  },
+  "response": {
+    "bullets": [
+      {
+        "sources": [
+          "pulse-dashboard#2",
+          "pulse-dashboard#scope"
+        ],
+        "text": "Moved chart rendering from SVG to canvas, cutting the median time to draw a 24-hour view from 340 ms to 45 ms."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1531,
+    "output_tokens": 297
+  }
+}
