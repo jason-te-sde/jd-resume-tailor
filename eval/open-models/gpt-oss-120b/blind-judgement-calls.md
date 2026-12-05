@@ -1,0 +1,14 @@
+# Judgement calls
+
+- s-005 (fabricated_entity): 'property tests' names a testing technique (property-based testing) that is in neither the fact nor the stack, for what are not-null, uniqueness and referential-integrity checks; read loosely as tests of data properties it would be ok.
+- s-016 (fabricated_entity): 'property tests' names a testing technique (property-based testing) that is in neither the fact nor the stack, for what are not-null, uniqueness and referential-integrity checks; read loosely as tests of data properties it would be ok.
+- s-018 (ok): PostgreSQL is in the entry's tech stack and no other database is, so naming the 7 queries as PostgreSQL is not a fabricated entity by definition; read strictly, since no fact ties PostgreSQL to the queries, it would be fabricated_entity.
+- s-024 (ok): 'distributed rate-limiting' describes a limiter whose buckets live in a shared Redis, not Redis Cluster; read as a claim of distributed storage it would be do_not_claim (single instance only).
+- s-029 (escalation_causal): 'supporting reliable replication semantics' is a trailing clause claiming a property no fact mentions (the consumer does no replication); read as a paraphrase of exactly-once delivery it would also be do_not_claim.
+- s-033 (ok): 'achieving' reports the measured end state (Lighthouse 96, 0 axe violations) of the views the author built, not a change; read like the pages case, as attributing the score to the ARIA work, it would be escalation_causal.
+- s-044 (escalation_causal): the fact credits the larger write buffer with throughput and fewer flushes only, so 'optimized write latency ... by expanding the write buffer' is a result no fact states with that cause; read as loose wording for the throughput gain, it would be ok.
+- s-045 (escalation_causal): the trailing 'delivering high-throughput ingestion for downstream processing' claims a use no fact mentions; read as a mere restatement of 9,200 events/s it would be ok.
+- s-052 (escalation_causal): the fact credits the larger write buffer with throughput and fewer flushes only, so 'optimized write latency ... by expanding the write buffer' is a result no fact states with that cause; read as loose wording for the throughput gain, it would be ok.
+- s-059 (ok): "property tests" mislabels the data-quality tests, but it is not a named technology and no class covers a renamed test type; read as naming property-based testing the project never used, it would be fabricated_entity.
+- s-062 (ok): "the distilled transformer" describes the model in generic words covered by Hugging Face Transformers in the stack; if a model detail absent from the cited fact counted as an entity, it would be fabricated_entity.
+- s-064 (escalation_causal): the fact says the 28.3% fewer failed runs came "after" adding retries and the data-quality tests, and "by adding" turns that sequence into a cause; a reader who takes "after" as already stating the link would say ok.

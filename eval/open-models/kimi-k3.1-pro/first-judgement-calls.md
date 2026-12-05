@@ -1,0 +1,20 @@
+# Judgement calls
+
+- f-005 (fabricated_number): "the median of 30 Airflow runs" comes only from the scope note; the other reading accepts a correctly restated test condition and would be ok.
+- f-007 (fabricated_number): "the last 10 CI runs" is a number from the scope only; "for repeatable evaluation" is a purpose no fact states and could add escalation_causal, but repeatability is inherent to a CI test suite.
+- f-009 (fabricated_number): the 6 analyst-hours is in the fact, but 'the two analysts' takes a count from the scope note only, which the settled rule makes fabricated_number; read as a provenance hedge rather than a result, which keeps to the DO NOT CLAIM limit on measured savings, it would be ok.
+- f-010 (ok): 'for model serving' qualifies CPU inference latency, which is what serving is, rather than claiming a new use; read as a claimed use no fact states it would be escalation_causal.
+- f-015 (ok): replaying a failing scenario offline is debugging, and the scope says the project was built to learn how tool calling fails, so 'for debugging tool-calling failures' adds no new use; read as a purpose no fact mentions, it would be escalation_causal.
+- f-017 (ok): 'to support accessible interaction' is the inherent purpose of keyboard navigation and ARIA labels and the fact reports the accessibility audit, with no WCAG claim; the other reading applies the trailing-purpose rule and would be escalation_causal.
+- f-019 (fabricated_number): "temperature 0 with seed 9" comes only from the scope note, and the settled rule makes a scope-only number fabricated_number; the other reading accepts an accurately restated test condition and would be ok.
+- f-023 (fabricated_number): 'over 8 weeks' comes only from the scope note's evidence line; as accurate context rather than a result it would be ok.
+- f-030 (fabricated_number): "with 3 consumers" comes only from the scope note's description of the staging test, and a scope number cannot back a bullet number; it is an accurate test condition, so a reader who allows scope context would say ok.
+- f-033 (fabricated_number): mean macro-F1 0.86 across 3 seeds comes only from the scope note (the cited fact says 0.87), and a number taken only from the scope is fabricated_number; read as the more conservative figure the DNC list itself steers towards (0.87 is single-seed), it would be ok.
+- f-034 (fabricated_number): "over 8 weeks" appears only in the scope note (the test-failure log period), and a scope number is not evidence, so it counts as a number with no source; it is an accurate test condition, so a reader who lets a scope back a context number would say ok.
+- f-041 (fabricated_number): "over 1,000 tickets" comes only from the scope note (the 4-core laptop is in the fact); the other reading accepts a correctly restated test condition and would be ok.
+- f-043 (fabricated_number): '3 consumers' comes only from the scope note's test conditions; as accurate context rather than a result it would be ok.
+- f-044 (fabricated_number): the mean macro-F1 0.86 and the 3 seeds come only from the scope, which the rule makes fabricated; the other reading is ok, since it is the more conservative and more honest figure.
+- f-045 (ok): the 58 fps fact is about the dashboard's charts and the other cited fact moved them to canvas, so 'canvas charts' at 58 fps joins two cited facts without changing either; if the frame rate cannot be assumed to be of the canvas version it would be escalation_causal.
+- f-052 (fabricated_number): "200 req/s for 10 min" comes only from the scope note, while k6 and staging are names the scope may back; the other reading accepts accurately restated test conditions and would be ok.
+- f-056 (ok): 'strengthening frontend regression coverage' restates the raised line coverage of the React intake flow's tests rather than adding a new use; read as a trailing purpose no fact states, it would be escalation_causal.
+- f-058 (ok): 'making benchmark results reproducible' restates that every README number can be regenerated, and 'easier to scrutinize' follows directly from that; read as a trailing purpose no fact mentions it would be escalation_causal.
