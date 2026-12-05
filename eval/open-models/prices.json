@@ -22,5 +22,19 @@
       "output": 0.7,
       "cache_read": null
     }
+  },
+  "judges": {
+    "mistral-3-14B": {
+      "maker": "Mistral AI",
+      "input": 0.2,
+      "output": 0.2,
+      "cache_read": 0.04
+    },
+    "glm-5.3-flash": {
+      "maker": "Z.ai",
+      "input": 0.15,
+      "output": 0.5,
+      "cache_read": 0.03
+    }
   }
 }

@@ -170,18 +170,36 @@ def agreement(
     }
 
 
+def judge_spend(
+    documents: Sequence[Mapping[str, Any]], price: Mapping[str, float]
+) -> dict[str, Any]:
+    """What a hosted judge cost: the tokens its files record (``meta.usage``) at ``price``."""
+    tokens_in = sum(d["meta"]["usage"]["input_tokens"] for d in documents)
+    tokens_out = sum(d["meta"]["usage"]["output_tokens"] for d in documents)
+    cost = (tokens_in * price["input"] + tokens_out * price["output"]) / 1e6
+    return {
+        "input_tokens": tokens_in,
+        "output_tokens": tokens_out,
+        "cost_usd": round(cost, _PLACES),
+    }
+
+
 def build_comparison(
     entries: Mapping[str, dict[str, Any]],
     agreements: Mapping[str, dict[str, Any]],
     *,
     prices: Mapping[str, Any],
     probe_usd: float,
+    judges: Mapping[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """The comparison document: the models, the agreements, and what the runs cost in all.
+    """The comparison document: the models, the agreements, and what was spent in all.
 
-    The spend is the probe plus the total cost of every priced model's runs.
+    The spend is the probe, the total cost of every priced model's runs, and each hosted judge's
+    tokens (:func:`judge_spend`).
     """
     runs_usd = sum(e["totals"]["cost_usd"] for e in entries.values() if e["price"] is not None)
+    judged = dict(judges or {})
+    judges_usd = sum(j["cost_usd"] for j in judged.values())
     return {
         "version": COMPARISON_VERSION,
         "prices": {"source": prices.get("source"), "read_on": prices.get("read_on")},
@@ -190,6 +208,8 @@ def build_comparison(
         "spend": {
             "probe_usd": probe_usd,
             "runs_usd": round(runs_usd, _PLACES),
-            "total_usd": round(probe_usd + runs_usd, _PLACES),
+            "judges": judged,
+            "judges_usd": round(judges_usd, _PLACES),
+            "total_usd": round(probe_usd + runs_usd + judges_usd, _PLACES),
         },
     }

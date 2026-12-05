@@ -162,3 +162,25 @@ def test_an_agreement_the_spec_names_must_have_both_label_files(
     spec.write_text(json.dumps(document), encoding="utf-8")
     assert main(["eval", "compare", "--spec", str(spec)]) == 2
     assert "missing-labels.jsonl" in capsys.readouterr().err
+
+
+def test_the_spend_counts_the_judges_from_the_usage_their_files_record(
+    spec: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    prices = json.loads((spec.parent / "prices.json").read_text(encoding="utf-8"))
+    prices["judges"] = {"judge": {"input": 1.0, "output": 2.0}}
+    (spec.parent / "prices.json").write_text(json.dumps(prices), encoding="utf-8")
+    document = json.loads(spec.read_text(encoding="utf-8"))
+    document["judges"] = {"judge": ["base/judge-accuracy.json", "base/judge-runs.json"]}
+    spec.write_text(json.dumps(document), encoding="utf-8")
+    assert main(["eval", "compare", "--spec", str(spec)]) == 0, capsys.readouterr().err
+    written = json.loads((spec.parent / "comparison.json").read_text(encoding="utf-8"))
+    tokens_in = 250_417 + 441_298
+    tokens_out = 15_430 + 29_943
+    judges = written["spend"]["judges"]["judge"]
+    assert judges["input_tokens"] == tokens_in, judges
+    assert judges["output_tokens"] == tokens_out, judges
+    assert judges["cost_usd"] == pytest.approx((tokens_in * 1.0 + tokens_out * 2.0) / 1e6)
+    assert written["spend"]["total_usd"] == pytest.approx(
+        written["spend"]["probe_usd"] + written["spend"]["runs_usd"] + judges["cost_usd"]
+    )

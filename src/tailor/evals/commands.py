@@ -19,7 +19,13 @@ from typing import Any, Final
 
 from tailor.bank import Bank, BankError, load_bank
 from tailor.evals.citations import count_citations
-from tailor.evals.compare import CompareError, agreement, build_comparison, model_entry
+from tailor.evals.compare import (
+    CompareError,
+    agreement,
+    build_comparison,
+    judge_spend,
+    model_entry,
+)
 from tailor.evals.first import draw_first_sample, identical_rows, score_first
 from tailor.evals.judge import judge_rows, score_judged
 from tailor.evals.pipeline import (
@@ -1056,11 +1062,16 @@ def _eval_compare(args: argparse.Namespace) -> int:
             name: agreement(_read_labels(Path(pair["first"])), _read_labels(Path(pair["second"])))
             for name, pair in spec.get("agreement", {}).items()
         }
+        judges = {
+            name: judge_spend([_read_json(Path(f)) for f in files], prices["judges"][name])
+            for name, files in spec.get("judges", {}).items()
+        }
         document = build_comparison(
             entries,
             agreements,
             prices=prices,
             probe_usd=float(_read_json(Path(spec["probe"]))["total_cost_usd"]),
+            judges=judges,
         )
         out = Path(spec["out"])
         if args.check:
