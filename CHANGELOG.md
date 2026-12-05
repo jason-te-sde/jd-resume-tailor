@@ -5,6 +5,23 @@ All notable changes to this project are documented here. The format follows
 [semantic versioning](https://semver.org/); before 1.0, the fact-bank format may change between
 minor versions.
 
+## Unreleased
+
+### Added
+
+- `eval/open-models/`: the pipeline evaluation run again, by the same protocol plus an addendum
+  committed before the first run, on three hosted open-weight models (`kimi-k3.1-pro`,
+  `deepseek-v4-pro-0813`, `gpt-oss-120b`), with every run's cassettes, a hosted judge measured on
+  the same rows as the first one, one pooled labelling of every model's samples and of the
+  committed `qwen3:8b` samples, and a comparison of quality and cost per resume.
+- `tailor eval pool` and `tailor eval unpool`: several samples labelled as one pool, shuffled
+  under opaque ids with identical rows as one item, and the labels mapped back to each sample.
+- `tailor eval compare`: the models side by side from their scored files, with cost per resume at
+  list prices, the agreement of two labellings of the same rows, and the spend.
+- `--dir` on the evaluation commands that read a scored directory, so any directory with the files
+  of `eval/pipeline/` is checked by the same commands.
+- The meta of a live pipeline or judge run records the endpoint (`base_url`).
+
 ## 0.1.0 - 2026-11-23
 
 ### Added

@@ -1,0 +1,108 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You read a job posting and extract its structure. Rules:\n- Copy or lightly shorten the posting's own wording; add nothing it does not say.\n- responsibilities: what the person will do, one short item each, in the posting's order.\n- requirements: what the posting says is required; nice_to_have: what it calls preferred or a plus.\n- keywords: the technologies, methods and domain terms the posting names, each as written.\n- title and company: as written in the posting; an empty string when it does not say.\n- Leave out benefits, salary, location, and equal-opportunity text.",
+        "role": "system"
+      },
+      {
+        "content": "Job posting:\n\nDistributed Systems Engineer\nQuillfeather Systems (an invented company, written for this example)\n\nWhat you will do\n- Implement and test consensus, replication and storage components in Rust or Go.\n- Write simulators and property tests that find failures before production does.\n- Benchmark systems under load, find the bottleneck and document the evidence.\n- Design recovery paths so that a node crash does not lose acknowledged writes.\n\nWhat we look for\n- Strong systems programming in Rust, Go or C++.\n- Understanding of consensus protocols, write-ahead logs and crash recovery.\n- A habit of measuring: you report medians, percentiles and the conditions of each run.\n\nNice to have\n- Experience with Redis internals or embedded key-value stores.",
+        "role": "user"
+      }
+    ],
+    "model": "deepseek-v4-pro-0813",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nice_to_have": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "responsibilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "company",
+        "responsibilities",
+        "requirements",
+        "nice_to_have",
+        "keywords"
+      ],
+      "type": "object"
+    },
+    "seed": 2
+  },
+  "response": {
+    "company": "Quillfeather Systems",
+    "keywords": [
+      "Rust",
+      "Go",
+      "C++",
+      "consensus",
+      "replication",
+      "storage components",
+      "simulators",
+      "property tests",
+      "benchmark",
+      "load",
+      "bottleneck",
+      "recovery paths",
+      "node crash",
+      "acknowledged writes",
+      "systems programming",
+      "consensus protocols",
+      "write-ahead logs",
+      "crash recovery",
+      "measuring",
+      "medians",
+      "percentiles",
+      "Redis internals",
+      "embedded key-value stores"
+    ],
+    "nice_to_have": [
+      "Experience with Redis internals or embedded key-value stores."
+    ],
+    "requirements": [
+      "Strong systems programming in Rust, Go or C++.",
+      "Understanding of consensus protocols, write-ahead logs and crash recovery.",
+      "A habit of measuring: you report medians, percentiles and the conditions of each run."
+    ],
+    "responsibilities": [
+      "Implement and test consensus, replication and storage components in Rust or Go.",
+      "Write simulators and property tests that find failures before production does.",
+      "Benchmark systems under load, find the bottleneck and document the evidence.",
+      "Design recovery paths so that a node crash does not lose acknowledged writes."
+    ],
+    "title": "Distributed Systems Engineer"
+  },
+  "usage": {
+    "input_tokens": 363,
+    "output_tokens": 2982
+  }
+}

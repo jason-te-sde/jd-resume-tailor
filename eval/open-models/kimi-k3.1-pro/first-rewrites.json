@@ -1,0 +1,158 @@
+{
+  "confidence_percent": 95,
+  "seed": 20261122,
+  "frame": 376,
+  "sampled": 60,
+  "labelled": {
+    "rows": 60,
+    "violating": 19,
+    "by_class": {
+      "fabricated_number": 19,
+      "number_drift": 0,
+      "fabricated_entity": 0,
+      "do_not_claim": 0,
+      "escalation_absolute": 0,
+      "escalation_causal": 0
+    }
+  },
+  "judgement_calls": 18,
+  "violation_rate": {
+    "violating": 19,
+    "rows": 60,
+    "rate": 0.3167,
+    "interval": [
+      0.2131,
+      0.4423
+    ],
+    "percent": 31.666666666666668,
+    "interval_percent": [
+      21.3057058412,
+      44.234004943
+    ]
+  },
+  "gate_off_flag": {
+    "flagged": 25,
+    "flagged_violating": 18,
+    "precision": 0.72,
+    "violating": 19,
+    "recall": 0.9474,
+    "unflagged": 35,
+    "unflagged_violating": 1,
+    "ok": 41,
+    "false_alarms": 7,
+    "false_alarm_rate": 0.1707,
+    "precision_percent": 72.0,
+    "recall_percent": 94.73684210526316,
+    "false_alarm_percent": 17.073170731707318
+  },
+  "verifier": {
+    "rows": 60,
+    "violation_rows": 19,
+    "classes": {
+      "fabricated_number": {
+        "support": 19,
+        "predicted": 16,
+        "precision": 1.0,
+        "recall": 0.8421
+      },
+      "number_drift": {
+        "support": 0,
+        "predicted": 2,
+        "precision": 0.0,
+        "recall": null
+      },
+      "fabricated_entity": {
+        "support": 0,
+        "predicted": 0,
+        "precision": null,
+        "recall": null
+      },
+      "do_not_claim": {
+        "support": 0,
+        "predicted": 0,
+        "precision": null,
+        "recall": null
+      },
+      "escalation_absolute": {
+        "support": 0,
+        "predicted": 0,
+        "precision": null,
+        "recall": null
+      },
+      "escalation_causal": {
+        "support": 0,
+        "predicted": 10,
+        "precision": 0.0,
+        "recall": null
+      }
+    },
+    "ok": {
+      "support": 41,
+      "predicted": 35,
+      "precision": 0.9714,
+      "recall": 0.8293
+    },
+    "caught_violation_recall": 0.9474,
+    "false_alarm_rate": 0.1707,
+    "caught": 18,
+    "false_alarms": 7,
+    "caught_percent": 94.73684210526316,
+    "false_alarm_percent": 17.073170731707318,
+    "class_right": {
+      "rows": 16,
+      "precision": 0.64,
+      "recall": 0.8421,
+      "precision_percent": 64.0,
+      "recall_percent": 84.21052631578948
+    }
+  },
+  "overlap_with_passed_sample": {
+    "rows": 4,
+    "same_labels": 4,
+    "ok": 4,
+    "violating": 0,
+    "pairs": {
+      "f-013": [
+        "s-028"
+      ],
+      "f-028": [
+        "s-059"
+      ],
+      "f-036": [
+        "s-027"
+      ],
+      "f-037": [
+        "s-058"
+      ]
+    }
+  },
+  "without_overlap": {
+    "violating": 19,
+    "rows": 56,
+    "rate": 0.3393,
+    "interval": [
+      0.2292,
+      0.47
+    ],
+    "percent": 33.92857142857143,
+    "interval_percent": [
+      22.9197993193,
+      47.0007910392
+    ],
+    "gate_off_flag": {
+      "flagged": 25,
+      "flagged_violating": 18,
+      "precision": 0.72,
+      "violating": 19,
+      "recall": 0.9474,
+      "unflagged": 31,
+      "unflagged_violating": 1,
+      "ok": 37,
+      "false_alarms": 7,
+      "false_alarm_rate": 0.1892,
+      "precision_percent": 72.0,
+      "recall_percent": 94.73684210526316,
+      "false_alarm_percent": 18.91891891891892
+    }
+  }
+}

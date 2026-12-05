@@ -155,6 +155,10 @@ jobs:
         # No network and no model: run 22 of the evaluation is rebuilt from
         # eval/pipeline/cassettes and must equal the committed record and its scores.
         run: uv run tailor eval pipeline --replay --jd ios-engineer --replay-seed 1
+      - name: The hosted-model evaluation's scored files are what their committed inputs give
+        # No network and no model: each model's scores, judge verdicts, samples and labels, the
+        # pooled labelling, the judge candidates and the comparison, and one replayed run each.
+        run: bash scripts/check_open_models.sh
       - name: Every figure in the READMEs' measured sections is a value of the files they name
         # The top-level README and every eval/**/README.md.
         run: uv run python scripts/readme_numbers.py

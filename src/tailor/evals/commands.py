@@ -19,6 +19,13 @@ from typing import Any, Final
 
 from tailor.bank import Bank, BankError, load_bank
 from tailor.evals.citations import count_citations
+from tailor.evals.compare import (
+    CompareError,
+    agreement,
+    build_comparison,
+    judge_spend,
+    model_entry,
+)
 from tailor.evals.first import draw_first_sample, identical_rows, score_first
 from tailor.evals.judge import judge_rows, score_judged
 from tailor.evals.pipeline import (
@@ -36,6 +43,7 @@ from tailor.evals.pipeline import (
     tree_state,
     write_results,
 )
+from tailor.evals.pool import PoolError, build_pool, call_lines, unpool
 from tailor.evals.residual import (
     ResidualError,
     draw_sample,
@@ -72,6 +80,58 @@ _ERRORS: Final = (
     OSError,
     json.JSONDecodeError,
 )
+
+
+IN_DIR: Final = {
+    "pipeline": {"out": "results.json"},
+    "judge-runs": {"results": "results.json", "out": "judge-runs.json"},
+    "sample": {
+        "results": "results.json",
+        "judged": "judge-runs.json",
+        "out": "blind-sample.jsonl",
+        "map": "blind-sample-map.json",
+    },
+    "first-sample": {
+        "results": "results.json",
+        "out": "first-sample.jsonl",
+        "map": "first-sample-map.json",
+    },
+    "residual": {
+        "map": "blind-sample-map.json",
+        "labels": "blind-labels.jsonl",
+        "calls": "blind-judgement-calls.md",
+        "out": "residual.json",
+    },
+    "first-rewrites": {
+        "results": "results.json",
+        "map": "first-sample-map.json",
+        "labels": "first-labels.jsonl",
+        "calls": "first-judgement-calls.md",
+        "sample": "first-sample.jsonl",
+        "passed_sample": "blind-sample.jsonl",
+        "passed_labels": "blind-labels.jsonl",
+        "out": "first-rewrites.json",
+    },
+}
+"""The files of a scored directory each command reads or writes, by option, when not given."""
+
+
+def _dir_option(command: argparse.ArgumentParser) -> None:
+    """``--dir``: the scored directory the file options default to."""
+    command.add_argument(
+        "--dir",
+        type=Path,
+        default=PIPELINE_DIR,
+        help=f"the directory the file options default to (default: {PIPELINE_DIR})",
+    )
+
+
+def resolve_paths(args: argparse.Namespace) -> argparse.Namespace:
+    """Fill each file option that was not given with its file in ``--dir``."""
+    for option, name in IN_DIR.get(args.eval_command, {}).items():
+        if getattr(args, option) is None:
+            setattr(args, option, args.dir / name)
+    return args
 
 
 # ---- parsers ---------------------------------------------------------------------------------
@@ -141,10 +201,11 @@ def add_eval_parsers(eval_commands: Any) -> None:
         ),
     )
     _model_options(pipeline, seed=False)
+    _dir_option(pipeline)
     pipeline.add_argument("--jds", type=Path, default=PIPELINE_DIR / "jds")
     pipeline.add_argument("--seeds", default="1,2,3", help="comma-separated (default: 1,2,3)")
     pipeline.add_argument("--cassettes", type=Path, help="where model exchanges are recorded")
-    pipeline.add_argument("--out", type=Path, default=PIPELINE_DIR / "results.json")
+    pipeline.add_argument("--out", type=Path, default=None)
     pipeline.add_argument("--resume", action="store_true", help="continue from the partial file")
     pipeline.add_argument("--replay", action="store_true", help="replay one committed run")
     _check_or_rescore(
@@ -191,8 +252,9 @@ def add_eval_parsers(eval_commands: Any) -> None:
         description="Run the judge on every final bullet of every completed run in --results.",
     )
     _model_options(runs, seed=0)
-    runs.add_argument("--results", type=Path, default=PIPELINE_DIR / "results.json")
-    runs.add_argument("--out", type=Path, default=PIPELINE_DIR / "judge-runs.json")
+    _dir_option(runs)
+    runs.add_argument("--results", type=Path, default=None)
+    runs.add_argument("--out", type=Path, default=None)
     _check_or_rescore(
         runs,
         "recompute the summary, and the bullets judged, from the committed files",
@@ -209,12 +271,13 @@ def add_eval_parsers(eval_commands: Any) -> None:
         ),
     )
     sample.add_argument("--bank", type=Path, default=DEFAULT_BANK)
-    sample.add_argument("--results", type=Path, default=PIPELINE_DIR / "results.json")
-    sample.add_argument("--judged", type=Path, default=PIPELINE_DIR / "judge-runs.json")
+    _dir_option(sample)
+    sample.add_argument("--results", type=Path, default=None)
+    sample.add_argument("--judged", type=Path, default=None)
     sample.add_argument("--seed", type=int, help="the seed of the draw (required to draw)")
     sample.add_argument("--size", type=int, help="random draw size (default: 60)")
-    sample.add_argument("--out", type=Path, default=PIPELINE_DIR / "blind-sample.jsonl")
-    sample.add_argument("--map", type=Path, default=PIPELINE_DIR / "blind-sample-map.json")
+    sample.add_argument("--out", type=Path, default=None)
+    sample.add_argument("--map", type=Path, default=None)
     sample.add_argument("--check", action="store_true", help=_DRAW_CHECK)
 
     first = eval_commands.add_parser(
@@ -227,11 +290,12 @@ def add_eval_parsers(eval_commands: Any) -> None:
         ),
     )
     first.add_argument("--bank", type=Path, default=DEFAULT_BANK)
-    first.add_argument("--results", type=Path, default=PIPELINE_DIR / "results.json")
+    _dir_option(first)
+    first.add_argument("--results", type=Path, default=None)
     first.add_argument("--seed", type=int, help="the seed of the draw (required to draw)")
     first.add_argument("--size", type=int, help="draw size (default: 60)")
-    first.add_argument("--out", type=Path, default=PIPELINE_DIR / "first-sample.jsonl")
-    first.add_argument("--map", type=Path, default=PIPELINE_DIR / "first-sample-map.json")
+    first.add_argument("--out", type=Path, default=None)
+    first.add_argument("--map", type=Path, default=None)
     first.add_argument("--check", action="store_true", help=_DRAW_CHECK)
 
     residual = eval_commands.add_parser(
@@ -242,15 +306,16 @@ def add_eval_parsers(eval_commands: Any) -> None:
             "the random stratum's rate extrapolated over the frame, with an interval."
         ),
     )
-    residual.add_argument("--map", type=Path, default=PIPELINE_DIR / "blind-sample-map.json")
-    residual.add_argument("--labels", type=Path, default=PIPELINE_DIR / "blind-labels.jsonl")
+    _dir_option(residual)
+    residual.add_argument("--map", type=Path, default=None)
+    residual.add_argument("--labels", type=Path, default=None)
     residual.add_argument(
         "--calls",
         type=Path,
-        default=PIPELINE_DIR / "blind-judgement-calls.md",
+        default=None,
         help="the labeller's judgement calls; their number is recorded",
     )
-    residual.add_argument("--out", type=Path, default=PIPELINE_DIR / "residual.json")
+    residual.add_argument("--out", type=Path, default=None)
     residual.add_argument(
         "--check", action="store_true", help="rescore the committed labels and compare"
     )
@@ -264,29 +329,69 @@ def add_eval_parsers(eval_commands: Any) -> None:
             "class) against the labels."
         ),
     )
-    scored.add_argument("--results", type=Path, default=PIPELINE_DIR / "results.json")
-    scored.add_argument("--map", type=Path, default=PIPELINE_DIR / "first-sample-map.json")
-    scored.add_argument("--labels", type=Path, default=PIPELINE_DIR / "first-labels.jsonl")
+    _dir_option(scored)
+    scored.add_argument("--results", type=Path, default=None)
+    scored.add_argument("--map", type=Path, default=None)
+    scored.add_argument("--labels", type=Path, default=None)
     scored.add_argument(
         "--calls",
         type=Path,
-        default=PIPELINE_DIR / "first-judgement-calls.md",
+        default=None,
         help="the labeller's judgement calls; their number is recorded",
     )
-    scored.add_argument("--sample", type=Path, default=PIPELINE_DIR / "first-sample.jsonl")
+    scored.add_argument("--sample", type=Path, default=None)
     scored.add_argument(
         "--passed-sample",
         type=Path,
-        default=PIPELINE_DIR / "blind-sample.jsonl",
+        default=None,
         help="the sample of passed bullets, whose rows the first-rewrite sample may repeat",
     )
-    scored.add_argument("--passed-labels", type=Path, default=PIPELINE_DIR / "blind-labels.jsonl")
-    scored.add_argument("--out", type=Path, default=PIPELINE_DIR / "first-rewrites.json")
+    scored.add_argument("--passed-labels", type=Path, default=None)
+    scored.add_argument("--out", type=Path, default=None)
     scored.add_argument(
         "--check",
         action="store_true",
         help="rescore the committed labels and compare (passes while no label is committed)",
     )
+
+    pool = eval_commands.add_parser(
+        "pool",
+        help="pool several samples for one labelling, shuffled under opaque ids",
+        description=(
+            "Put the rows of the samples a spec names into one pool: rows identical in what a "
+            "labeller sees are one item, the items are shuffled with the spec's seed under ids "
+            "p-0001, ... and cut into chunks. Writes the pool and, separately, its map."
+        ),
+    )
+    pool.add_argument("--spec", type=Path, required=True, help="the pool spec, JSON")
+    pool.add_argument("--check", action="store_true", help=_DRAW_CHECK)
+
+    back = eval_commands.add_parser(
+        "unpool",
+        help="map the pool's labels and judgement calls back to each sample",
+        description=(
+            "Write each sample's label file and judgement-calls file, under the sample's own row "
+            "ids, from the pool's labels and judgement calls and its map."
+        ),
+    )
+    back.add_argument("--spec", type=Path, required=True, help="the pool spec, JSON")
+    back.add_argument(
+        "--check",
+        action="store_true",
+        help="map again and compare with the committed files (passes while no label is committed)",
+    )
+
+    compare = eval_commands.add_parser(
+        "compare",
+        help="the models side by side: quality and cost per resume, from the scored files",
+        description=(
+            "Build the comparison a spec describes: for each model, the scores of its results, "
+            "its labelled first rewrites and residual rate, and its cost per resume at list "
+            "prices; the agreement of two labellings of the same rows; and the total spend."
+        ),
+    )
+    compare.add_argument("--spec", type=Path, required=True, help="the comparison spec, JSON")
+    compare.add_argument("--check", action="store_true", help="build again and compare")
 
 
 # ---- shared ----------------------------------------------------------------------------------
@@ -298,9 +403,15 @@ def _fail(error: BaseException) -> int:
 
 
 def _meta(config: LLMConfig) -> dict[str, Any]:
+    """Who ran what, where: the model, its provider and endpoint, the machine and the start time.
+
+    The endpoint is recorded because a model id does not say who served it; the key is not part
+    of the configuration and so never reaches the record.
+    """
     return {
         "model": config.model,
         "provider": config.provider,
+        "base_url": config.base_url,
         "ollama_version": ollama_version(config.base_url),
         "model_digest": ollama_model_digest(config.base_url, config.model),
         "machine": machine_description(),
@@ -419,7 +530,7 @@ def _pipeline_replay(args: argparse.Namespace) -> int:
     meta, protocol = document["meta"], document["protocol"]
     jd = args.jd or protocol["jd_names"][0]
     seed = args.replay_seed if args.replay_seed is not None else protocol["seeds"][0]
-    cassettes = args.cassettes or PIPELINE_DIR / "cassettes"
+    cassettes = args.cassettes or args.dir / "cassettes"
     problems += replay_subset(
         document,
         bank=load_bank(args.bank),
@@ -862,7 +973,123 @@ def run_judge(args: argparse.Namespace) -> int:
     return EXIT_FINDINGS if any(r["classes"] for r in results) else EXIT_OK
 
 
+# ---- eval pool, unpool -----------------------------------------------------------------------
+
+
+def _pool_inputs(spec: Path) -> tuple[dict[str, Any], dict[str, list[Any]]]:
+    """The spec and the rows of every sample it names, in the spec's order."""
+    document = _read_json(spec)
+    samples = {
+        name: _read_jsonl(Path(entry["sample"])) for name, entry in document["samples"].items()
+    }
+    return document, samples
+
+
+def _eval_pool(args: argparse.Namespace) -> int:
+    try:
+        spec, samples = _pool_inputs(args.spec)
+        items, mapping = build_pool(samples, seed=int(spec["seed"]), chunk=int(spec["chunk"]))
+        mapping = {**mapping, "spec": str(args.spec)}
+        pool, map_path = Path(spec["pool"]), Path(spec["map"])
+        if args.check:
+            problems = differences(str(pool), _read_jsonl(pool), items)
+            problems += differences(str(map_path), _read_json(map_path), mapping)
+            return _checked(problems, f"{pool} and {map_path} are the pool the spec gives")
+        pool.parent.mkdir(parents=True, exist_ok=True)
+        pool.write_text(_jsonl(items), encoding="utf-8")
+        map_path.write_text(json.dumps(mapping, indent=2) + "\n", encoding="utf-8")
+    except (*_ERRORS, PoolError, KeyError) as error:
+        return _fail(error)
+    print(
+        f"wrote {pool} ({len(items)} items from {mapping['rows']} rows of "
+        f"{len(samples)} samples, {mapping['chunks']} chunks of at most {mapping['chunk']}) "
+        f"and {map_path}"
+    )
+    return EXIT_OK
+
+
+def _eval_unpool(args: argparse.Namespace) -> int:
+    try:
+        spec = _read_json(args.spec)
+        labels_path, calls_path = Path(spec["labels"]), Path(spec["calls"])
+        if args.check and not labels_path.exists():
+            print(f"ok: no pool labels ({labels_path}), so there is nothing to map back")
+            return EXIT_OK
+        back = unpool(
+            _read_json(Path(spec["map"])),
+            _read_labels(labels_path),
+            calls=call_lines(calls_path.read_text(encoding="utf-8")),
+        )
+        problems: list[str] = []
+        for name, entry in spec["samples"].items():
+            labels_out, calls_out = Path(entry["labels"]), Path(entry["calls"])
+            if args.check:
+                problems += differences(
+                    str(labels_out), _read_jsonl(labels_out), back[name]["labels"]
+                )
+                if calls_out.read_text(encoding="utf-8") != back[name]["calls"]:
+                    problems.append(f"{calls_out} is not the calls the pool gives")
+                continue
+            labels_out.parent.mkdir(parents=True, exist_ok=True)
+            labels_out.write_text(_jsonl(back[name]["labels"]), encoding="utf-8")
+            calls_out.write_text(back[name]["calls"], encoding="utf-8")
+        if args.check:
+            return _checked(problems, "every sample's labels and calls are what the pool gives")
+    except (*_ERRORS, PoolError, KeyError) as error:
+        return _fail(error)
+    print(f"wrote the labels and judgement calls of {len(back)} samples")
+    return EXIT_OK
+
+
+# ---- eval compare ----------------------------------------------------------------------------
+
+
+def _eval_compare(args: argparse.Namespace) -> int:
+    try:
+        spec = _read_json(args.spec)
+        prices = _read_json(Path(spec["prices"]))
+        entries: dict[str, Any] = {}
+        for name, model in spec["models"].items():
+            base = Path(model["dir"])
+            price_key = model.get("price")
+            entries[name] = model_entry(
+                _read_json(Path(model.get("results", base / "results.json"))),
+                _read_json(Path(model.get("first_rewrites", base / "first-rewrites.json"))),
+                _read_json(Path(model.get("residual", base / "residual.json"))),
+                prices["models"][price_key] if price_key is not None else None,
+            )
+        agreements = {
+            name: agreement(_read_labels(Path(pair["first"])), _read_labels(Path(pair["second"])))
+            for name, pair in spec.get("agreement", {}).items()
+        }
+        judges = {
+            name: judge_spend([_read_json(Path(f)) for f in files], prices["judges"][name])
+            for name, files in spec.get("judges", {}).items()
+        }
+        document = build_comparison(
+            entries,
+            agreements,
+            prices=prices,
+            probe_usd=float(_read_json(Path(spec["probe"]))["total_cost_usd"]),
+            judges=judges,
+        )
+        out = Path(spec["out"])
+        if args.check:
+            return _checked(
+                differences(out.name, _read_json(out), document),
+                f"{out} is what its scored files give",
+            )
+        _write_json(out, document)
+    except (*_ERRORS, CompareError, KeyError) as error:
+        return _fail(error)
+    print(f"wrote {out}: {len(entries)} models, spend ${document['spend']['total_usd']:.2f}")
+    return EXIT_OK
+
+
 _HANDLERS: Final = {
+    "compare": _eval_compare,
+    "pool": _eval_pool,
+    "unpool": _eval_unpool,
     "pipeline": _pipeline,
     "judge": _eval_judge,
     "judge-runs": _eval_judge_runs,
@@ -875,4 +1102,4 @@ _HANDLERS: Final = {
 
 def run_eval(args: argparse.Namespace) -> int:
     """Run an evaluation subcommand other than ``verifier``."""
-    return _HANDLERS[args.eval_command](args)
+    return _HANDLERS[args.eval_command](resolve_paths(args))

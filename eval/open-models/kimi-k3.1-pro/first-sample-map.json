@@ -1,0 +1,370 @@
+{
+  "seed": 20261122,
+  "size": 60,
+  "frame": 376,
+  "rewritten": 376,
+  "structural": 0,
+  "sampled": 60,
+  "rows": {
+    "f-001": {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 11,
+      "entry": "ticket-triage"
+    },
+    "f-002": {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern"
+    },
+    "f-003": {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 13,
+      "entry": "gridlock"
+    },
+    "f-004": {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "ticket-triage"
+    },
+    "f-005": {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern"
+    },
+    "f-006": {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "raftlet"
+    },
+    "f-007": {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 11,
+      "entry": "dispatch-desk"
+    },
+    "f-008": {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "tidekv"
+    },
+    "f-009": {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "marlow-intern"
+    },
+    "f-010": {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "ticket-triage"
+    },
+    "f-011": {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 5,
+      "entry": "gridlock"
+    },
+    "f-012": {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "tidekv"
+    },
+    "f-013": {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "tidekv"
+    },
+    "f-014": {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe"
+    },
+    "f-015": {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "dispatch-desk"
+    },
+    "f-016": {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "raftlet"
+    },
+    "f-017": {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "pulse-dashboard"
+    },
+    "f-018": {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "raftlet"
+    },
+    "f-019": {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "dispatch-desk"
+    },
+    "f-020": {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe"
+    },
+    "f-021": {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "tidewell-coop"
+    },
+    "f-022": {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "lantern-swe"
+    },
+    "f-023": {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "marlow-intern"
+    },
+    "f-024": {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 10,
+      "entry": "raftlet"
+    },
+    "f-025": {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "marlow-intern"
+    },
+    "f-026": {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe"
+    },
+    "f-027": {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 9,
+      "entry": "gridlock"
+    },
+    "f-028": {
+      "jd": "ios-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe"
+    },
+    "f-029": {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "tidekv"
+    },
+    "f-030": {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "lantern-swe"
+    },
+    "f-031": {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern"
+    },
+    "f-032": {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 7,
+      "entry": "raftlet"
+    },
+    "f-033": {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 10,
+      "entry": "ticket-triage"
+    },
+    "f-034": {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 3,
+      "entry": "marlow-intern"
+    },
+    "f-035": {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "ticket-triage"
+    },
+    "f-036": {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe"
+    },
+    "f-037": {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "tidekv"
+    },
+    "f-038": {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "dispatch-desk"
+    },
+    "f-039": {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern"
+    },
+    "f-040": {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "tidekv"
+    },
+    "f-041": {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "ticket-triage"
+    },
+    "f-042": {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "tidekv"
+    },
+    "f-043": {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe"
+    },
+    "f-044": {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "ticket-triage"
+    },
+    "f-045": {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "pulse-dashboard"
+    },
+    "f-046": {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 11,
+      "entry": "raftlet"
+    },
+    "f-047": {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "tidekv"
+    },
+    "f-048": {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "transit-lake"
+    },
+    "f-049": {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "dispatch-desk"
+    },
+    "f-050": {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "dispatch-desk"
+    },
+    "f-051": {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "lantern-swe"
+    },
+    "f-052": {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "lantern-swe"
+    },
+    "f-053": {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 12,
+      "entry": "gridlock-bench"
+    },
+    "f-054": {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 14,
+      "entry": "gridlock-bench"
+    },
+    "f-055": {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "lantern-swe"
+    },
+    "f-056": {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "tidewell-coop"
+    },
+    "f-057": {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 12,
+      "entry": "gridlock-bench"
+    },
+    "f-058": {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 13,
+      "entry": "gridlock-bench"
+    },
+    "f-059": {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "dispatch-desk"
+    },
+    "f-060": {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 10,
+      "entry": "ticket-triage"
+    }
+  }
+}

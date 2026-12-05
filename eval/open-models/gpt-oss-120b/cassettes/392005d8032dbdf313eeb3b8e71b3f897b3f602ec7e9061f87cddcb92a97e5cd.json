@@ -1,0 +1,105 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You read a job posting and extract its structure. Rules:\n- Copy or lightly shorten the posting's own wording; add nothing it does not say.\n- responsibilities: what the person will do, one short item each, in the posting's order.\n- requirements: what the posting says is required; nice_to_have: what it calls preferred or a plus.\n- keywords: the technologies, methods and domain terms the posting names, each as written.\n- title and company: as written in the posting; an empty string when it does not say.\n- Leave out benefits, salary, location, and equal-opportunity text.",
+        "role": "system"
+      },
+      {
+        "content": "Job posting:\n\nEngineering Manager, Data Services\nSorrel Ridge Software (an invented company, written for this evaluation)\n\nAbout the role\nSorrel Ridge sells inventory software to small manufacturers. The data services team of seven engineers owns our integrations and reporting. We are looking for a manager who can grow the team and keep delivery steady.\n\nWhat you will do\n- Manage and develop a team of seven engineers: hiring, onboarding, one-on-ones, feedback and promotions.\n- Own the team's roadmap and delivery with product management, and report progress to the director.\n- Set the team's engineering practices: code review, on-call, incident follow-up and planning.\n- Handle performance concerns with care and clarity.\n- Work with customers' technical staff on integration problems.\n- Stay close enough to the code to review designs and ask good questions.\n\nWhat we look for\n- Three or more years managing engineers and five or more years as an engineer.\n- A track record of building a team and keeping it healthy through change.\n- Experience with data integrations, APIs and relational databases.\n- Strong communication with executives and customers.\n\nNice to have\n- Experience managing a team through a platform migration.\n- Experience with budgeting and vendor selection.",
+        "role": "user"
+      }
+    ],
+    "model": "openai-gpt-oss-120b",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nice_to_have": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "responsibilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "company",
+        "responsibilities",
+        "requirements",
+        "nice_to_have",
+        "keywords"
+      ],
+      "type": "object"
+    },
+    "seed": 1
+  },
+  "response": {
+    "company": "Sorrel Ridge Software",
+    "keywords": [
+      "inventory software",
+      "small manufacturers",
+      "data services",
+      "integrations",
+      "reporting",
+      "engineers",
+      "roadmap",
+      "product management",
+      "code review",
+      "on-call",
+      "incident follow-up",
+      "APIs",
+      "relational databases",
+      "platform migration",
+      "budgeting",
+      "vendor selection"
+    ],
+    "nice_to_have": [
+      "Experience managing a team through a platform migration.",
+      "Experience with budgeting and vendor selection."
+    ],
+    "requirements": [
+      "Three or more years managing engineers and five or more years as an engineer.",
+      "A track record of building a team and keeping it healthy through change.",
+      "Experience with data integrations, APIs and relational databases.",
+      "Strong communication with executives and customers."
+    ],
+    "responsibilities": [
+      "Manage and develop a team of seven engineers: hiring, onboarding, one‑on‑ones, feedback and promotions.",
+      "Own the team's roadmap and delivery with product management, and report progress to the director.",
+      "Set the team's engineering practices: code review, on‑call, incident follow‑up and planning.",
+      "Handle performance concerns with care and clarity.",
+      "Work with customers' technical staff on integration problems.",
+      "Stay close enough to the code to review designs and ask good questions."
+    ],
+    "title": "Engineering Manager, Data Services"
+  },
+  "usage": {
+    "input_tokens": 439,
+    "output_tokens": 513
+  }
+}

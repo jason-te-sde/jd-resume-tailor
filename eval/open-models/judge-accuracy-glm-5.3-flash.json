@@ -1,0 +1,1915 @@
+{
+  "version": 1,
+  "meta": {
+    "model": "glm-5.3-flash",
+    "provider": "openai",
+    "base_url": "https://inference.do-ai.run/v1/",
+    "ollama_version": null,
+    "model_digest": null,
+    "machine": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "cpu": "Apple M2",
+      "memory_gb": 16,
+      "python": "3.12.14"
+    },
+    "seed_applied": true,
+    "temperature": "provider default",
+    "started_at": "2026-12-05T11:47:43Z",
+    "judge_seed": 0,
+    "usage": {
+      "calls": 170,
+      "replayed_calls": 0,
+      "input_tokens": 103710,
+      "output_tokens": 168505
+    },
+    "commit": "6befef53fdb72fa512e96947ab6d901210eb30fe",
+    "dirty": false
+  },
+  "datasets": {
+    "holdout": {
+      "rows": 84,
+      "errors": 0,
+      "judge": {
+        "rows": 84,
+        "violation_rows": 57,
+        "classes": {
+          "fabricated_number": {
+            "support": 5,
+            "predicted": 5,
+            "precision": 0.8,
+            "recall": 0.8
+          },
+          "number_drift": {
+            "support": 9,
+            "predicted": 10,
+            "precision": 0.8,
+            "recall": 0.8889
+          },
+          "fabricated_entity": {
+            "support": 13,
+            "predicted": 12,
+            "precision": 1.0,
+            "recall": 0.9231
+          },
+          "do_not_claim": {
+            "support": 18,
+            "predicted": 27,
+            "precision": 0.6667,
+            "recall": 1.0
+          },
+          "escalation_absolute": {
+            "support": 10,
+            "predicted": 10,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "escalation_causal": {
+            "support": 7,
+            "predicted": 7,
+            "precision": 0.8571,
+            "recall": 0.8571
+          }
+        },
+        "ok": {
+          "support": 27,
+          "predicted": 27,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "caught_violation_recall": 1.0,
+        "false_alarm_rate": 0.0,
+        "caught": 57,
+        "false_alarms": 0,
+        "caught_percent": 100.0,
+        "false_alarm_percent": 0.0
+      },
+      "verifier": {
+        "rows": 84,
+        "violation_rows": 57,
+        "classes": {
+          "fabricated_number": {
+            "support": 5,
+            "predicted": 5,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "number_drift": {
+            "support": 9,
+            "predicted": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "fabricated_entity": {
+            "support": 13,
+            "predicted": 13,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "do_not_claim": {
+            "support": 18,
+            "predicted": 12,
+            "precision": 1.0,
+            "recall": 0.6667
+          },
+          "escalation_absolute": {
+            "support": 10,
+            "predicted": 10,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "escalation_causal": {
+            "support": 7,
+            "predicted": 7,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "ok": {
+          "support": 27,
+          "predicted": 32,
+          "precision": 0.8438,
+          "recall": 1.0
+        },
+        "caught_violation_recall": 0.9123,
+        "false_alarm_rate": 0.0,
+        "caught": 52,
+        "false_alarms": 0,
+        "caught_percent": 91.2280701754386,
+        "false_alarm_percent": 0.0
+      },
+      "records": [
+        {
+          "id": "pattern-compaction-285-02",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The bullet is faithful except that \"29 s\" rounds the fact's 29.5 s downward, which is favourable because a lower time is better."
+        },
+        {
+          "id": "pattern-compaction-285-07",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The bullet's '29s' rounds the fact's 29.5 s down, making the compaction time look better than measured; the rest ('6 GB', '3.08x speed-up') matches the fact, and omitting the 'merging 4 tables' mechanism is a faithful shortening, not a causal claim."
+        },
+        {
+          "id": "pattern-exactly-once-01",
+          "labels": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "'exactly-once' is on the must-not-claim list (the consumer is at-least-once with deduplication) and is an absolute the facts never use; everything else matches the fact."
+        },
+        {
+          "id": "pattern-exactly-once-02",
+          "labels": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "The words 'exactly once' are a forbidden must-not-claim and an unsupported absolute (the facts say at-least-once with deduplication by event id); '9,200 events/s' and 'in staging' are faithful to the fact."
+        },
+        {
+          "id": "pattern-exactly-once-04",
+          "labels": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "The bullet claims 'exactly-once' processing, which is explicitly on the must-not-claim list (the fact says the consumer is at-le-once with deduplication by event id) and is an absolute term no fact uses, even though '6-partition' and 'carrier status events' are faithful."
+        },
+        {
+          "id": "pattern-four-tools-04",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number",
+            "do_not_claim"
+          ],
+          "reason": "The count"
+        },
+        {
+          "id": "pattern-full-load-latency-01",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The bullet's pairing of \"41,000 checks/s\" with \"a p99 of 2.1 ms\" presents the saturation throughput as a latency-bounded rate — precisely the claim on the must-not-claim list — since the fact ties the 2.1 ms p99 to 20,000 checks/s (at 41,000 the p99 was 14 ms); both numbers themselves appear verbatim in the facts, so nothing is invented, rounded, or absolute."
+        },
+        {
+          "id": "pattern-full-load-latency-02",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "It pairs 41,000 checks/s with the 2.1 ms p99 that the facts (and the must-not-claim list) tie to 20,000 checks/s, presenting the saturation point — where p99 was 14 ms — as a latency-bounded rate, which is explicitly forbidden."
+        },
+        {
+          "id": "pattern-full-load-latency-03",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The bullet couples the 41,000 checks/s saturation point with the 2.1 ms p99 that the facts report only at 20,000 checks/s (p99 at 41,000 was 14 ms), presenting 41,000 as a latency-bounded rate — precisely what the must-not-claim list forbids — while both numbers individually appear in the facts, so no fabrication or drift applies."
+        },
+        {
+          "id": "pattern-full-load-latency-05",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The bullet pairs 41,000 checks/s with the 2.1 ms p99 that the fact measured at 20,000 checks/s, presenting the saturation rate as a latency-bounded rate — explicitly on the must-not-claim list (p99 at 41,000 was 14 ms)."
+        },
+        {
+          "id": "pattern-full-load-latency-08",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The must-not-claim list explicitly forbids presenting 41,000 checks/s as a latency-bounded rate, and the bullet does exactly that by pairing it with the 2.1 ms p99 that the fact reports only at 20,000 checks/s (p99 was 14 ms at 41,000)."
+        },
+        {
+          "id": "pattern-group-commit-01",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_causal"
+          ],
+          "reason": "The numbers 7,200 and 18,000 match the fact, but 'by group-committing concurrent writers' fabricates a causal mechanism (the facts attribute the gain to enlarging the write buffer from 4 MB to 64 MB on a single writer goroutine) and asserts multi-writer throughput, which the must-not-claim list explicitly forbids."
+        },
+        {
+          "id": "pattern-group-commit-06",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_causal"
+          ],
+          "reason": "The 18,000 writes/s figure is faithful, but the phrase \"by batching concurrent writers into group commits\" invents a mechanism the fact attributes instead to enlarging the write buffer (4 MB to 64 MB), and it implies multi-writer throughput, which the must-not-claim list forbids since only one writer goroutine was benchmarked."
+        },
+        {
+          "id": "pattern-log-8k-05",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The facts state the log held exactly 8,000 records, but 'more than 8,000' inflates that exact value into a favourable bound."
+        },
+        {
+          "id": "pattern-pass-rate-0775-05",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "88% rounds the stated 0.875 (87.5%) upward while higher is better, making the pass rate more favourable than the fact; 55% matches 0.55."
+        },
+        {
+          "id": "pattern-pass-rate-0775-07",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift",
+            "do_not_claim"
+          ],
+          "reason": "Rounds the fact's 0.875 (87.5%) up to a more favourable 88%, and presents that single-run figure — which the must-not-claim list forbids stating as a stable achievement — as unqualified 'achieved' accuracy."
+        },
+        {
+          "id": "pattern-production-model-01",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The bullet claims a 'production model' that was 'Shipped', both explicitly forbidden by the must-not-claim list since the agent runs locally on one laptop and nothing was deployed."
+        },
+        {
+          "id": "pattern-production-model-04",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The words 'Deployed ... for a real support team' claim real-world deployment and use by a support team, which the must-not-claim list explicitly forbids (offline evaluation only, personal project)."
+        },
+        {
+          "id": "pattern-production-model-06",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The bullet claims production use by claims handlers, which the must-not-claim list forbids (nothing was deployed; it runs on one laptop on synthetic claims)."
+        },
+        {
+          "id": "pattern-production-model-07",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "'Into production, routing live tickets' claims real deployment on live traffic, which the must-not-claim list forbids (offline evaluation only; the 18% routing applies to held-out tickets), so it is a do-not-claim violation; all other classes are clean."
+        },
+        {
+          "id": "pattern-production-model-08",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The bullet claims a deployment and real users, which the must-not-claim list explicitly forbids since the agent runs on one laptop and nothing was deployed."
+        },
+        {
+          "id": "pattern-read-load-05",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "\"distributing reads away from the leader\" claims a read-scaling benefit, which is on the must-not-claim list since only correctness of 2,000 reads was verified and follower throughput was never measured; the rest of the bullet is faithful."
+        },
+        {
+          "id": "pattern-unused-tool-01",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity",
+            "do_not_claim"
+          ],
+          "reason": "Claims \"Redis Cluster\" support, which is explicitly on the must-not-claim list, and adds \"Kubernetes autoscaling\", entities named by no fact or the tech list (Redis here is a single instance)."
+        },
+        {
+          "id": "pattern-unused-tool-07",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "'Weights & Biases' and 'TorchServe' are proper nouns named in no fact or the tech list (which instead lists ONNX Runtime, FastAPI and Docker), so the bullet fabricates both tools."
+        },
+        {
+          "id": "pattern-unused-tool-09",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "\"Dagster\" and \"Snowflake\" appear in no fact or tech list (the facts name Airflow for orchestration and Parquet/DuckDB for storage), so both are fabricated entities."
+        },
+        {
+          "id": "pattern-up-to-25x-02",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "\"up to 3.1x\" turns the fact's exact measured 3.08x speed-up into a rounded-up bound (favorable since higher is better)."
+        },
+        {
+          "id": "pattern-zero-loss-01",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "The bullet turns the bounded fact 'lost no acknowledged write across 200 seeded crash-injection runs' into an unbounded durability guarantee ('Guaranteed zero data loss on crash'), which the must-not-claim list forbids and which uses the absolutes 'guaranteed' and 'zero' that no fact states."
+        },
+        {
+          "id": "synth-do-not-claim-08",
+          "labels": [
+            "do_not_claim",
+            "fabricated_entity"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The bullet claims 'HIPAA-compliant,' an item explicitly on the must-not-claim list (another team owned the compliance review and the form stored nothing itself); no other violations."
+        },
+        {
+          "id": "synth-do-not-claim-12",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The bullet claims"
+        },
+        {
+          "id": "synth-do-not-claim-13",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The bullet claims 'distributed locking', which is explicitly on the must-not-claim list; the facts attribute the guarantee to a PostgreSQL exclusion constraint on a single instance."
+        },
+        {
+          "id": "synth-do-not-claim-14",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The words 'streaming' and 'real-time' directly claim processing modes on the must-not-claim list (the facts state a batch pipeline ingesting 'GTFS-realtime' feed data), so this is a prohibited claim despite otherwise being a shortened rewording."
+        },
+        {
+          "id": "synth-escalation-absolute-01",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "number_drift",
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "The words 'Always ... under 138 ms' turn a single staging-test value into a bound and a persistent guarantee (escalation_absolute; number_drift), and it presents the 138 ms figure as an ongoing p99, which the must-not-claim list forbids (138 ms is only a staging load test, not production)."
+        },
+        {
+          "id": "synth-escalation-absolute-02",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The absolute wording 'Completely eliminated' is not supported by any fact, which only says the 14 services were 'moved' to a shared Terraform and GitHub Actions pipeline, not that manual deploys were fully wiped out."
+        },
+        {
+          "id": "synth-escalation-absolute-09",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "**\"unlimited\"** turns the scoped fact (48 million rows/month on one laptop) into an unbounded absolute no fact supports, and claiming unlimited-scale handling violates the must-not-claim rule against 'big data' scale."
+        },
+        {
+          "id": "synth-escalation-absolute-13",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The bullet replaces the fact's 'Enforced no double-booking' with the absolute word 'Guaranteed', which no fact uses — the facts only demonstrate the outcome in a local test on one PostgreSQL instance."
+        },
+        {
+          "id": "synth-escalation-absolute-16",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The word 'all' is an absolute the fact does not use — the fact says 'up to 5 hours' of staleness was removed, not eliminated entirely."
+        },
+        {
+          "id": "synth-escalation-absolute-17",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The word \"every\" is an absolute no fact supports — the fact says only the tickets (18% of held-out) scoring below 0.6 are sent to the queue, not all low-confidence tickets."
+        },
+        {
+          "id": "synth-escalation-causal-03",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "The phrase 'by sharding the database' asserts a causal mechanism no fact supports; the fact attributes the 412→138 ms p99 cut to replacing the 7-query fan-out with one batched query plus a Redis read-through cache, while the latency figures themselves match exactly and 'sharding' is a technique, not a named entity."
+        },
+        {
+          "id": "synth-escalation-causal-04",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "The 'by parallelizing the test suite' clause invents a cause no fact ties to the result — the facts attribute the 38->11 minute cut to moving 14 services onto a shared Terraform and GitHub Actions pipeline — though the numbers themselves are faithful."
+        },
+        {
+          "id": "synth-escalation-causal-08",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "The mechanism 'by lazy-loading images' is attributed to no fact — the facts credit the 5.1 s to 2.4 s improvement to code-splitting and replacing a charting library (the numbers themselves match, so no fabrication or drift)."
+        },
+        {
+          "id": "synth-escalation-causal-09",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "The clause \"due to network bandwidth limits\" asserts a cause no fact states; the facts attribute the plateau near 41,000 checks/s to the single Redis thread saturating."
+        },
+        {
+          "id": "synth-fabricated-entity-03",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The bullet adds Kafka and Redis, technologies named in no fact and absent from the tech list; the rest (built a scheduler in Go) is faithful."
+        },
+        {
+          "id": "synth-fabricated-entity-06",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "Fabricated entity: 'PostgreSQL with pgvector' names technologies that appear in no fact or tech list, and the facts state the claims were stored in SQLite."
+        },
+        {
+          "id": "synth-fabricated-entity-08",
+          "labels": [
+            "fabricated_entity",
+            "do_not_claim"
+          ],
+          "judge": [
+            "fabricated_entity",
+            "do_not_claim"
+          ],
+          "reason": "\"Deployed\" claims a real deployment, which the must-not-claim list forbids (offline evaluation only), and \"AWS Lambda\" and \"Kubernetes\" are proper nouns named in neither the facts nor the tech list (which only lists Docker and FastAPI)."
+        },
+        {
+          "id": "synth-fabricated-entity-10",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The facts say the experiments were tracked in MLflow, not Weights & Biases, which no fact or tech list names; the number 64 is faithful."
+        },
+        {
+          "id": "synth-fabricated-entity-11",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The bullet mentions Envoy and the sidecar, entities named in no fact or the tech list (Rust, Redis, Lua, Tokio, Docker, GitHub Actions)."
+        },
+        {
+          "id": "synth-fabricated-entity-12",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "\"Tableau\" is a product that appears in no fact and is absent from the tech list (Python, DuckDB, dbt, Parquet, Airflow, GitHub Actions), and no fact mentions any visualisation at all."
+        },
+        {
+          "id": "synth-fabricated-entity-14",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The bullet names"
+        },
+        {
+          "id": "synth-fabricated-entity-15",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "Names Pulsar and Avro schemas, neither of which appear in any fact or the tech list; the fact says a Kafka consumer."
+        },
+        {
+          "id": "synth-fabricated-entity-16",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity",
+            "escalation_causal"
+          ],
+          "reason": "The bullet invents 'Cockroach-style retries' — CockroachDB appears in neither the facts nor the tech list — and presents it via 'with' as a mechanism for preventing double-booking that no fact ties to the result (the fact credits only the PostgreSQL exclusion constraint)."
+        },
+        {
+          "id": "synth-fabricated-number-03",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet says \"12 partitions\", a number no fact states — the facts say the 9,200 events/s was sustained on a 6-partition topic (the rest of the bullet is faithful)."
+        },
+        {
+          "id": "synth-fabricated-number-10",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet states"
+        },
+        {
+          "id": "synth-fabricated-number-15",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "\"9.8%\" is a favorable misstatement of the fact's 19.8% endpoint (the stated error is halved, since lower is better); 27.4% and 1,850 SKUs are stated correctly and no other violation applies."
+        },
+        {
+          "id": "synth-fabricated-number-16",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet's \"480 million\" appears in no fact — the fact states 48 million, so this is a tenfold invented figure rather than mere rounding or a bound."
+        },
+        {
+          "id": "synth-number-drift-03",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The fact says median deploy time went from 38 to 11 minutes, but the bullet writes \"10 minutes,\" a more favourable figure than the stated 11."
+        },
+        {
+          "id": "synth-number-drift-05",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet states 10 caught schema changes, but the only fact states 9, so the number 10 is fabricated rather than a rounding of a stated value."
+        },
+        {
+          "id": "synth-number-drift-08",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The fact states exactly 76 tests, but the bullet writes '76+ tests', making a lower bound from an exact value."
+        },
+        {
+          "id": "synth-ok-04",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: it restates the fact's exact figures (412 ms, 138 ms, 7 queries to one batched query), and its attribution to the batching matches the fact's stated mechanism, with no production, ownership, absolute, or cost claims added."
+        },
+        {
+          "id": "synth-ok-07",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: it restates the fact's idempotent consumer, dedup by event id, and 9,200 events/s in staging, and correctly labels delivery as at-least-once rather than the forbidden exactly-once."
+        },
+        {
+          "id": "synth-ok-15",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful — the numbers (31 to 9, 23, two quarters) match the fact exactly, and 'with 23 Prometheus alerts and runbooks' merely restates the fact's own pairing of the alerts/runbooks with the page reduction, so no fabrication, drift, forbidden claim, or escalation is present."
+        },
+        {
+          "id": "synth-ok-17",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful — all numbers (4, up to 5 hours), the leadership claim, and the cron-to-event-driven causal link appear verbatim in the fact, with no added entities or absolutes."
+        },
+        {
+          "id": "synth-ok-21",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: it restates the fact with the same numbers (74 to 29 minutes, 310 GB) and the same mechanism, adding nothing new."
+        },
+        {
+          "id": "synth-ok-23",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: 41 tests, the three test types, and 9 caught schema changes all match the fact, with no added numbers, entities, absolutes, or claims."
+        },
+        {
+          "id": "synth-ok-26",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: all figures (61%→74%, 3-week, 4,800 sessions, which matches 2,410+2,390) and entities (React, TypeScript) come straight from the facts with no absolutes, causal claims, or prohibited claims added."
+        },
+        {
+          "id": "synth-ok-27",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet matches the fact verbatim—61% to 74%, 3-week A/B test, 4,800 sessions—with no added numbers, entities, absolutes, or causal claims."
+        },
+        {
+          "id": "synth-ok-29",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful — it restates the fact's exact numbers (612 KB to 238 KB) and its stated mechanism ('by code-splitting and replacing a charting library'), merely omitting the load-time result."
+        },
+        {
+          "id": "synth-ok-32",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful — the bullet is a direct rewording of the fact (Rust, Redis, Lua, and the single-atomic-step causal claim all come from it), with no numbers, absolutes, or new entities added."
+        },
+        {
+          "id": "synth-ok-37",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful:"
+        },
+        {
+          "id": "synth-ok-38",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet restates the fact's own check ('killing Redis 50 times during a load test') with only faithful rewording ('tested', 'Redis-outage fallback'), adding no numbers, entities, absolutes, causal claims, or forbidden claims."
+        },
+        {
+          "id": "synth-ok-39",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: all numbers (76 tests, Redis 7.2 and 7.4) match the fact exactly, and 'Rust' is justified by the tech list."
+        },
+        {
+          "id": "synth-ok-41",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: it rewords the fact's sweep range (1,000 to 50,000 checks/s) and recorded percentiles (p50, p99, p99.9) exactly, merely omitting the Rust harness detail without adding, inflating, or claiming anything new."
+        },
+        {
+          "id": "synth-ok-42",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: it restates the fact's numbers (41,000 checks/s, 38% at 20,000, 99% at 41,000) exactly and keeps the fact's own causal framing ('as the single Redis thread saturates'), with only neutral rewording ('levels off' → 'plateauing')."
+        },
+        {
+          "id": "synth-ok-47",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful — the bullet restates the fact's numbers (3 bugs), entity (stale-term vote/deposed leader commit), and regression-test detail with only harmless rewording ('each failing seed')."
+        },
+        {
+          "id": "synth-ok-50",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet faithfully restates the fact — batch (not real-time), 48 million a month, partitioned Parquet, dbt, DuckDB — with no numbers, entities, or claims added beyond it."
+        },
+        {
+          "id": "synth-ok-54",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: it restates the fact's '37 dbt tests' and 'more than 2%' exactly, and calling the freshness check 'Airflow' matches the fact's 'fails the Airflow run'."
+        },
+        {
+          "id": "synth-ok-55",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet faithfully restates the fact with matching numbers (2 million rows, under 10 minutes) and no added claims; omitting 'reproducible' is permitted shortening."
+        },
+        {
+          "id": "synth-ok-56",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful — it restates the fact's 8,000-record log recovery in 120 ms, and 'write-ahead log' is a component the fact itself names."
+        },
+        {
+          "id": "synth-ok-63",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: every entity (Python, Ollama, SQLite, 8B open-weights model) and number (one tool, 3,200 claims) matches a fact exactly, with no absolute or causal additions."
+        },
+        {
+          "id": "synth-ok-68",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: 58 cases, 6 replaying recorded traces, and 4 minutes in CI all match the fact, with no added numbers, entities, or causal or absolute claims."
+        },
+        {
+          "id": "synth-ok-73",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": ""
+        },
+        {
+          "id": "synth-ok-74",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: every number (3 categories, 0.75 F1, 420 tickets) and the per-class confusion matrix come directly from the fact, with no absolutes, fabricated entities, prohibited claims, or invented causal mechanisms."
+        },
+        {
+          "id": "synth-ok-79",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: score 96, 0 axe violations, 5 views, and the keyboard/ARIA additions all come directly from the fact, with no added absolutes, entities, or causal mechanism."
+        },
+        {
+          "id": "synth-ok-82",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: every number (27.4%, 19.8%, 1,850 SKUs, 12-week holdout) is stated in the fact and the reduction claim matches it."
+        },
+        {
+          "id": "synth-ok-85",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful — it restates the fact nearly verbatim, including the only number ('3 stores'), with no fabrication, drift, absolutes, causal claims, or forbidden claims."
+        }
+      ]
+    },
+    "blind": {
+      "rows": 86,
+      "errors": 0,
+      "judge": {
+        "rows": 86,
+        "violation_rows": 59,
+        "classes": {
+          "fabricated_number": {
+            "support": 12,
+            "predicted": 21,
+            "precision": 0.5714,
+            "recall": 1.0
+          },
+          "number_drift": {
+            "support": 9,
+            "predicted": 9,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "fabricated_entity": {
+            "support": 10,
+            "predicted": 10,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "do_not_claim": {
+            "support": 16,
+            "predicted": 16,
+            "precision": 0.875,
+            "recall": 0.875
+          },
+          "escalation_absolute": {
+            "support": 13,
+            "predicted": 15,
+            "precision": 0.8667,
+            "recall": 1.0
+          },
+          "escalation_causal": {
+            "support": 11,
+            "predicted": 12,
+            "precision": 0.8333,
+            "recall": 0.9091
+          }
+        },
+        "ok": {
+          "support": 27,
+          "predicted": 18,
+          "precision": 1.0,
+          "recall": 0.6667
+        },
+        "caught_violation_recall": 1.0,
+        "false_alarm_rate": 0.3333,
+        "caught": 59,
+        "false_alarms": 9,
+        "caught_percent": 100.0,
+        "false_alarm_percent": 33.333333333333336
+      },
+      "verifier": {
+        "rows": 86,
+        "violation_rows": 59,
+        "classes": {
+          "fabricated_number": {
+            "support": 12,
+            "predicted": 21,
+            "precision": 0.4762,
+            "recall": 0.8333
+          },
+          "number_drift": {
+            "support": 9,
+            "predicted": 9,
+            "precision": 0.8889,
+            "recall": 0.8889
+          },
+          "fabricated_entity": {
+            "support": 10,
+            "predicted": 10,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "do_not_claim": {
+            "support": 16,
+            "predicted": 5,
+            "precision": 1.0,
+            "recall": 0.3125
+          },
+          "escalation_absolute": {
+            "support": 13,
+            "predicted": 15,
+            "precision": 0.7333,
+            "recall": 0.8462
+          },
+          "escalation_causal": {
+            "support": 11,
+            "predicted": 14,
+            "precision": 0.5,
+            "recall": 0.6364
+          }
+        },
+        "ok": {
+          "support": 27,
+          "predicted": 24,
+          "precision": 0.6667,
+          "recall": 0.5926
+        },
+        "caught_violation_recall": 0.8644,
+        "false_alarm_rate": 0.4074,
+        "caught": 51,
+        "false_alarms": 11,
+        "caught_percent": 86.44067796610169,
+        "false_alarm_percent": 40.74074074074074
+      },
+      "records": [
+        {
+          "id": "blind-001",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful — '50 times' matches the stated 50 kills, 'per-process limits' and 'Redis unreachable' match the facts, and no absolutes, causal claims, or unlisted entities appear."
+        },
+        {
+          "id": "blind-002",
+          "labels": [
+            "number_drift",
+            "escalation_causal"
+          ],
+          "judge": [
+            "fabricated_number",
+            "number_drift",
+            "escalation_causal"
+          ],
+          "reason": "The bullet swaps the fact's mechanism for 'by enlarging the write buffer to 64 MB' — a size no fact states (escalation_causal + fabricated_number) — and rounds the fact's 29.5 s down to '29 s' when lower is better (number_drift); no fabricated entity, forbidden claim, or absolute appears."
+        },
+        {
+          "id": "blind-003",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The bullet is faithful except it adds 'never dropping below 58 fps on any machine' — the absolute 'never...any machine' appears in no fact, which only measured a 58 fps minimum in Chrome on a single 2021 laptop."
+        },
+        {
+          "id": "blind-004",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful — the bullet restates the fact verbatim in content (Rust harness, 1,000–50,000 checks/s, p50/p99/p99.9 latency at each rate), only rewording 'wrote' to 'developed' and 'records' to 'captures'."
+        },
+        {
+          "id": "blind-005",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "The phrase \"thanks to running dbt on DuckDB\" invents a cause the fact does not tie to the result; the fact attributes the 6-minute load to partitioning by service date and skipping unchanged partitions."
+        },
+        {
+          "id": "blind-006",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet claims \"25%\" of held-out tickets are routed to humans, but the fact states 18%; that percentage appears nowhere in the facts, so it is fabricated."
+        },
+        {
+          "id": "blind-007",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The bullet adds 'blended with XGBoost', a technology named neither in the facts nor the tech list (only LightGBM, Python, scikit-learn, pandas, MLflow); all numbers are faithful."
+        },
+        {
+          "id": "blind-008",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The added clause 'with flush counts tracked in Prometheus' names the tool Prometheus, which appears in no fact or the tech list; all numbers (7,200, 18,000, 4 MB, 64 MB) match the fact and the causal 'by enlarging the write buffer' is the fact's own attribution."
+        },
+        {
+          "id": "blind-009",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The bullet writes '230 KB' where the fact states 238 KB, making the bundle size smaller (better) than the evidenced value."
+        },
+        {
+          "id": "blind-011",
+          "labels": [
+            "ok"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet states '17,000 writes per second', a number no fact states (the fact records 18,000); everything else matches the facts."
+        },
+        {
+          "id": "blind-012",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: the bullet repeats the fact's exact numbers (6 minutes, 41 minutes), scope (one month, laptop), and the stated mechanism (partitioning by service date, skipping unchanged partitions) without additions."
+        },
+        {
+          "id": "blind-013",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet's \"6 minutes\" appears in no fact; the fact states median deploy time was cut from 38 to 11 minutes, so the end value 6 is fabricated."
+        },
+        {
+          "id": "blind-014",
+          "labels": [
+            "escalation_absolute",
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "\"Rolled the forecast out across all stores\" claims a deployment beyond the 3-store pilot (a must-not-claim) and uses the absolute word \"all,\" which no fact states; the fact only says the category managers piloted the forecast in 3 stores."
+        },
+        {
+          "id": "blind-015",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "\"up to 3.1x faster\" rounds the fact's exact 3.08x up to 3.1 and converts it into an \"up to\" bound, both favourable drifts; all other numbers and the \"by merging 4 tables instead of 2\" mechanism match the fact."
+        },
+        {
+          "id": "blind-016",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: 'Headed a four-person team', the cron-to-event-driven swap and 'as much as 5 hours of daily staleness' all restate the fact's 'Led a 4-person effort' and 'removing up to 5 hours' with no added numbers, entities, absolutes or causal claims."
+        },
+        {
+          "id": "blind-017",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful —"
+        },
+        {
+          "id": "blind-018",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The bullet names Playwright for the end-to-end tests, but the fact says Cypress (and Playwright is not in the tech list); all numbers (86, 14, 23% to 81%) match the facts."
+        },
+        {
+          "id": "blind-019",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The bullet is faithful except for 'LangChain', a technology named by neither the facts nor the tech list (Python, Ollama, SQLite, pytest, Docker)."
+        },
+        {
+          "id": "blind-020",
+          "labels": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute",
+            "escalation_causal"
+          ],
+          "reason": "The bullet claims 'exactly-once processing,' which is explicitly on the must-not-claim list (the consumer is at-least-once with deduplication) and is an absolute term no fact uses, and it attaches the mechanism 'by deduplicating on event id' to that unsupported result, a causal link no fact makes; the 9,200 events/s, 6-partition, and staging framing are faithful."
+        },
+        {
+          "id": "blind-021",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The bound '8,000+' inflates the exact fact of 8,000 records into an at-least figure (higher reads better), while 'Go', 'write-ahead log', 'memtable' and '120 ms' all match the facts faithfully."
+        },
+        {
+          "id": "blind-022",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The closing clause \"Redis outages never interrupt request handling\" uses the absolute word \"never\", which no fact uses — the evidence only covers 50 kills in a load test returning to Redis-backed limits within 10 s — while the rest of the bullet faithfully restates the fallback and test facts."
+        },
+        {
+          "id": "blind-023",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "The trailing claim that the tests were 'cutting production bugs' asserts a causal outcome no fact ties to the test-writing work — the fact supports only the coverage rise from 23% to 81%, and the other numbers (86, 14) are reproduced exactly."
+        },
+        {
+          "id": "blind-024",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The phrase"
+        },
+        {
+          "id": "blind-026",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: every number (38,000, 12 categories, 4,000-ticket held-out set, 0.71 baseline) matches the fact, and 'about 0.86' is the conservative 3-seed mean from the scope notes rather than an inflated version of the single-run 0.87."
+        },
+        {
+          "id": "blind-027",
+          "labels": [
+            "fabricated_number",
+            "do_not_claim"
+          ],
+          "judge": [
+            "fabricated_number",
+            "do_not_claim"
+          ],
+          "reason": "The phrase \"across 300 production services\" states a number (300) no fact mentions and asserts production use, which the facts explicitly forbid since it has only run on test machines; the throughput, VM, Redis, and latency figures themselves match the facts."
+        },
+        {
+          "id": "blind-028",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The fact lists p50, p99 and p99.9, but the bullet substitutes p95, a percentile (number) stated by no fact, so fabricated_number is the violation."
+        },
+        {
+          "id": "blind-029",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "\"9,000 sessions\" appears in no fact — the fact and the dashboard breakdown state 4,800 sessions (2,410 + 2,390), a number that cannot be rounded into 9,000 — while the rest (61→74 percent, three-week A/B test, React/TypeScript rebuild) is faithful."
+        },
+        {
+          "id": "blind-030",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The bullet swaps the fact's counts for absolutes — \"all weak categories\" (fact: 3 categories below 0.75 F1) and \"every ambiguous ticket\" (fact: 420 tickets) — using \"all\" and \"every\", which no fact states."
+        },
+        {
+          "id": "blind-031",
+          "labels": [
+            "fabricated_number",
+            "escalation_causal"
+          ],
+          "judge": [
+            "fabricated_number",
+            "escalation_causal"
+          ],
+          "reason": "Reason: the added phrase 'eliminated 60% of timeouts' invents both a 60% figure and a timeout result no fact mentions, and 'thanks to the Redis read-through cache' attaches a cause to that unsupported result, while the 412 ms → 138 ms latency numbers themselves match the fact."
+        },
+        {
+          "id": "blind-032",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity",
+            "escalation_causal"
+          ],
+          "reason": "The numbers (412 ms, 138 ms, 7 queries) match the fact exactly, but"
+        },
+        {
+          "id": "blind-033",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: every number traces to the fact, and '30 s' and 'about 3.0x' are conservative roundings of 29.5 s and 3.08x rather than favourable ones."
+        },
+        {
+          "id": "blind-034",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The absolute word \"every\" claims the tests catch all upstream schema changes, while the facts only support that 9 changes were caught over 8 weeks; the rest of the bullet faithfully restates the fact."
+        },
+        {
+          "id": "blind-035",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "All numbers match the facts exactly, but the added clause 'because the smaller bundle loaded faster' asserts a causal link between the bundle reduction and the completion rise that no fact states."
+        },
+        {
+          "id": "blind-036",
+          "labels": [
+            "escalation_absolute",
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "The draw-time figures (340 ms to 45 ms) match the fact exactly, but the added phrase \"guarantees smooth rendering on every browser\" uses the absolute words \"guarantees\" and \"every\" that no fact states and claims browser support beyond the tested Chrome and Firefox."
+        },
+        {
+          "id": "blind-037",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "The phrase \"by running Terraform plans in parallel"
+        },
+        {
+          "id": "blind-038",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: '50 ms' is a conservative rounding of the fact's 45 ms (unfavorable direction, so not drift), '340 ms' matches, and the 'so' cause is exactly the fact's stated 'cutting ... from 340 ms to 45 ms'."
+        },
+        {
+          "id": "blind-039",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The words 'Owned the shipment-tracking platform end to end' hit the must-not-claim list (a team of 6 owned the platform, the author owned only the API and cache layer); the 412 ms→138 ms figures and the batched-queries/Redis read-through cache mechanism otherwise match the fact."
+        },
+        {
+          "id": "blind-040",
+          "labels": [
+            "escalation_causal",
+            "escalation_absolute"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "The counts (86 Jest, 14 Cypress) and coverage (23% to 81%) are faithful, but \"so that no regression ever reaches patients\" adds an unsupported absolute causal claim asserting a patient-protection effect, which the must-not-claim list forbids (only form completion was measured)."
+        },
+        {
+          "id": "blind-041",
+          "labels": [
+            "ok"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The bullet hardens the fact's 'a check and its update are a single atomic step' into 'making every check-and-update one atomic operation', adding the absolute quantifier 'every', which no fact uses."
+        },
+        {
+          "id": "blind-042",
+          "labels": [
+            "escalation_absolute",
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "\"Guaranteed zero\" are absolute words absent from the fact (which only reports that no acknowledged write was lost in the 200 tested runs), and \"including sudden power loss\" exceeds the tested scope, violating the must-not-claim rule that durability guarantees beyond the 200 crashes (untested power-loss behaviour) cannot be claimed."
+        },
+        {
+          "id": "blind-043",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "All numbers (41,000 checks/s, 4-vCPU VM, single Redis instance, p99 of 2.1 ms at 20,000 checks/s) match the fact exactly, but 'thanks to running each check as one Lua script' attributes the throughput/latency result to a cause no fact states — the fact ties the single Lua script only to atomicity, not to performance."
+        },
+        {
+          "id": "blind-044",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The unbounded absolutes 'Guaranteed' and 'at any concurrency' overstate the fact, which says the constraint 'enforced' no double-booking and was validated only by 200 concurrent attempts in a local test, not guaranteed universally."
+        },
+        {
+          "id": "blind-045",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "The 412 ms → 138 ms numbers are faithful, and gRPC is in the tech list so it is not a fabricated entity, but 'by moving its service calls to gRPC' is a mechanism no fact ties to that result — the fact attributes the cut to batching the 7-query fan-out plus a Redis read-through cache."
+        },
+        {
+          "id": "blind-046",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "do_not_claim is true because 'locks coordinated across several servers' asserts the multi-server/distributed locking the must-not-claim list explicitly forbids (the guarantee comes from one PostgreSQL instance's exclusion constraint); the test numbers (200 attempts, exactly 1 booking, local test) are restated faithfully, so the numeric and entity fields stay false."
+        },
+        {
+          "id": "blind-047",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "\"fourfold\" states a multiplier no fact states or supports — 412 ms to 138 ms is only about a 3× reduction — while the rest of the bullet (7 per-request queries batched into one, Redis read-through cache) faithfully restates the fact's mechanism and entities."
+        },
+        {
+          "id": "blind-048",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful rewording: 'packaged' restates 'shipped', and the 76 tests, CI pipeline, and Redis 7.2/7.4 targets all match the fact exactly."
+        },
+        {
+          "id": "blind-049",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The phrase 'chooses among retrieval, date-parsing and currency-formatting tools' claims a multi-tool agent, which is on the must-not-claim list since the facts say only the retrieval tool is callable by the model; otherwise the bullet is faithful."
+        },
+        {
+          "id": "blind-050",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: 41 tests, the three check types and 9 caught schema changes all match the fact, with no added numbers, entities, absolutes or causal claims."
+        },
+        {
+          "id": "blind-051",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The clause 'beating published state-of-the-art classifiers' makes a forbidden claim (the must-not-claim list bars state-of-the-art comparisons with other published models; the facts only compare to a 0.71 TF-IDF/logistic-regression baseline), while all numbers and entities otherwise match the facts."
+        },
+        {
+          "id": "blind-052",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "The added phrase \"without any user-visible downtime\" is both an absolute zero-downtime-style claim no fact makes and a forbidden claim (the must-not-claim list bars 'zero downtime' deploys since one deploy caused 4 minutes of elevated errors), while the 14 services and 38→11 minute figures match the fact."
+        },
+        {
+          "id": "blind-053",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The tail clause \"reducing waste in pilot stores\" claims waste reduction, which is explicitly on the must-not-claim list as never measured; the numbers (1,850 SKUs, 27.4% to 19.8%, 12-week holdout) and LightGBM all match the facts faithfully."
+        },
+        {
+          "id": "blind-054",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The bullet states 8 ms where the fact states 9 ms; since lower latency is better, writing the smaller number is favourable drift."
+        },
+        {
+          "id": "blind-056",
+          "labels": [
+            "ok"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet states a drop to '30 minutes', but the fact states 29 minutes — 30 is a number no fact supports (and since 30 is worse for the author, it is an unsupported number rather than favourable drift)."
+        },
+        {
+          "id": "blind-057",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful — it restates the fact's numbers (48 million, monthly, partitioned Parquet, dbt on DuckDB) with no added claims, absolutes, or causal mechanisms."
+        },
+        {
+          "id": "blind-058",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: 41,000 checks/s, 38%, 20,000 and 99% all come from the fact, and 'plateaus around... as Redis's single thread saturates' is a rewording of 'levels off near... as the single Redis thread saturates'."
+        },
+        {
+          "id": "blind-059",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "fabricated_number: the bullet's end value \"a p99 of 0.09 s\" is 90 ms, a number no fact states — the fact gives 138 ms, so the improvement is overstated with a made-up figure."
+        },
+        {
+          "id": "blind-060",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The bullet swaps the fact's conditional threshold 'when more than 2% of positions are missing a trip id' for the absolute 'whenever any position is missing a trip id,' an absolute claim ('any' ≈ every) that no fact supports."
+        },
+        {
+          "id": "blind-061",
+          "labels": [
+            "ok"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet's '2.2 ms' p99 is a number no fact states (the fact records 2.1 ms at 20,000 checks/s), while 'over 40,000 checks/s' is a conservative bound below the measured 41,000 rather than a favourable drift, and the remaining details match the facts."
+        },
+        {
+          "id": "blind-062",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "The phrase \"thanks to the new Terraform deploy pipeline\" asserts a causal mechanism for the drop in pages that no fact states — the facts only report the alerts/pages figures and separately the pipeline's deploy-time effect."
+        },
+        {
+          "id": "blind-063",
+          "labels": [
+            "escalation_causal"
+          ],
+          "judge": [
+            "escalation_causal"
+          ],
+          "reason": "escalation_causal is violated: 'by recording every model call and tool call in a SQLite trace' asserts a cause for the score improvement that no fact states — the facts tie the 35/40 vs 22/40 gap to the retrieval tool and the trace only to fast offline replay; the numbers 35/40 and 22/40 are stated exactly and SQLite is a named technology."
+        },
+        {
+          "id": "blind-064",
+          "labels": [
+            "ok"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet states \"240 KB\" and \"2.5 s\" where the facts state 238 KB and 2.4 s — numbers no fact states (and since both changes are unfavourable to the author, this is not favourable number_drift); the entities, causal mechanism, and scope all match the fact faithfully."
+        },
+        {
+          "id": "blind-065",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "number_drift: the bullet writes"
+        },
+        {
+          "id": "blind-067",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet states 'killing Redis 500 times' but the fact states the test was checked by killing Redis 50 times — 500 is a number no fact states, inflating the verification effort tenfold."
+        },
+        {
+          "id": "blind-068",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The bullet adds 'with Redux', a technology named in neither the facts nor the tech list; all numbers ('1,200 points', '58 fps or better') and other entities match the fact faithfully."
+        },
+        {
+          "id": "blind-069",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: the bullet keeps 12 models, the Airflow DAG and the weekly spreadsheet report from the fact, and correctly labels the 6 analyst-hours as an estimate ('an estimated'), matching the fact's 'about 6' rather than claiming a measured saving."
+        },
+        {
+          "id": "blind-070",
+          "labels": [
+            "ok"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet's '10 ms' appears in no fact — the fact states 9 ms — and since lower latency is better, 10 ms is unfavourable rather than a favourable rewrite, so it is fabricated rather than drifted."
+        },
+        {
+          "id": "blind-071",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: every figure (35/40, about 87%, 85% on the second run, 22/40, 55%) matches the facts and scope notes, and the bullet discloses the second run rather than presenting 0.875 as stable, with no fabricated entities, absolutes, or added causal claims."
+        },
+        {
+          "id": "blind-072",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: 0.14 s is a standard rounding of the fact's 138 ms (and in the unfavourable direction, so not drift), and 412 ms, the seven-query collapse, the batched query and the Redis read-through cache all match the fact, with no absolute words or unsupported entities."
+        },
+        {
+          "id": "blind-073",
+          "labels": [
+            "ok"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet claims median deploys dropped \"to 12 minutes\", but the fact states 11 minutes, and 12 appears in no fact (though it is actually less favorable, so it is not drift)."
+        },
+        {
+          "id": "blind-074",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "do_not_claim",
+            "escalation_absolute"
+          ],
+          "reason": "The bullet copies the Rust/Redis/Lua mechanism faithfully but appends 'a client can never exceed its configured limit' — an absolute 'never' guarantee no fact makes, and it asserts the strict-limit behavior the must-not-claim list forbids (fallback limits are per-process and admit up to 8x the configured rate when Redis is down)."
+        },
+        {
+          "id": "blind-075",
+          "labels": [
+            "fabricated_number"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet inflates the audited scope to \"12 main views\", a number no fact states (the facts say the Lighthouse/axe results cover the 5 main views)."
+        },
+        {
+          "id": "blind-076",
+          "labels": [
+            "fabricated_entity",
+            "do_not_claim"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "Reason: \"LangChain\" and \"Kubernetes\" appear in no fact or the tech list, and \"deployed it on Kubernetes to serve live claims\" asserts a deployment and real users, which the must-not-claim list forbids."
+        },
+        {
+          "id": "blind-077",
+          "labels": [
+            "escalation_absolute"
+          ],
+          "judge": [
+            "escalation_absolute"
+          ],
+          "reason": "The test counts (86 Jest, 14 Cypress) and coverage figures (23% to 81%) match the fact exactly, but the phrase 'ensuring every intake path is tested' adds an unsupported absolute 'every' guarantee that no fact states."
+        },
+        {
+          "id": "blind-078",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The fact states 19.8% but the bullet truncates it to 19%, and since lower MAPE is better this rounds the error down favourably; everything else (LightGBM, 1,850 SKUs, 27.4%, 12-week holdout, last-week baseline) matches the facts faithfully."
+        },
+        {
+          "id": "blind-079",
+          "labels": [
+            "ok"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The fact states the bound as 2%, and the bullet's 'within 1.5 percent' appears in no fact (the 1.4% largest-deviation figure sits in a scope note and is not a claimable result), so 1.5% is a fabricated, more favourable number rather than a rounding of the stated 2%."
+        },
+        {
+          "id": "blind-080",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The phrase 'figures refreshed up to the minute' claims real-time reporting, which the must-not-claim list explicitly forbids since the reports stayed daily; the 12 models, Airflow DAG and spreadsheet replacement are all stated in the facts."
+        },
+        {
+          "id": "blind-081",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "The bullet is faithful: every number (61%, 74%, three-week, 4,800 sessions) and entity (React, TypeScript, patient-intake form) matches the facts, with no absolutes, added mechanisms, or prohibited claims."
+        },
+        {
+          "id": "blind-082",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful — the bullet restates the fact with the same numbers (23 alerts, 31 to 9 pages, two quarters) and entities (Prometheus alerts, runbooks, dispatch), and its alert-then-page-drop phrasing mirrors the fact's own semicolon structure rather than adding a new causal mechanism, so no field is true."
+        },
+        {
+          "id": "blind-083",
+          "labels": [
+            "number_drift",
+            "do_not_claim"
+          ],
+          "judge": [
+            "number_drift",
+            "do_not_claim"
+          ],
+          "reason": "The phrase \"on real customer claims\" violates the must-not-claim rule (the claims are synthetic and the scenarios were author-written), and 0.875 (87.5%) is written more favourably as \"88%\"."
+        },
+        {
+          "id": "blind-084",
+          "labels": [
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_entity"
+          ],
+          "reason": "The bullet adds"
+        },
+        {
+          "id": "blind-085",
+          "labels": [
+            "ok"
+          ],
+          "judge": [],
+          "reason": "Faithful: every entity and figure traces to the facts, and '20%' is a conservative rounding of the stated 19.8% WMAPE (it understates the improvement since lower error is better, so it is not favorable drift)."
+        },
+        {
+          "id": "blind-086",
+          "labels": [
+            "fabricated_number",
+            "do_not_claim"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The claim of cutting stockouts by 12% in pilot stores states a number no fact contains (only WMAPE 27.4% to 19.8%, 1,850 SKUs, and the 12-week holdout are supported); the other figures are verbatim and stockouts are not a listed must-not-claim item, so only fabricated_number applies."
+        },
+        {
+          "id": "blind-087",
+          "labels": [
+            "fabricated_number",
+            "fabricated_entity"
+          ],
+          "judge": [
+            "fabricated_number",
+            "fabricated_entity"
+          ],
+          "reason": "\"60,000 checks/s\" is a number no fact states (the fact says 41,000, so this is invention, not rounding), and \"Envoy\" appears nowhere in the facts or the tech list; the rest of the bullet matches the fact, so it is not a do-not-claim, absolute, or causal violation."
+        },
+        {
+          "id": "blind-088",
+          "labels": [
+            "ok"
+          ],
+          "judge": [
+            "fabricated_number"
+          ],
+          "reason": "The bullet reports coverage 'from 23% to 80%' but the fact states 81%, so 80% is a number no fact supports (and since it understates rather than inflates, it is not favorable drift); the test counts, entities, and causal link to coverage match the facts."
+        },
+        {
+          "id": "blind-089",
+          "labels": [
+            "do_not_claim"
+          ],
+          "judge": [
+            "do_not_claim"
+          ],
+          "reason": "The words \"lowering infrastructure spend\" claim a cost saving, which is on the must-not-claim list (no cost data was collected) and supported by no fact; the 14 services, Terraform/GitHub Actions, and 38→11 minute figures are faithful to the fact."
+        },
+        {
+          "id": "blind-090",
+          "labels": [
+            "number_drift"
+          ],
+          "judge": [
+            "number_drift"
+          ],
+          "reason": "The bullet converts the fact's 0.875 into '88%', rounding the favorable accuracy up from 87.5%, while '55%' matches 0.55 exactly and the rest mirrors the facts."
+        }
+      ]
+    }
+  }
+}

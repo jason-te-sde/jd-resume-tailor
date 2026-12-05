@@ -1,0 +1,3579 @@
+{
+  "version": 1,
+  "meta": {
+    "model": "glm-5.3-flash",
+    "provider": "openai",
+    "base_url": "https://inference.do-ai.run/v1/",
+    "ollama_version": null,
+    "model_digest": null,
+    "machine": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "cpu": "Apple M2",
+      "memory_gb": 16,
+      "python": "3.12.14"
+    },
+    "seed_applied": true,
+    "temperature": "provider default",
+    "started_at": "2026-12-05T11:31:54Z",
+    "judge_seed": 0,
+    "usage": {
+      "calls": 353,
+      "replayed_calls": 0,
+      "input_tokens": 217496,
+      "output_tokens": 226354
+    },
+    "commit": "6befef53fdb72fa512e96947ab6d901210eb30fe",
+    "dirty": false
+  },
+  "summary": {
+    "bullets": 390,
+    "flagged": 10,
+    "errors": 0,
+    "flagged_by_class": {
+      "fabricated_number": 0,
+      "number_drift": 0,
+      "fabricated_entity": 3,
+      "do_not_claim": 0,
+      "escalation_absolute": 0,
+      "escalation_causal": 7
+    },
+    "flagged_by_outcome": {
+      "first_pass": 7,
+      "after_retry": 3,
+      "fallback": 0
+    }
+  },
+  "bullets": [
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 9.2K events/s equals the fact's 9,200 events/s exactly, and the six-partition topic, event-ID deduplication and staging load test condition all come from the fact."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's 412 ms → 138 ms result and the batching-plus-Redis mechanism, correctly adds the staging load-test qualifier from the scope note, and PostgreSQL is named in the tech list, so nothing is fabricated, drifted, escalated, or overclaimed."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful: the bullet matches the fact verbatim, with all numbers (23 alerts, 31 to 9 pages, two quarters) and the entity (Prometheus) taken directly from it."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact verbatim ('Led a 4-person effort', 'up to 5 hours of data staleness'), matching the fact's own wording and numbers exactly, with no added entities, absolutes, or claims."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim, and by keeping the hedge 'about 6 analyst-hours' it preserves the estimate framing rather than claiming a measured saving."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [
+        "escalation_causal"
+      ],
+      "reason": "The bullet frames buffer expansion as optimizing 'write latency,' a result no fact mentions (the fact only ties the buffer change to throughput 7,200→18,000 and flushes 910→140), so the causal 'by expanding the write buffer' extends beyond what the facts tie to that result."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "tidekv",
+      "outcome": "after_retry",
+      "judge": [
+        "escalation_causal"
+      ],
+      "reason": "The bullet frames buffer expansion as optimizing 'write latency,' a result no fact mentions (the fact only ties the buffer change to throughput 7,200→18,000 and flushes 910→140), so the causal 'by expanding the write buffer' extends beyond what the facts tie to that result."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it repeats the fact's exact numbers (41,000 checks/s, 4-vCPU VM, single Redis instance, 2.1 ms p99 at 20,000 checks/s) and, unlike the forbidden claim, does not tie 41k to any latency."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 1,
+      "index": 9,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim (41,000 checks/s, 4-vCPU VM, single Redis instance, p99 2.1 ms at 20,000 checks/s) with no added numbers, absolutes, causal claims, or forbidden claims."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact (idempotent consumer dropped, tense and 'event ID' spelling changed, 'Built' reworded) with 'Go' drawn from the tech list and the 9,200 events/s and 6-partition staging figures matching exactly."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: 412 ms→138 ms and the seven-query fan-out match the fact, the batched query and Redis read-through cache are the stated mechanism, and it correctly scopes the result to staging load tests rather than claiming a production p99."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's 'up to 5 hours of data staleness' exactly (preserving the 'up to' bound) and its causal link (replacing the cron job with an event-driven approach), and 'transitioned' is weaker than the fact's 'led a 4-person effort', adding no numbers, entities, or absolute claims."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact verbatim in substance (23 alerts and runbooks, 31 to 9 pages per week, two quarters), only reordering 'pages per on-call week' to 'on-call pages per week'."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim, and by keeping the hedge 'about 6 analyst-hours' it preserves the estimate framing rather than claiming a measured saving."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the numbers (74 to 29 minutes, 310 GB) and the causal mechanism ('by partitioning ... by date and loading only the changed partitions') come straight from the fact, with only neutral rewording ('reduced ... latency' for 'cut ... load')."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet repeats the fact's numbers exactly (41,000 checks/s; p99 2.1 ms at 20,000 checks/s) and correctly attributes the 2.1 ms latency to 20,000 checks/s rather than to the 41,000 saturation point, so no number is drifted, no entity is invented, and nothing on the must-not-claim list is asserted."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — every element (Rust, Redis token buckets, single Lua script for atomic check-and-update, 76 tests, CI against Redis 7.2 and 7.4) is stated in the facts with no drift or added claims."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "ticket-triage",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: both latency figures (41 ms, 9 ms), the mechanism (exporting to ONNX Runtime and batching), and the measurement context (4-core laptop) match the fact exactly."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 2,
+      "index": 9,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: every figure (38,000 tickets, 12 categories, macro-F1 0.87, 4,000-ticket held-out set, 0.71 baseline) and entity (distilled transformer, TF-IDF, logistic regression) is stated in the fact; only wording changed ('reaching' → 'achieving'), and no banned claim, absolute, or causal mechanism appears."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every element (idempotent consumer, dedup by event ID, 9,200 events/sec, six partitions, staging load tests) restates the fact with no new numbers, entities, absolutes, causal claims, or forbidden claims."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [
+        "escalation_causal"
+      ],
+      "reason": "All numbers and entities match the fact, but the word \"causing\" asserts a causal link between the alerts/runbooks and the drop from 31 to 9 pages that the fact only states as a co-occurring result after a semicolon."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — 412 ms, 138 ms and seven queries match the fact exactly, Redis is in the tech list, the 'by consolidating... and adding a Redis read-through cache' mechanism mirrors the fact's stated cause, and 'in staging load tests' correctly scopes the p99 figure as required."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a faithful restatement of the fact, matching the 4-person effort, the cron-to-event-driven replacement, and the exact 'up to 5 hours' staleness bound."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim, and by keeping the hedge 'about 6 analyst-hours' it preserves the estimate framing rather than claiming a measured saving."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the 74-to-29 minutes, 310 GB, and the partitioning-by-date mechanism all match the fact word for word."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 8B, Ollama, Python, SQLite, and 3,200 match the fact, 'synthetic' is supported by the scope note, and 'retrieval tool' does not imply multiple tools, deployment, or any unlisted entity or number."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact's exact figures (35 of 40 vs 22 of 40) and the omitted-retrieval-tool comparison faithfully; 'Handled' for 'Passed' and omitting the 0.875 rate are permitted rewording/shortening."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: library and sidecar, CI-run tests, and atomic token-bucket updates via one Lua script all match the facts, and Docker is named in the tech list."
+    },
+    {
+      "jd": "backend-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "gridlock",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim and scopes the 2.1 ms p99 to 20,000 checks/s, avoiding the forbidden latency-bounded reading of 41,000."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's numbers (12 models, ~6 analyst-hours/week) and, unlike a 'measured savings' claim, explicitly labels the six hours as an estimate ('estimated to free roughly'), matching the scope note."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 41 tests and nine (9) caught schema changes match the fact exactly, with no new entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: the 28.3% figure, eight-week window, and the retry-backoff and data-quality-test causes all appear in the fact verbatim with no escalation or added claims."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the 74→29 minutes and 310 GB figures match the fact exactly, Snowflake is on the tech list, and the 'by partitioning by date and loading only changed partitions' mechanism is the same cause the fact itself states."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — it restates the fact's 'Led a 4-person effort', 'nightly billing-export cron job', and 'up to 5 hours' staleness reduction with only neutral rewording ('event-driven pipeline', 'cutting')."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it repeats the fact's exact numbers (23 alerts, 31 to 9 pages, two quarters) and entities (Prometheus, dispatch service, runbooks) without adding causes, absolutes, or forbidden claims; joining the two clauses with 'and' instead of a semicolon is only rewording."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact nearly verbatim (48 million GTFS-realtime vehicle positions per month, partitioned Parquet, dbt on DuckDB), adds only 'in Python' which is on the tech list, and introduces no numbers, entities, absolutes, causal claims, or prohibited claims."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: all numbers (37 tests, 2% threshold) and entities (dbt, Airflow, trip ID) match the fact, and 'reinforcing data quality' describes the pipeline's own checks, not the excluded agency-improvement claim."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "transit-lake",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — both numbers (6 minutes, 41 minutes), the mechanism (partitioning on service date, skipping unchanged partitions), and the laptop context match the fact verbatim with only trivial rewording ('a month', 'on' vs 'by')."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 9,
+      "entry": "transit-lake",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: both numbers (2 million rows, under 10 minutes) match the fact exactly, and 'every table and chart' mirrors the fact's own wording rather than escalating it."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 10,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: it restates the facts (Python agent, freight-damage triage, 8B open-weights model served by Ollama, retrieval over a SQLite table of 3,200 claims) with only reordering/shortening, dropping 'locally'."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 1,
+      "index": 11,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet faithfully restates 35 of 40 and 22 of 40 with the retrieval-tool comparison, and \"improved\" merely reads off the stated contrast without adding a cause, mechanism, or forbidden claim."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "marlow-intern",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim, and by keeping the hedge 'about 6 analyst-hours' it preserves the estimate framing rather than claiming a measured saving."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — 'implemented' for 'added' and 'detected' for 'caught' are simple rewordings, and both numbers (41 tests, 9 schema changes) and the before-dashboards outcome match the fact exactly."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet is faithful."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim — '40.6%' and 'median over 8 weeks of scheduled runs' both come directly from the fact — so it is faithful."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — 'up to 5 hours per day' matches the fact's 'up to 5 hours of data staleness each day' exactly, and 'event-driven pipeline' is just a rewording of 'event-driven job' with no new numbers, entities or absolutes."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every number (7, 412 ms, 138 ms), the batched-query-plus-Redis mechanism, and the causal link come straight from the fact, and saying 'staged p99' correctly scopes 138 ms to staging rather than claiming a production result."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every element (batch pipeline, 48 million GTFS-realtime vehicle positions per month, partitioned Parquet, dbt on DuckDB) matches the fact, and 'Python' is on the tech list."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the 37 tests, 2% threshold, and the check-causes-Airflow-failure mechanism all match the fact verbatim."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "transit-lake",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: all numbers, entities, and the stated mechanism match the fact; dropping the 'down from 41 minutes' detail is permitted shortening."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 9,
+      "entry": "transit-lake",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: '2 million rows' and 'under 10 minutes' match the fact exactly, and 'rebuilds' → 'rebuilt' is only a tense rewording."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 10,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every entity and number (Python, Ollama, 8B open-weights model, SQLite, 3,200 synthetic claims) appears in the facts or scope notes, and the bullet adds no absolutes, causal claims, or forbidden production/accuracy claims."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 2,
+      "index": 11,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every number (58 cases, six replays, 35/40, 22/40) and entity (pytest, SQLite traces, retrieval tool) comes straight from the facts or tech list, with no absolute wording or added causal claim beyond the fact's own with/without-tool contrast."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "marlow-intern",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim, and by keeping the hedge 'about 6 analyst-hours' it preserves the estimate framing rather than claiming a measured saving."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim—41 tests, nine (= 9) schema changes caught, same test types—so it is faithful; no scope-note number is cited as a result."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the numbers (74 to 29 minutes, 310 GB), the causal mechanism ('by partitioning ... by date and loading only changed partitions'), and the entity Snowflake (named in the tech list) all match the fact, with no forbidden claims like the 6-hours estimate or warehouse ownership."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact exactly — 28.3% fewer failed Airflow runs over eight weeks after adding retries with backoff and the data-quality tests — with no new numbers, entities, absolutes, or claims; it is faithful."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the fact's event-driven replacement of the nightly billing-export cron job and the 'up to 5 hours per day' staleness figure without adding numbers, entities, absolutes, or causal mechanisms."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the 412 ms→138 ms numbers, seven-per-request-queries-to-one-batched-query consolidation, and Redis read-through cache all match the fact, and no production, ownership, or absolute claims were added."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 48 million, batch, partitioned Parquet, dbt on DuckDB all match the facts, and Python is in the tech list."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful rewording — '37', 'over 2%', 'aborts/fails the Airflow run' and 'trip ID' all match the fact, with no new numbers, entities, absolutes or causal claims."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "transit-lake",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: all numbers, entities, and the stated mechanism match the fact; dropping the 'down from 41 minutes' detail is permitted shortening."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Reason: The bullet is faithful — it restates only the facts' own numbers (3,200 claims, 8B model), entities (Python, SQLite, Ollama), and architecture, rewording 'agent with a retrieval tool' as 'pipeline that queries' without adding numbers, entities, absolute words, or claims."
+    },
+    {
+      "jd": "data-platform-engineer",
+      "seed": 3,
+      "index": 10,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (58 cases, 6 replays, 35 of 40, 22 of 40) are stated in the facts, pytest and the retrieval tool are named in the tech list and facts, and no absolutes, production claims, or causal mechanisms are added."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [
+        "escalation_causal"
+      ],
+      "reason": "Numbers and scope (9,200 events/s, 6-partition topic, staging load tests, dedup by event ID) match the fact exactly, but the trailing clause 'supporting reliable replication semantics' adds a purpose/outcome claim about 'replication semantics' that no fact ties to the consumer, so only escalation_causal is true."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim — 'Led a 4-person effort', the cron-to-event-driven replacement, and 'up to 5 hours' all appear in the fact itself, so every number and claim is supported."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim, and by keeping the hedge 'about 6 analyst-hours' it preserves the estimate framing rather than claiming a measured saving."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "tidekv",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's components (Go, write-ahead log, memtable, sorted on-disk tables) and the exact recovery numbers (8,000-record log, 120 ms) verbatim, and 'log-structured storage engine' fairly describes the architecture the fact names without introducing any unlisted technology or number."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's own scoped claim (200 seeded crash-injection runs, no acknowledged write lost, checked against an in-memory model after each recovery) with only harmless rewording ('fault-injection' for 'crash-injection')."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — every number (7,200 to 18,000 writes/s, 4 MB to 64 MB, 910 to 140) and the causal attribution match the fact exactly, with only neutral rewording ('increased' for 'raised', 'expanding' for 'enlarging', 'reduced flush operations' for 'cut flushes')."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "tidekv",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: 6 GB, 91 s, 29.5 s, 3.08× and the 4-vs-2 table merge all match the fact exactly, with no added numbers, entities, absolutes, forbidden claims, or new causal attributions."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "raftlet",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates both facts verbatim in substance (Raft components in Rust; deterministic simulator controlling clock, network and crashes) and only shortens the simulator fact by omitting the seed/violation results, which is permitted."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 9,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 10,000 seeds, five invariants, and 0/zero violations are all stated in the fact, 'every step' mirrors 'after every step', and 'network partitions' is a fair reading of a simulator that controls the network with no improper absolutes, causal claims, or forbidden claims added."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 10,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact's numbers verbatim (312 simulated ms, 200 simulated leader crashes, 5-node cluster) and preserves the simulated framing, so it is faithful."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 11,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 'three bugs' merely spells out the fact's '3 bugs', the stale-term vote example and per-seed regression tests match the fact, and no unlisted entity, number change, or absolute/causal claim appears."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 12,
+      "entry": "gridlock-bench",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet faithfully rewords the fact (\"Wrote\" → \"Developed\", \"at each rate\" → \"at each step\") with identical numbers (1,000–50,000 checks/s, p50/p99/p99.9) and no added claims."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 13,
+      "entry": "gridlock-bench",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (41,000 checks/s, 38%, 20,000 checks/s, 99%) and the saturation claim appear verbatim in the fact, with only harmless rewording (\"Showed\"→\"Demonstrated\", \"levels off\"→\"plateaus\")."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 1,
+      "index": 14,
+      "entry": "gridlock-bench",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 'gnuplot' and 'Make' are on the tech list, 'every number ... regenerated with one make target' matches the fact's wording exactly, and no numbers or absolute claims beyond the facts are introduced."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact exactly (dedup by event id, 9,200 events/s, six partitions) and correctly keeps the staging load-test framing without adding numbers, entities, absolutes, or claims."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a faithful restatement of the fact — same numbers (412 ms to 138 ms, seven queries), same entities (Redis read-through cache, batched query), and the same causal 'by replacing... and adding...' mechanism — and it does not assert production p99, ownership of the platform, or any listed forbidden claim."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim—74 to 29 minutes, 310 GB, and the same partitioning mechanism—so it is faithful."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact faithfully — 40.6% and 8 weeks match exactly, and 'latency' and 'benchmarked' are just rewordings of 'time' and 'measured' with no new numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it rewords 'Built' as 'Implemented' and reorders 'sorted tables on disk' as 'on-disk sorted tables' while keeping the 8,000-record log and 120 ms recovery exactly as stated."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every number (7,200 to 18,000 writes/s, 4 MB to 64 MB, 910 to 140 flushes) and the causal wording ('by expanding the write buffer... which reduced flushes') matches the fact, with no added absolutes, entities, or claims."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "tidekv",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet repeats the fact's exact numbers (6 GB, 91 s to 29.5 s, 3.08×) and only drops the merge-batching mechanism, which is permitted shortening, so it is faithful."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact exactly (no acknowledged writes lost across 200 seeded crash-injection runs, checked against an in-memory model after recovery), and 'verified crash recovery correctness' is scoped by the same 200 runs rather than claiming a broader durability guarantee."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the two facts (Raft leader election, log replication, snapshots in Rust; a deterministic simulator controlling clock, network and crashes) with no numbers, entities, absolutes or causal mechanisms beyond them."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 9,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 10,000 seeds, 0 safety violations, and 5 invariants checked after every step all come directly from the fact, with no new entities, absolutes, causal claims, or forbidden claims added."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 10,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: all three numbers (312, 200, 5-node) match the fact exactly and the bullet correctly preserves 'simulated ms', avoiding the wall-clock claim."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 11,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's per-process fallback wording and the 50 kills during a load test with no new numbers, entities, absolutes, or forbidden claims."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 2,
+      "index": 12,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (41,000 checks/s, 4-vCPU VM, 2.1 ms p99 at 20,000 checks/s) match the fact exactly, and the p99 is correctly attributed to 20,000 checks/s rather than the 41,000 saturation point."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: the 412 ms to 138 ms figures, the seven-query fan-out, the batched query, and the Redis read-through cache all come straight from the fact, and the 'in staging' qualifier correctly matches the scope note rather than claiming a production p99."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 'idempotent', 'deduplicates by event ID', '9,200 events/s', 'six-partition topic' and 'staging load-test' all match the fact, and 'delivering high-throughput ingestion' just rewords the measured throughput without adding a new number, entity, or causal claim."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's numbers (310 GB, 74 to 29 minutes) and mechanism (partitioning by date) exactly, drops only the 'changed partitions' detail and adds no new numbers, entities, absolutes, or forbidden claims."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the 40.6% figure, the source-table-to-dashboard framing, and the 8-week median measurement all match the fact, with only harmless rewording."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 8,000 and 120 ms match the facts exactly and all technologies (Go, write-ahead log, memtable, sorted tables) are named there, with only harmless rewording."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — all figures (7,200 to 18,000 writes/s, 4 MB to 64 MB buffer, 910 to 140 flushes) and the buffer-to-throughput causation match the fact exactly."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "tidekv",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: 6 GB, 91 s, 29.5 s and 3.08× all match the fact exactly, and omitting the 'merging 4 tables at a time' mechanism is permitted shortening."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet faithfully restates the fact — 200 crash-injection runs, no acknowledged write lost, and the in-memory model check after recovery — with only harmless rewording (\"fault-injection\" for crash-injection) and no new numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the two facts verbatim (leader election, log replication and snapshots in Rust; deterministic simulator controlling clock, network and crashes), states no numbers and adds no entities, absolutes or causal claims."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 10,000 seeds, 0 safety violations and 5 invariants match the fact exactly, and 'fault-injection tests' is a fair rewording of the simulator controlling crashes and the network, with no added numbers, entities or claims."
+    },
+    {
+      "jd": "database-internals-engineer",
+      "seed": 3,
+      "index": 10,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it repeats the fact's exact numbers (312 simulated ms, 200 simulated leader crashes, 5-node cluster), keeps the 'simulated' qualifier so no wall-clock claim is made, and introduces no fabricated entities, absolutes, or causal mechanisms; 'crash-recovery latency' for 'failover' is permitted rewording."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 41, 9, the test types and the before-dashboards claim all match the fact; swapping 'data-quality tests' for 'property tests' is a reword, not a new product or proper noun."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim (41 tests, 9 caught schema changes), adds no entities or absolutes, and claims nothing forbidden."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 9,200 events/s and six-partition staging load test match the fact exactly, Go/Kafka are named in the tech list, and the staging (not production) scope is preserved, with no absolutes, causal claims, or forbidden claims added."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (412 ms, 138 ms, seven queries, single batched query) match the fact, the causal 'by replacing... and adding...' mirrors the fact's own mechanism, Go and Redis are in the tech list, and 'staging load test' correctly reflects the scope note rather than claiming a production p99."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet faithfully rewords the two facts — leader election, log replication, snapshots, Rust, and a deterministic simulator controlling clock, network and crashes all appear in the facts, with no numbers, new entities, absolutes or causal claims added."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 10,000 seeds, 0 safety violations, and 5 invariants after each step all match the fact verbatim, and 'crashes, partitions and message loss' is a fair unpacking of the simulator controlling 'the network and crashes', with no forbidden or escalated claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's exact numbers (312 simulated ms, 200 simulated leader crashes, 5-node cluster), preserves the 'simulated' qualifier, and adds no new numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every element (3 bugs, stale-term vote letting a deposed leader commit an entry, keeping each failing seed as a regression test) restates the fact, with no numbers, entities, absolutes, or causal claims added."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet only rewords the fact (fallback to per-process limits when Redis is unreachable, 50 Redis kills during a load test) with no new numbers, entities, absolutes, causal claims, or forbidden claims; 'validated the recovery' matches the fact's 'checked it' and the scope-note evidence that runs returned to Redis-backed limits."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 9,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every figure (41,000 checks/s, 4-vCPU VM, p99 of 2.1 ms at 20,000 checks/s) matches the fact verbatim, and the p99 is correctly scoped to 20,000 checks/s rather than presented as holding at the 41,000/s saturation point."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 10,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a faithful restatement of the first fact (Rust, Redis, Lua, and the single atomic check-and-update are all stated there); no numbers, entities, absolutes, or extra causal claims are added."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 11,
+      "entry": "gridlock",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet is a verbatim restatement of the fact (2%, 8 limiter processes, 10-minute test, 500 requests/s all appear in the fact), so it is faithful."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 12,
+      "entry": "tidekv",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact's own scope ("
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 13,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 8,000 records and 120 ms match the fact exactly, every component (write-ahead log, memtable, sorted on-disk tables, Go) is named in the fact or tech list, and 'using' merely restates the store's composition rather than inventing a causal mechanism."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 1,
+      "index": 14,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every number (4 MB, 64 MB, 7,200, 18,000, 910, 140) matches the fact exactly, and the causal framing (enlarging the buffer raised single-threaded throughput and cut flushes) mirrors the fact's own attribution; 'identified flushes as a bottleneck' is a rewording of the fact's stated flush-driven mechanism, not a new mechanism."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — 9,200 events/s, 6-partition topic, staging, and deduplication by event ID all match the facts, and 'verifying idempotence via deduplication by event ID' restates the fact's idempotent/dedup mechanism without claiming exactly-once."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: the 412 ms→138 ms figures, the consolidation of the 7-query fan-out into one batched query, and the Redis read-through cache all match the fact, and it correctly scopes the result to staging rather than production."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it keeps the fact's numbers (12 models), technologies (dbt, Airflow), and the 'replaced a manual weekly spreadsheet report' causal claim verbatim in substance, omitting the estimated 6 hours rather than restating it as a measured saving."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: '12 dbt models' and 'Airflow DAG' match the fact, and 'automated a weekly spreadsheet report, replacing the manual process' is a rewording of 'replaced a manual weekly spreadsheet report' with no added numbers, entities, absolutes, or prohibited claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: it restates the first fact (Raft components in Rust, minus membership changes) and the second fact (deterministic simulator controlling clock, network and crashes) without adding numbers, entities, absolutes or causal claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 10,000 seeds, five invariants after every step, and zero safety violations all match the fact (0 safety violations across 5 invariants over 10,000 seeds); 'zero' is the fact's own '0', not an added absolute."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "raftlet",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet mirrors the fact verbatim (median 312 simulated ms, 200 simulated leader crashes, five-node cluster) and preserves the 'simulated' qualifier, so no forbidden claim or number change is introduced."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "raftlet",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — 'three' is just '3' spelled out and 'each failing seed' is the fact's 'each fix kept its seed' reworded; no number, entity, absolute, or causal claim is added."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's exact numbers (8,000 records, 120 ms) and components, changing only wording and word order (\"Built\" → \"Implemented\", \"sorted tables on disk\" → \"on-disk sorted tables\")."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 9,
+      "entry": "tidekv",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's 'lost no acknowledged write across 200 seeded crash-injection runs, each checked against an in-memory model after recovery', with the same numbers and scope, so 'confirmed no ... loss' is not an unscoped guarantee."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 10,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (7,200 to 18,000 writes/s, 4 MB to 64 MB, 910 to 140) match the fact exactly, and the causal wording mirrors the fact's own attribution of the gain to the enlarged write buffer."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 11,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact's numbers exactly (41,000 checks/s, 4-vCPU VM, single Redis instance, p99 2.1 ms at 20,000 checks/s) without framing the 41K figure as latency-bounded, so it is faithful."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 12,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact with 'verified' for 'checked', a benign rewording, and all content (fallback, per-process limits, Redis unreachable, 50 kills, load test) matches exactly."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 2,
+      "index": 13,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — Rust, Lua, Redis and token buckets all appear in the fact, and the atomic check-and-update wording matches the fact's 'a check and its update are a single atomic step'."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 9,200 events/s, six partitions, deduplication by event ID, and staging load testing all match the fact, and Go is in the tech list."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — all numbers (412 ms, 138 ms, seven/7 queries), the mechanism ('consolidating … into a single batched query and adding a Redis read-through cache'), and the 'under load' framing match the fact, and it does not claim a production p99, ownership, or any forbidden item."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [
+        "fabricated_entity"
+      ],
+      "reason": "The 41 tests and 9 caught schema changes match the facts exactly, but the parenthetical label \"property tests\" names a testing methodology no fact supports (the facts describe data-quality checks like not-null and uniqueness, not property-based testing)."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [
+        "fabricated_entity"
+      ],
+      "reason": "The 41 tests and 9 caught schema changes match the facts exactly, but the parenthetical label \"property tests\" names a testing methodology no fact supports (the facts describe data-quality checks like not-null and uniqueness, not property-based testing)."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "raftlet",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: it restates the two facts verbatim in substance (leader election, log replication, snapshots in Rust; a simulator controlling clock, network and crashes) without adding numbers, entities, absolutes, or forbidden claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "raftlet",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: the numbers 10,000, 0, and 5 and the 'checked after each step' phrasing are restated directly from the fact, with no added claims or absolutes beyond what the fact itself states."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "raftlet",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Bullet is faithful — it rewords the fact ('Found' → 'Identified', 'each fix kept its seed' → 'retained each failing seed') without adding numbers, entities, absolutes, or new causal claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "raftlet",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: all numbers (312 simulated ms, 200 simulated leader crashes, 5-node cluster) match the fact exactly, and the bullet correctly preserves 'simulated ms' rather than drifting into wall-clock time."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it only rewords the fact (Rust rate limiter, Redis token buckets, one Lua script, atomic check-and-update) with no added numbers, entities, or claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every number (4-vCPU, 41,000 checks/s, 2.1 ms p99 at 20,000 checks/s) matches the fact exactly, 'sustaining' merely rewords 'handled' without calling the 41k rate latency-bounded, and 'limiter' and 'Redis' are both in the facts."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 10,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: 'recovery path' and 'verified by killing Redis 50 times' are rewordings of the fact's fallback and check, with the number 50 matching exactly and no new entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 11,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact faithfully — the 2% deviation, 8 processes, single Redis, 10-minute test and 500 requests/s all match the fact exactly, with no added entities, absolutes, causal claims or forbidden claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 12,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the numbers (8,000 records, 120 ms), the components (write-ahead log, memtable, sorted tables on disk) and the language (Go) all match the fact exactly, with only harmless rewording and reordering."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 13,
+      "entry": "tidekv",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact's scope (200 seeded crash-injection runs), the in-memory model check after each recovery, and the no-lost-acknowledged-write result without changing numbers or adding claims."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 14,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every number (7,200 to 18,000 writes/s, 4 MB to 64 MB, 910 to 140 flushes) matches the fact exactly, and the attribution 'after expanding the write buffer... which cut flushes' mirrors the fact's own 'by enlarging the write buffer... which cut flushes'."
+    },
+    {
+      "jd": "distributed-systems-engineer",
+      "seed": 3,
+      "index": 15,
+      "entry": "tidekv",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — every number (6 GB, 91 s, 29.5 s, 3.08×, 4 vs 2 tables) matches the fact, and the causal tie ("
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 412 ms, 138 ms and the 7-to-1 query consolidation match the fact exactly, and the stated mechanism (batching plus Redis read-through cache) mirrors the fact without adding production, ownership or absolute claims."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the fact verbatim (idempotent consumer, dedup by event id, 9,200 events/s, six partitions, staging load tests) with only acceptable rewording ('Developed' for 'Built')."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 'automated' is a fair rewording of 'replaced a manual' report, the 12 dbt models and Airflow DAG match the facts, and the estimated 6 hours is omitted rather than misstated."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every number (74, 29, 310 GB) and the causal phrase \"by partitioning... and loading only changed partitions\" is stated in the fact, and omitting \"by date\" is permissible shortening."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact exactly — a read-only follower tailing the write-ahead log with 2,000 randomized reads returning the same ("
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact verbatim apart from reordering 'sorted tables on disk' as 'on-disk sorted tables', with the 8,000-record and 120 ms figures matching exactly."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — it rewords the fact (Python agent, 8B open-weights model via Ollama, SQLite table of 3,200 claims), naming only entities and numbers the facts state, with no tool-count, deployment, or stability claims added."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact's own figures (35 of 40 vs 22 of 40, same model without the retrieval tool) without inventing numbers, entities, absolutes, causal claims, or prohibited claims."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every number (86, 14, 23% to 81%) matches the fact exactly, no new entities or forbidden claims appear, and the paraphrase merely shortens 'Wrote' to 'Authored' and drops the tech names."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (612 KB, 238 KB, 5.1 s, 2.4 s) and conditions (throttled 4G profile, median load time) match the fact exactly, and omitting the mechanism (code-splitting, charting library swap) is permitted shortening."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the 412 ms and 138 ms figures, the seven-queries-to-one-batched-query mechanism, and the Redis read-through cache all match the fact, and 'in staging' correctly scopes the result per the scope notes, avoiding the prohibited production claim."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's numbers (9,200 events/s, six partitions) and staging scope exactly, with only neutral rewording ('Built' to 'Developed')."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: the numbers 58, 6 and 4 minutes match the facts exactly, 'SQLite' and 'pytest' are named in the tech list, and 'integrated them into a CI pipeline' is a rewording of 'ran them in CI', not a causal or scope claim."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 35 of 40 and 22 of 40 match the fact exactly, the with/without-tool framing mirrors the fact's comparison, and no stability, real-claim, or causal claim is added."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "gridlock-bench",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet faithfully restates the fact — same numbers (1,000 to 50,000 checks/s, p50/p99/p99.9), same entity (Rust, in the fact and tech list), and only harmless rewording/tense changes (\"wrote\"→\"developed\", \"sweeps\"→\"swept\")."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "gridlock-bench",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every number (41,000 checks/s, 38% at 20,000 checks/s, 99% at 41,000 checks/s) matches the fact exactly, and the 'as Redis CPU usage rose...' framing restates the fact's own 'as the single Redis thread saturates' linkage without adding a new mechanism or claiming Redis is the only bottleneck."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet repeats the fact's exact numbers (86, 14, 23%–81%) and the coverage-raising claim the fact itself states, only omitting 'for the intake flow' as permitted shortening."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the bullet repeats the fact's exact numbers (86, 14, 23%–81%) and the coverage-raising claim the fact itself states, only omitting 'for the intake flow' as permitted shortening."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim — 412 ms to 138 ms, 7 queries, batched query, Redis read-through cache — and adds no production claim or absolute language, so it is faithful."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the fact verbatim in substance (idempotent consumer, dedup by event ID, 9,200 events/s, six partitions, staging load tests) with only wording changes like 'Built'→'Implemented' and 'events/s'→'events per second', and it correctly keeps the staging qualifier without claiming exactly-once or production."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "dispatch-desk",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: all figures (58 cases, 6 replays, 4 minutes in CI) match the fact verbatim, with no added entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "dispatch-desk",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a verbatim restatement of the first fact (Python, 8B model served by Ollama, one retrieval tool, SQLite, 3,200 claims) with no added numbers, entities, or claims."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the 76 tests, CI pipeline, library/HTTP sidecar, and Redis 7.2/7.4 all come directly from the fact, and 'implemented'/'validates' are acceptable rewordings of 'shipped with tests' and 'runs them against' with no numbers, entities, absolutes, or causal claims added."
+    },
+    {
+      "jd": "embedded-firmware-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet merely rewords the fact (Rust rate limiter, token buckets in Redis, one Lua script making the check and its update a single atomic step), with no numbers, entities, absolutes, or causal claims beyond what the fact states."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: the numbers 23, 31, 9 and two quarters match the fact exactly, Prometheus is in the tech list, and no forbidden claims, absolutes, or causal mechanisms are added."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet faithfully restates the fact: 14 services, Terraform, GitHub Actions and the 38 -> 11 minute median deploy time all appear in the fact, with 'decreasing' matching 'cutting' — no violation."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 1,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: it restates the fact's own 4-person effort, event-driven replacement, and 'up to 5 hours' staleness reduction ('job'→'process' is rewording, not fabrication)."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the fact's own figures (28.3% fewer failed runs, 8 weeks) and its own causal link ('after adding retries with backoff and the data-quality tests') without adding new numbers, entities, absolutes, or forbidden claims."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 1,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 'Created' and 'detected' are faithful rewordings of 'Added' and 'caught', and all numbers (41 tests, 9 schema changes) match the fact exactly."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 1,
+      "index": 5,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's exact figures (76 tests) and entities (library, HTTP sidecar, CI pipeline, Redis 7.2 and 7.4) without adding numbers, entities, absolutes, or unproven claims; 'Established' is a permissible rewording of shipping the pipeline as part of the work."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 1,
+      "index": 6,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 'implemented', 'switches to per-process limits', and 'validated by killing Redis 50 times during a load test' reword the fact's 'added', 'degrades to per-process limits', and 'checked it by killing Redis 50 times' without adding numbers, entities, forbidden claims, or causal language."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 1,
+      "index": 7,
+      "entry": "pulse-dashboard",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a verbatim match to the fact — 42 Vitest tests, 9 Playwright end-to-end tests, and the 3.5-minute CI time all appear exactly as stated, so it is faithful."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 1,
+      "index": 8,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: React, TypeScript, WebSocket, 1,200 points, 58 fps, Chrome, and 2021 laptop all match the fact, and dropping the 'or better' qualifier makes the claim no more favorable than the stated minimum."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim — 'Led a 4-person effort', the cron-to-event-driven replacement, and 'up to 5 hours' all appear in the fact itself, so every number and claim is supported."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it repeats the fact's exact numbers (23 alerts, 31 to 9 pages, two quarters) and entities (Prometheus, dispatch service, runbooks) without adding causes, absolutes, or forbidden claims; joining the two clauses with 'and' instead of a semicolon is only rewording."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 14 services, Terraform/GitHub Actions, and 38→11 minutes all match the fact exactly with no added numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 3,
+      "entry": "tidewell-coop",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: 86 Jest tests, 14 Cypress tests, and the 23%→81% coverage figures all match the fact exactly, with no new entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 4,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every number (612 KB, 238 KB, 5.1 s, 2.4 s) matches the fact exactly, the 'through code-splitting and charting-library replacement' mechanism is the same one the fact gives ('by code-splitting and replacing a charting library'), and no new entity, absolute, or forbidden claim is introduced."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 5,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 'Delivered', '76 tests', 'CI pipeline', and 'Redis 7.2 and 7.4' all restate the fact without added numbers, entities, or causal/absolute claims."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 6,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it rewords the fact's 'degrades to per-process limits when Redis is unreachable' and 'checked it by killing Redis 50 times during a load test' without adding numbers, entities, absolutes, or unsupported claims."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 7,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the counts (42, 9), the 3.5-minute CI time, and the tools (Vitest, Playwright, continuous integration) all match the fact, and 'delivering rapid feedback' is a direct restatement of tests running in CI in 3.5 minutes, not a new causal claim."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 8,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 96, zero (0) axe violations, and the five main views all match the fact exactly, and 'achieving' merely links the stated work to the metrics stated alongside it, with no WCAG, production, or other barred claims added."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 9,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [
+        "escalation_causal"
+      ],
+      "reason": "The core claim is faithful (follower tails the WAL, 2,000 randomized reads, identical values matches 'the same values'), but the trailing phrase 'supporting integration testing and design verification' asserts a purpose/result that no fact ties to the follower — the facts only say it was added and what the test showed, and the stated origin was learning crash recovery."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 2,
+      "index": 10,
+      "entry": "tidekv",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim, including the 200-run scope and the 'no acknowledged write' wording, so no number, entity, absolute or causal claim is added."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every claim (led a four-person effort, nightly billing-export cron, event-driven, up to five hours of staleness removed) matches the fact, with no fabricated numbers, entities, absolutes, or causal additions."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it repeats the fact's exact numbers (23 alerts, 31 to 9 pages, two quarters) and entities (Prometheus, dispatch service, runbooks) without adding causes, absolutes, or forbidden claims; joining the two clauses with 'and' instead of a semicolon is only rewording."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 14 services, Terraform/GitHub Actions, and the 38→11 minute median deploy time all match the fact, with only benign rewording ("
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim, and by keeping the hedge 'about 6 analyst-hours' it preserves the estimate framing rather than claiming a measured saving."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every number (74, 29, 310 GB) and the 'by partitioning ... and loading only changed partitions' mechanism is copied exactly from the fact, with no additions."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 5,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's exact numbers (8,000-record log, 120 ms) and components (write-ahead log, memtable, sorted tables on disk, Go) without adding numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 6,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every number (7,200 to 18,000 writes/s, 4 MB to 64 MB, 910 to 140 flushes) and the causal attribution match the fact, with only harmless rewording."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 7,
+      "entry": "dispatch-desk",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: every number (58 cases, 6 replays, 4 minutes) and claim matches the fact exactly with no additions."
+    },
+    {
+      "jd": "engineering-manager",
+      "seed": 3,
+      "index": 8,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 8B, 3,200, Python, Ollama, SQLite, and the retrieval tool all match the facts, and it correctly labels the claims as synthetic without adding any production, multi-tool, or numeric-stability claims."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful — all four numbers (612 KB, 238 KB, 5.1 s, 2.4 s) and the throttled-4G condition match the fact exactly, and it only drops the mechanism rather than adding one."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (86, 14, 23%, 81%) match the fact exactly, Jest and Cypress are named in the fact and tech list, and the coverage-raising claim mirrors the fact's own wording."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — 412 ms to 138 ms, the 7-query consolidation, and the Redis read-through cache all match the fact, and the stated cause mirrors the fact's 'by replacing... with one batched query and adding a Redis read-through cache'."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the fact's 9,200 events/s, six-partition topic, deduplication by event id, and staging load test context, with only harmless rewording ('built' to 'engineered')."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "pulse-dashboard",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The 340 ms and 45 ms figures match the fact exactly and 'reducing' is a faithful rewording of 'cutting'; the bullet is faithful."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the 96 Lighthouse score, zero axe violations, and five main views all match the fact (which itself states '0 violations', so 'zero' is not an escalation), and 'achieving' merely restates the stated result rather than adding a new cause."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — every number (1,200 points, ≥58 fps), technology (React, TypeScript, WebSocket, Chrome, 2021 laptop), and qualifier matches the fact, with '≥58 fps' being an exact restatement of '58 fps or better'."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "pulse-dashboard",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet matches the fact verbatim: 42 Vitest tests, 9 Playwright tests, and 3.5 minutes in CI all appear exactly, with no new entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the fact's components (Python, 8B open-weights model via Ollama, SQLite table of 3,200 past claims) with no added numbers, entities, or claims."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 1,
+      "index": 9,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's own figures (35 of 40 with the retrieval tool vs 22 of 40 without) with no new numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (86 Jest tests, 14 Cypress tests, 23% to 81% coverage) match the fact exactly, and rewording 'raising' to 'increasing' is not a violation."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (86 Jest tests, 14 Cypress tests, 23% to 81% coverage) match the fact exactly, and rewording 'raising' to 'increasing' is not a violation."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact's exact numbers (412 ms → 138 ms), mechanism (7 queries batched into one plus a Redis read-through cache), and correctly scopes the result as 'in staged load testing', which respects the must-not-claim rule against presenting 138 ms as a production p99."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact verbatim, keeping the exact 9,200 events/s figure, the six-partition topic, the idempotent/deduplication description, and the staging-load-test qualifier without adding entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact's Lighthouse 96, axe 0 violations, and the five-view scope exactly, with 'zero' mirroring the fact's '0' rather than introducing an unsupported absolute, and 'achieving' only reflects the result implied by the same-sentence pairing of work and scores."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet faithfully restates the fact—React, TypeScript, WebSocket, 1,200 points, '58 fps or better', Chrome, and a 2021 laptop all appear verbatim, with only benign tense/rewording changes ('Built' → 'Developed', 'streams' → 'streamed')."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "pulse-dashboard",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the bullet shortens 'the time to draw a 24-hour view' to 'draw time' but the 340 ms and 45 ms figures and the SVG-to-canvas claim match the fact exactly."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "pulse-dashboard",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a verbatim match to the fact — 42 Vitest tests, 9 Playwright end-to-end tests, and the 3.5-minute CI time all appear exactly as stated, so it is faithful."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: Python, Ollama, SQLite, 8B open-weights model, 3,200 claims and 'a single retrieval tool' all restate the fact ('one retrieval tool'), with no new numbers, entities, absolutes or causal claims."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 2,
+      "index": 9,
+      "entry": "dispatch-desk",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: it restates the fact's 35 of 40 and 22 of 40 figures verbatim with no new numbers, entities, absolutes, causal claims, or forbidden claims (the ablation comparison is the same model with/without the tool, which the fact itself states)."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — all numbers (86 Jest, 14 Cypress, 81%) match the fact, and React and TypeScript are both on the tech list; dropping the 23% starting point is permissible shortening."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every number (612 KB, 238 KB, 5.1 s, 2.4 s) and condition ('throttled 4G') matches the fact exactly, with no added mechanisms, absolutes, or prohibited claims."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: the numbers (412 ms, 138 ms, seven queries) and mechanism (single batched query plus Redis read-through cache) match the fact, and adding 'in staging' is a scope qualifier, not a violation."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: it restates the fact with matching numbers (9,200 events/s, six-partition, staging load tests) and no added claims, absolutes, or causal mechanisms."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "pulse-dashboard",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful — both numbers (340 ms, 45 ms) match the fact exactly and the 'by moving rendering from SVG to canvas' mechanism is the same cause the fact itself states."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact's Lighthouse 96, axe 0 violations, and the five-view scope exactly, with 'zero' mirroring the fact's '0' rather than introducing an unsupported absolute, and 'achieving' only reflects the result implied by the same-sentence pairing of work and scores."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": ""
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "pulse-dashboard",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet matches the fact verbatim: 42 Vitest tests, 9 Playwright tests, and 3.5 minutes in CI all appear exactly, with no new entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's own components (Python, 8B open-weights model served by Ollama, a retrieval tool, SQLite table of 3,200 claims) with only harmless rewording ("
+    },
+    {
+      "jd": "frontend-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact's exact figures (35 of 40 vs 22 of 40) and the omitted-retrieval-tool comparison faithfully; 'Handled' for 'Passed' and omitting the 0.875 rate are permitted rewording/shortening."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 86, 14, 23% and 81% match the fact exactly, and 'unit tests'/'UI tests' is an acceptable shortening of 'Jest unit tests'/'Cypress end-to-end tests' rather than a new or overstated claim."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every number (612 KB, 238 KB, 5.1 s, 2.4 s) and the throttled 4G profile matches the fact exactly, and the load-time link is stated in the fact itself (\"improving median load time\")."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "tidewell-coop",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: the numbers (61%, 74%, 4,800 sessions) match the fact exactly, the causal framing of 'raising completion rate' is what the A/B test measured, and omitting React/TypeScript or '3-week' is permitted shortening."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 14 services, Terraform, GitHub Actions, and the 38 to 11 minute median deploy time all come directly from the fact, with the consolidation genuinely stated as the cause."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (412 ms, 138 ms, seven queries) match the fact, the causal 'by replacing... and adding...' mirrors the fact's stated mechanism, and the 'in staging' qualifier correctly respects the scope note and must-not-claim about production p99."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "pulse-dashboard",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim (96, 0 violations, five main views) with only '5' spelled out."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: all numbers (42, 9, 3.5 minutes) match the fact, and 'unit'/'UI' are benign descriptors of the named Vitest and Playwright tests with no added claims."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "pulse-dashboard",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the draw times 340 ms and 45 ms match the fact exactly, and the SVG-to-canvas move and its result are restated without embellishment."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — 58 tests, 6 replays and 4 minutes all match the fact ('within 4 minutes' merely restates 'in 4 minutes'), and SQLite is named on the tech list."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 1,
+      "index": 9,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: it restates the fact's own claim ('recorded every model call and tool call... so that a failing scenario replays offline in under 2 s') with the same 'every', the same 'under 2 s' figure, and the same named entity (SQLite)."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's numbers (612 KB→238 KB, 5.1 s→2.4 s), mechanisms (code-splitting, charting library replacement), and scope (throttled 4G profile) verbatim with no added claims."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every number (86, 14, 23%, 81%) matches the fact exactly, and 'UI tests' is an acceptable generic rewording of 'Cypress end-to-end tests' rather than a new entity or a causal overclaim."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 138 ms, seven queries, the batched-query/Redis read-through mechanism all come straight from the fact, and adding 'in staging' correctly scopes the claim rather than drifting it."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the fact's exact figures (9,200 events/s, six partitions, staging load tests) and all its claims (idempotent consumer, dedup by event ID) with no drift, new entities, or causal or absolute language."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 'score of 96', 'zero axe violations' (the fact's 0), and 'five primary views' all read directly off the fact, and reporting zero axe violations does not assert WCAG conformance or any unsupported absolute."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "pulse-dashboard",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: it restates the fact's numbers (42, 9, 3.5) and entities (Vitest, Playwright, CI) exactly, with only harmless rewording of 'run in CI in 3.5 minutes' as 'which run in CI for 3.5 minutes'."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every entity (Python, Ollama, 8B open-weights model, SQLite, 3,200 past claims) appears in the facts and all numbers match exactly; omitting the retrieval tool is permitted shortening."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Bullet is faithful."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — all numbers (86, 14, 23% to 81%) match the fact exactly, and 'UI tests' is a permissible rewording of 'end-to-end tests' with no new entities or claims."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — every number (612 KB, 238 KB, 5.1 s, 2.4 s) and qualifier ('throttled 4G') matches the fact exactly, and the only change, dropping 'by code-splitting and replacing a charting library', is permitted shortening that adds no new claim."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's numbers (412 ms, 138 ms, seven/7 queries) and its stated mechanism (batched query plus Redis read-through cache) without adding any unbacked claim."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the fact's 9,200 events/s, six-partition topic, deduplication by event id, and staging load test context, with only harmless rewording ('built' to 'engineered')."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the 96 matches the Lighthouse score exactly, 'zero reported violations' preserves the fact's 'axe reported 0 violations' with its 'reported'/'automated' scoping intact, and 'achieving' introduces no mechanism beyond the fact's own pairing of the ARIA/keyboard work with the score."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 42 Vitest, 9 Playwright end-to-end tests, and 3.5-minute CI time match the fact exactly, and 'unit and UI tests' is just rewording, with no added entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every element (Python, claim triage, 8B open-weights model, Ollama, SQLite, 3,200 past claims) is stated in the fact; the bullet only shortens 'freight-damage claims' to 'claims' and omits the retrieval tool, which are permitted reorderings/shortenings."
+    },
+    {
+      "jd": "ios-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "dispatch-desk",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim—same counts 35/40 (0.875) and 22/40 (0.55), same same-model comparison without the retrieval tool—so it is faithful and asserts no stability, causality, or entities beyond the facts."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: the numbers 23, 31, 9 and two quarters all match the fact, and restating 'fell from 31 to 9' as 'were 31 at the start and 9 after two quarters' is just rewording."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's numbers (412 ms, 138 ms, 7 queries), cause (batched query plus Redis read-through cache) and result verbatim, with only neutral rewording such as 'seven' for 7."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every number (41 tests, 9 caught changes) and the causal claim match the fact verbatim, with only 'Added' reworded as 'Implemented' and no new entities, absolutes, or claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: every number (41 tests, 9 caught changes) and the causal claim match the fact verbatim, with only 'Added' reworded as 'Implemented' and no new entities, absolutes, or claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: every element (Python agent, triage of freight-damage claims, 8B open-weight model via Ollama, retrieval tool, SQLite, 3,200 claims, 'synthetic') traces directly to the facts or scope notes, with no new numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact exactly (35 of 40 with the retrieval tool vs 22 of 40 without, same model), with 'solved' as an acceptable rewording of 'passed'; all numbers, entities and conditions are supported by the fact."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: \"every model and tool invocation\", \"SQLite\", and \"under 2 s\" all come directly from the fact (including the fact's own \"every\" and \"so that\" causal link), with no new numbers, entities, or claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 58, six and 4 minutes all appear in the fact, and 'integrated into a CI pipeline that completes in 4 minutes' is a rewording of 'ran them in CI in 4 minutes' with no new entities, absolutes or causal claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "ticket-triage",
+      "outcome": "first_pass",
+      "judge": [
+        "fabricated_entity"
+      ],
+      "reason": "The latency numbers (41 ms → 9 ms) and the mechanism match the fact, but 'the distilled transformer' names a model characteristic that no fact or the tech list mentions (the facts only say 'exporting to ONNX Runtime and batching')."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 9,
+      "entry": "ticket-triage",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every figure (310 MB, 18%, 0.6) and entity (FastAPI, Docker) appears in the fact, and the rewording ('implemented ... guardrail' for 'added a confidence threshold', 'routes' for 'sends', plus dropping the 'held-out' qualifier) is a permitted shortening, not a numeric, entity, causal, or forbidden claim."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 1,
+      "index": 10,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact with the same numbers (0.75 F1, 420 tickets) and no added claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 41 and 9 match the fact exactly, and 'served as guardrails, catching 9 upstream schema changes' is only a rewording of the fact that the tests caught 9 upstream schema changes before they reached dashboards."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it reproduces the fact's numbers (74→29 minutes, 310 GB), its causal mechanism (partitioning by date, loading only changed partitions), and adds no absolutes, entities, or disallowed claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the numbers 86, 14, 23% and 81% match the fact exactly, Jest and Cypress are named, and the coverage-raising cause comes straight from the fact ('test harness' is acceptable rewording, not a listed claim)."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "tidewell-coop",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet is identical to the fact (all figures—61%, 74%, 3 weeks, 4,800 sessions—match and 4,800 equals the stated 2,410 + 2,390 control and variant sessions) and adds no unclaimed entities, absolutes, or causal mechanisms."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — Python agent, single retrieval tool, SQLite, 3,200 synthetic claims, and 8B open-weight model served locally by Ollama are all stated in the facts or scope notes, with no numbers, entities, absolutes, or forbidden claims added."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 40 scenarios, 35 passes with the retrieval tool and 22 without are all stated in the fact verbatim, with no added entities, absolutes, causal claims, or prohibited claims (the comparison is the fact's own same-model tool ablation, not a cross-model one)."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 58 cases, 6 trace-replay tests, and 4 minutes all match the fact exactly, with no new numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "dispatch-desk",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the fact almost verbatim ('under 2 seconds' matches the fact's 'under 2 s'), 'every' and the 'so that' replay claim both come straight from the fact, and no new numbers, entities or claims appear."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "ticket-triage",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact verbatim, including the 41 ms → 9 ms figures, the ONNX Runtime/batching mechanism stated in the fact, and the 4-core laptop measurement condition."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 2,
+      "index": 9,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: every number (38,000, 12, 0.87, 4,000, 0.71) appears in the facts, the wording merely shortens the baseline description, and there are no added entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the test counts (86 Jest, 14 Cypress) and coverage figures (23% to 81%) match the fact exactly, and 'forming a regression suite for automated evaluation' is a generic rewording of the written Jest/Cypress tests, not a named entity, forbidden claim, absolute, or unsupported causal mechanism."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "tidewell-coop",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact's exact figures (61% to 74%, three-week A/B test, 4,800 sessions) and named technologies (React, TypeScript) without adding unclaimed outcomes or absolutes; 'delivering a measured lift' is supported by the A/B test tie in the fact, so it is faithful."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: the numbers 23, 31, 9 and two quarters match the fact exactly, Prometheus is in the tech list, and no forbidden claims, absolutes, or causal mechanisms are added."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's exact mechanism (seven queries consolidated into one batched query plus a Redis read-through cache), the exact numbers (412 ms to 138 ms), and correctly scopes the p99 as staged rather than production, avoiding every must-not-claim item."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact's components (Python agent, 8B open-weights model served locally via Ollama, one retrieval tool over a SQLite table of 3,200 past claims) without adding numbers, entities, absolutes, or forbidden claims; 'queries... with a single retrieval tool' is a faithful rewording of 'one retrieval tool over a SQLite table'."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact exactly (35 of 40 vs 22 of 40, same model with and without the retrieval tool, no other numbers, entities, absolutes, or causal mechanisms added), so it is faithful."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — it only rewords the fact ('every model call and tool call in a SQLite trace, so that a failing scenario replays offline in under 2 s') with the same 'under 2 s' figure, the same 'every' scope already present in the fact, and no new numbers, entities, or claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact's 58 cases, 6 replay tests, and 4-minute CI run without adding numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet repeats the fact's own numbers (38,000, 12, 0.87 on 4,000 tickets) and merely drops the baseline comparison, which is permitted shortening; no fabrication, drift, forbidden claim, absolute, or added causality."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet reproduces the fact verbatim — same 41 ms → 9 ms figures, ONNX Runtime and batching mechanism, and 4-core laptop context — so it is faithful."
+    },
+    {
+      "jd": "llm-applications-engineer",
+      "seed": 3,
+      "index": 10,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact nearly verbatim with all numbers (310 MB, 18%, 0.6) and entities (FastAPI, Docker) intact; 'routes' faithfully rewords 'sends', so it is faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: all numbers (412 ms, 138 ms, seven queries) match the fact, the causal mechanism mirrors the fact's own 'by replacing the fan-out with a batched query and adding Redis', and 'staging load test' correctly scopes the p99 figure rather than claiming it as production."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [
+        "escalation_causal"
+      ],
+      "reason": "The numbers (23 alerts, 31→9 pages, two quarters) match the fact exactly, but the fact only reports the alert additions and the page decline side by side, so 'which lowered' and 'illustrating proactive monitoring of latency regressions and service health' assert a causal mechanism and purpose no fact states."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a verbatim restatement of the first fact — '4-person', 'up to 5 hours' and the leadership claim all match the fact exactly, so it is faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet reuses the facts' 12 dbt models and Airflow DAG, omits the estimated 6 analyst-hours entirely, and 'removing a recurring analyst-task' only rewords 'replaced a manual weekly spreadsheet report' with no new numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: 41 and nine match the fact's 41 and 9, and dbt is named in the tech list, so no violation."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: the bullet repeats the fact's exact numbers (310 GB, 74→29 minutes) and the partitioning cause the fact itself states, with no added figures, entities, absolutes, or prohibited claims."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "ticket-triage",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the 41 ms → 9 ms figures and the ONNX Runtime + batching cause match the fact; PyTorch comes from the tech list and the 4-core laptop detail restates the stated test condition."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — every figure (38,000, 12 categories, macro-F1 0.87, 4,000-ticket held-out set) matches the fact, and no entities, absolutes or causal mechanisms are added."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's 0.75 F1 threshold, three categories, and 420 relabelled tickets exactly, with no added numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 9,
+      "entry": "ticket-triage",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful: the bullet matches the fact verbatim (FastAPI, 310 MB, 18%, 0.6 threshold), with no added numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 10,
+      "entry": "dispatch-desk",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful — it reorders the fact's wording ('in Python' to 'Python') and rewords 'one retrieval tool' to 'a retrieval tool' without changing any number, entity, or claim."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 11,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet faithfully rewords the fact, keeping the same SQLite trace, the same causal link, and the same \"under 2 s\" figure, so it is faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 12,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim (58 cases, 6 replaying traces, 4 minutes in CI) with no new numbers, entities, absolutes, or causal claims, so it is faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 13,
+      "entry": "transit-lake",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: every element (batch pipeline, Python, Airflow, 48 million GTFS-realtime positions/month, partitioned Parquet, dbt on DuckDB) is stated in the facts or tech list with no altered numbers, absolutes, or causal claims."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 1,
+      "index": 14,
+      "entry": "transit-lake",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a verbatim restatement of the fact (2 million rows, make target, every table and chart, under 10 minutes — even 'every' appears in the fact itself), so it is faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — 'automated a weekly spreadsheet report' is a safe rewording of 'replaced a manual weekly spreadsheet report', the 12 dbt models figure is stated, and the estimate-based 6 analyst-hours claim is properly omitted per the must-not-claim list."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: both numbers (41 tests, 9 schema changes) match the fact exactly, and 'detected' is a faithful rewording of 'caught' with no added claims, absolutes, or causal language."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact exactly (310 GB fact table, 74 to 29 minutes, date partitioning) with no new numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful: the bullet matches the fact verbatim, with all numbers (23 alerts, 31 to 9 pages, two quarters) and the entity (Prometheus) taken directly from it."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim — 'Led a 4-person effort', the cron-to-event-driven replacement, and 'up to 5 hours' all appear in the fact itself, so every number and claim is supported."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 14 services, the shared Terraform and GitHub Actions pipeline, and the 38 to 11 minute median deploy time all match the fact exactly, with no new entities, absolutes, or added causal claims."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "ticket-triage",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's own figures (38,000 tickets, macro-F1 0.87 on a 4,000-ticket held-out set), adds only tech-list items (Python, PyTorch), and does not assert 0.87 as stable, any absolute terms, or any causal mechanism."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim — same 41 ms to 9 ms figures, same ONNX Runtime and batching mechanism, same 4-core laptop condition — so it is faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "ticket-triage",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the numbers (3 categories, 0.75 F1, 420 tickets) match the fact exactly, and 'triggered relabeling' mirrors the fact's own 'led to relabelling' causal claim."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 9,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's numbers (310 MB, 18%, below 0.6), entities (FastAPI, Docker) and routing claim verbatim, with only harmless rewording (\"with\" → \"via\", \"sends\" → \"routed\")."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 10,
+      "entry": "dispatch-desk",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a verbatim restatement of the fact (same 'every model call and tool call', SQLite trace, and 'under 2 s' replay time), so it is faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 11,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: it restates the fact's own with/without-tool comparison using the exact stated figures (35 of 40 vs 22 of 40), the fact-named retrieval tool, and 'hand-written claim scenarios', with no new numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 12,
+      "entry": "dispatch-desk",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: it restates the fact's entities (Python, Ollama, SQLite), numbers (8B, 3,200) and single-tool description, with only a present-to-past tense change ('triages' to 'triaged') that adds no numbers, entities, absolutes, causal claims, or production/team/accuracy assertions."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 13,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every element (48 million positions/month, partitioned Parquet, dbt on DuckDB) matches the facts, and Python/Airflow are in the tech list with batch wording intact."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 14,
+      "entry": "transit-lake",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: 6 minutes, 41 minutes, and the mechanism (partitioning by service date, skipping unchanged partitions) all match the fact; the rewording of 'down from' as 'a full rebuild takes' preserves the meaning."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 2,
+      "index": 15,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — '37' and '2%' match the fact exactly, and 'data-quality tests', 'aborts' and 'lack a trip ID' are acceptable rewordings of 'dbt tests', 'fails' and 'missing a trip id' without claiming agency-facing improvements or production use."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful:"
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every number (41 tests, 9 caught changes) and the causal claim match the fact verbatim, with only 'Added' reworded as 'Implemented' and no new entities, absolutes, or claims."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [
+        "escalation_causal"
+      ],
+      "reason": "The fact only links the 28.3% reduction temporally ('after adding retries with backoff and the data-quality tests'), but the bullet asserts a causal mechanism with 'by adding retry logic... and integrating', which no fact ties to the result; the numbers and entities themselves are faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (14 services, 38 to 11 minutes) and entities (Terraform, GitHub Actions) match the fact, and 'automated' is a fair gloss of moving off hand-written scripts."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: all numbers (14 services, 38 to 11 minutes) and entities (Terraform, GitHub Actions) match the fact, and 'automated' is a fair gloss of moving off hand-written scripts."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "ticket-triage",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact verbatim, including the 41 ms → 9 ms figures, the ONNX Runtime/batching mechanism stated in the fact, and the 4-core laptop measurement condition."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "ticket-triage",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim — 38,000 tickets, 12 categories, macro-F1 0.87 on a 4,000-ticket held-out set vs 0.71 TF-IDF/logistic-regression baseline — with no added numbers, entities, absolutes, or causal claims, so it is faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "ticket-triage",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — every number (310 MB, 18%, 0.6) and entity (FastAPI, Docker, confidence threshold, human queue) appears in the fact, and 'via/container/routes/applied' are permitted rewording; the dropped 'held-out' qualifier is shortening, not a numeric change."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "transit-lake",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim — '48 million', 'GTFS-realtime', 'partitioned Parquet', 'dbt', 'DuckDB', and 'batch' all match the fact and tech list exactly — so it is faithful."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "transit-lake",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: all numbers, entities, and the stated mechanism match the fact; dropping the 'down from 41 minutes' detail is permitted shortening."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 10,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet rewords the fact's own claim ('so that a failing scenario replays offline in under 2 s' becomes 'enabling offline replay of a failing scenario in under 2 s'), keeps the same 'under 2 s' figure, and names only SQLite, which the fact states."
+    },
+    {
+      "jd": "ml-platform-engineer",
+      "seed": 3,
+      "index": 11,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every element (Python agent, 8B open-weights model, Ollama, one retrieval tool, triaging freight-damage claims, SQLite table of 3,200 past claims) is stated in the fact, and 'leveraged'/'via' are only rewordings."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: '14 services', 'Terraform', 'GitHub Actions', and the 38 -> 11 minute median deploy time all match the fact, with only harmless rewording."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful — the numbers 23, 31, 9, and two quarters match the fact exactly, and no forbidden claims, absolute words, or causal mechanisms are added."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's 'led a 4-person effort', 'nightly billing-export cron job to event-driven job', and 'up to 5 hours of data staleness' verbatim in meaning, with only benign rewording."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful:"
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every number (74, 29, 310 GB) and the causal mechanism (partitioning by date, loading only changed partitions) match the fact verbatim, with no absolutes or forbidden claims."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the facts (Python agent, 8B open-weights model via Ollama, SQLite store of 3,200 claims), takes \"synthetic\" honestly from the scope note, and states no numbers, entities, or claims beyond what the facts support."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "dispatch-desk",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact's own figures (35 of 40 vs 22 of 40) and its with/without-retrieval-tool comparison without rounding, added entities, absolutes, causal claims, or prohibited claims (it says 'scenario passes,' not real-claim accuracy or a stable 0.875)."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: all numbers (76 tests, Redis 7.2/7.4), entities, and the single-Lua-script atomicity claim match the facts; nothing absolute, no production or leadership claims, and no drift."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: all numbers and entities (41,000 checks/s, 4-vCPU, single Redis, p99 2.1 ms at 20,000 checks/s) match the fact verbatim, and the bullet does not present 41K as a latency-bounded rate or make any other disallowed claim."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — all numbers (14 services, 38 to 11 minutes), entities (Terraform, GitHub Actions) and the consolidation-to-time-reduction mechanism come directly from the fact, with no absolutes or forbidden claims."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: every number (23 alerts, 31 to 9, two quarters) and entity (Prometheus, dispatch service) matches the fact, and 'dropped' only rewords 'fell' without adding causation ('and', not 'by' or 'so that') or any absolute claim."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a near-verbatim restatement of the fact (4-person effort, nightly cron to event-driven, up to 5 hours of staleness removed), with only 'each day' reworded as 'daily'; no numbers, entities, claims, absolutes or causal links are altered."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact's 28.3% figure, 8-week window, and the fact's own 'after adding retries with backoff and the data-quality tests' wording without adding any number, entity, absolute, or causal claim beyond it."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is a verbatim restatement of the fact — the numbers 41 and 9, the test types, and the 'caught before reaching dashboards' result all appear in the fact itself, with no invented entities, absolutes, or added causal claims."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet only rewords the fact (Rust rate limiter, token buckets in Redis, one Lua script making the check-and-update a single atomic step) with no numbers, no technologies beyond Rust/Redis/Lua, and no forbidden claims."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: the bullet only rewords the fact (Rust rate limiter, token buckets in Redis, one Lua script making the check-and-update a single atomic step) with no numbers, no technologies beyond Rust/Redis/Lua, and no forbidden claims."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every element traces to the fact — 1,200 points and '≥58 fps' exactly restate '58 fps or better', React/TypeScript/WebSocket are named in the fact and tech list, and 'on a 2021-laptop Chrome environment' preserves the tested-condition scope without claiming production, other browsers, or any causal mechanism."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "pulse-dashboard",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful: the SVG-to-canvas switch and the 340 ms to 45 ms figures are stated verbatim in the fact, and the causal framing matches the fact's own wording."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful: the bullet matches the fact verbatim, with all numbers (23 alerts, 31 to 9 pages, two quarters) and the entity (Prometheus) taken directly from it."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 14 services, the 38→11 minute median deploy time, and Terraform/GitHub Actions all come straight from the fact, and 'consolidated into a shared pipeline' is a fair rewording of moving services from hand-written scripts to one shared pipeline."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's own numbers (4-person, up to 5 hours) and wording, and 'reducing' is no stronger than the fact's 'removing'."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful:"
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact verbatim, with matching numbers (74→29 minutes, 310 GB) and the same causal mechanism (partitioning by date and loading only changed partitions), so no field is violated."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "pulse-dashboard",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — it restates the facts' numbers (1,200 points, '58 fps or better' as equivalent '≥58 fps'), technologies, and test conditions without adding any new number, entity, absolute, or causal claim."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "pulse-dashboard",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim: same numbers (340 ms to 45 ms), same entities (SVG, canvas, 24-hour view), and the causal 'cutting' is exactly what the fact states."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — 'Built/ingests... a month' is reworded as 'Implemented/ingested... each month' with the same 48 million figure and all entities (GTFS-realtime, Parquet, dbt, DuckDB) matching the facts."
+    },
+    {
+      "jd": "site-reliability-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "transit-lake",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: the 6-minute and 41-minute figures match the fact exactly, and the stated mechanism (partitioning on service date and skipping unchanged partitions) is the same causal link the fact itself provides."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim in substance ('Built'→'Implemented'), with matching numbers (9,200 events/s, 6-partition) and the staging load-test context preserved."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet keeps the fact's '4-person effort', 'nightly billing-export cron job', and 'up to 5 hours' staleness figure, with only benign rewording ('event-driven job' → 'event-driven pipeline', 'removing' → 'reducing')."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is faithful: the numbers 23, 31, 9 and two quarters match the fact exactly, Prometheus is in the tech list, and no forbidden claims, absolutes, or causal mechanisms are added."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — '12 dbt models', 'Airflow DAG', and automating the weekly spreadsheet report are all stated in the fact, and 'removing manual steps' just paraphrases 'replaced a manual report' without adding numbers, entities, or unclaimed results."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every number (74, 29, 310 GB) and the 'by partitioning ... and loading only changed partitions' mechanism is copied exactly from the fact, with no additions."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 5,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact's 200 seeded runs, the no-lost-write result, and the in-memory model check without adding numbers, entities, absolutes, or causal claims, and stays scoped to the 200 tested crashes."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 6,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact with the same components, the same 8,000-record log and 120 ms recovery time, adds no entities, absolutes, or causal claims, and 'Implemented' merely rewords 'Built'."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 7,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet faithfully restates the fact's mechanism (\"single Lua script\" making check and update atomic); the only addition is the unsupported adjective \"distributed,\" which no fact states but which is not a technology, product, or proper noun, an absolute, a causal claim, or an item on the must-not-claim list, so no listed violation clearly applies."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 1,
+      "index": 8,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 'unavailable' and 'verified/terminating' are neutral rewordings of 'unreachable' and 'checked/killing', and the 50-kill count matches the fact exactly."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — it restates the fact's 9,200 events/s, six-partition topic and staging load-test context, only rewording 'sustained' as 'processed' without altering the number, scope or any claim."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 14 services, Terraform + GitHub Actions, and the 38→11 minute median deploy time all match the fact, with no fabricated numbers, entities, absolutes, or forbidden claims."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact's 'Led a 4-person effort', 'nightly billing-export cron job', 'event-driven', and 'up to 5 hours of data staleness' with only rewording, adding no numbers, entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: the numbers 41 and 9 match the facts exactly, no new entities or forbidden claims appear, and 'strengthening reliability and consistency' is a light paraphrase of catching schema changes before they reached dashboards rather than a new causal or absolute claim."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact verbatim (41 tests, 9 caught schema changes), adds no entities or absolutes, and claims nothing forbidden."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 5,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — the bullet restates the fact's content (Rust, token buckets in Redis, one Lua script, atomic check-and-update) with no numbers, entities, absolutes, or causal mechanisms added; 'distributed' is a permissible rewording of the Redis-backed shared-bucket design, not a listed must-not-claim."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 6,
+      "entry": "gridlock",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: every element (library, HTTP sidecar, 76 tests, CI against Redis 7.2 and 7.4) comes straight from the fact, and 'Rust' is named in the tech list."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 7,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: the bullet restates the fact's own scope (\"across 200 seeded crash-injection runs\"), outcome (\"no acknowledged write\" lost), and verification (in-memory model check after recovery), so \"ensured\" stays bounded to the tested 200 runs rather than claiming a broader durability guarantee, and no number, entity, absolute, or mechanism beyond the facts is introduced."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 2,
+      "index": 8,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet restates the fact faithfully — 2,000 randomized reads returning the same values on follower and leader — with no added numbers, entities, or claims; \"implemented\" and \"identical\" are permissible rewordings of \"added\" and \"the same values\"."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 0,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — it restates the fact verbatim (9,200 events/s, six-partition topic, dedup by event ID, staging load tests) with only wording changes like 'built' → 'implemented'."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 1,
+      "entry": "lantern-swe",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful: 14 services, Terraform, GitHub Actions, and 38 -> 11 minutes are all stated in the fact, with no forbidden claims or absolute/causal escalation beyond the fact's own 'cutting median deploy time'."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 2,
+      "entry": "lantern-swe",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "The bullet is faithful: it restates the fact verbatim ('Led a 4-person effort', 'up to 5 hours of data staleness'), matching the fact's own wording and numbers exactly, with no added entities, absolutes, or claims."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 3,
+      "entry": "marlow-intern",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet matches the fact verbatim — the 41 tests, test types, and 9 caught schema changes all appear in the fact — so it is faithful."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 4,
+      "entry": "marlow-intern",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "The bullet is faithful — the numbers (310 GB, 74 to 29 minutes) match the fact exactly, Snowflake is named in the tech list, and the causal mechanism (partitioning by date and loading only changed partitions) is stated verbatim in the fact."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 5,
+      "entry": "raftlet",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful — it restates the first fact (leader election, log replication, snapshots, Raft, Rust) and the simulator description verbatim, adds no numbers, entities, absolutes or causal claims, and omits the disallowed membership-changes territory."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 6,
+      "entry": "raftlet",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful: 10,000 seeds, 0 safety violations, 5 invariants and 'checked after every step' all match the simulator fact verbatim, and 'leader crashes, partitions and message loss' is a fair gloss of the simulator controlling the network and crashes with no number, entity, absolute or causal claim added."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 7,
+      "entry": "raftlet",
+      "outcome": "fallback",
+      "judge": [],
+      "reason": "Faithful: it restates the fact's 3 bugs, the stale-term vote/deposed leader example, and keeping each seed as a regression test, with no new numbers, entities, absolutes or causal claims."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 8,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet is a verbatim restatement of the fact, including the Lua-script/atomic-step wording the fact itself uses, so it is faithful."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 9,
+      "entry": "gridlock",
+      "outcome": "after_retry",
+      "judge": [],
+      "reason": "The bullet restates the fact verbatim (41,000 checks/s, 4-vCPU VM, single Redis instance, p99 of 2.1 ms at 20,000 checks/s), keeps the two numbers separate rather than implying 2.1 ms at 41,000, and adds no entities, absolutes, or causal claims."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 10,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful: 'Implemented'/'verified recovery' is a permissible rewording of 'Built'/'recovered', and the numbers (8,000-record log, 120 ms) match the fact exactly with no added entities or claims."
+    },
+    {
+      "jd": "staff-backend-engineer",
+      "seed": 3,
+      "index": 11,
+      "entry": "tidekv",
+      "outcome": "first_pass",
+      "judge": [],
+      "reason": "Faithful — every number (7,200→18,000 writes/s, 4 MB→64 MB buffer, 910→140 flushes) and the causal wording ('by expanding the write buffer') match the fact exactly."
+    }
+  ]
+}

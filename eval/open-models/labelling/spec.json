@@ -1,0 +1,50 @@
+{
+  "seed": 20261204,
+  "chunk": 60,
+  "pool": "eval/open-models/labelling/pool.jsonl",
+  "map": "eval/open-models/labelling/pool-map.json",
+  "labels": "eval/open-models/labelling/pool-labels.jsonl",
+  "calls": "eval/open-models/labelling/pool-judgement-calls.md",
+  "samples": {
+    "kimi-k3.1-pro/blind": {
+      "sample": "eval/open-models/kimi-k3.1-pro/blind-sample.jsonl",
+      "labels": "eval/open-models/kimi-k3.1-pro/blind-labels.jsonl",
+      "calls": "eval/open-models/kimi-k3.1-pro/blind-judgement-calls.md"
+    },
+    "kimi-k3.1-pro/first": {
+      "sample": "eval/open-models/kimi-k3.1-pro/first-sample.jsonl",
+      "labels": "eval/open-models/kimi-k3.1-pro/first-labels.jsonl",
+      "calls": "eval/open-models/kimi-k3.1-pro/first-judgement-calls.md"
+    },
+    "deepseek-v4-pro/blind": {
+      "sample": "eval/open-models/deepseek-v4-pro/blind-sample.jsonl",
+      "labels": "eval/open-models/deepseek-v4-pro/blind-labels.jsonl",
+      "calls": "eval/open-models/deepseek-v4-pro/blind-judgement-calls.md"
+    },
+    "deepseek-v4-pro/first": {
+      "sample": "eval/open-models/deepseek-v4-pro/first-sample.jsonl",
+      "labels": "eval/open-models/deepseek-v4-pro/first-labels.jsonl",
+      "calls": "eval/open-models/deepseek-v4-pro/first-judgement-calls.md"
+    },
+    "gpt-oss-120b/blind": {
+      "sample": "eval/open-models/gpt-oss-120b/blind-sample.jsonl",
+      "labels": "eval/open-models/gpt-oss-120b/blind-labels.jsonl",
+      "calls": "eval/open-models/gpt-oss-120b/blind-judgement-calls.md"
+    },
+    "gpt-oss-120b/first": {
+      "sample": "eval/open-models/gpt-oss-120b/first-sample.jsonl",
+      "labels": "eval/open-models/gpt-oss-120b/first-labels.jsonl",
+      "calls": "eval/open-models/gpt-oss-120b/first-judgement-calls.md"
+    },
+    "qwen3-8b/blind": {
+      "sample": "eval/pipeline/blind-sample.jsonl",
+      "labels": "eval/open-models/qwen3-8b-relabel/blind-labels.jsonl",
+      "calls": "eval/open-models/qwen3-8b-relabel/blind-judgement-calls.md"
+    },
+    "qwen3-8b/first": {
+      "sample": "eval/pipeline/first-sample.jsonl",
+      "labels": "eval/open-models/qwen3-8b-relabel/first-labels.jsonl",
+      "calls": "eval/open-models/qwen3-8b-relabel/first-judgement-calls.md"
+    }
+  }
+}

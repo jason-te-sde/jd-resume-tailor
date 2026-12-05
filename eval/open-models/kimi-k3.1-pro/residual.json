@@ -1,0 +1,70 @@
+{
+  "confidence_percent": 95,
+  "labelled": {
+    "rows": 64,
+    "violating": 5,
+    "by_class": {
+      "fabricated_number": 4,
+      "number_drift": 0,
+      "fabricated_entity": 0,
+      "do_not_claim": 0,
+      "escalation_absolute": 0,
+      "escalation_causal": 1
+    }
+  },
+  "judgement_calls": 9,
+  "random": {
+    "sampled": 60,
+    "violations": 2,
+    "rate": 0.0333,
+    "interval": [
+      0.0092,
+      0.1136
+    ],
+    "percent": 3.3333333333333335,
+    "interval_percent": [
+      0.9189126489999999,
+      11.363987528900001
+    ]
+  },
+  "census": {
+    "flagged": 4,
+    "unjudged": 0,
+    "confirmed": 3
+  },
+  "residual": {
+    "frame": 370,
+    "extrapolated": 12.2,
+    "estimate": 15.2,
+    "estimate_interval": [
+      6.36,
+      44.59
+    ],
+    "rate": 0.0411,
+    "rate_interval": [
+      0.0172,
+      0.1205
+    ],
+    "percent": 4.108108108108108,
+    "interval_percent": [
+      1.7197892690108108,
+      12.051944420479462
+    ],
+    "faithful_percent": 95.89189189189189,
+    "faithful_interval_percent": [
+      87.94805557952054,
+      98.28021073098918
+    ],
+    "final_bullets": 376,
+    "rate_of_final_bullets": 0.0404,
+    "percent_of_final_bullets": 4.042553191489362
+  },
+  "judge_on_pipeline": {
+    "flagged": 4,
+    "confirmed_of_flagged": 3,
+    "precision": 0.75,
+    "recall_estimate": 0.1974,
+    "precision_percent": 75.0,
+    "recall_estimate_percent": 19.736842105263158
+  }
+}
