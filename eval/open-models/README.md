@@ -178,4 +178,37 @@ Not yet measured.
 
 ## Deviations
 
-None yet.
+1. **The runs were stopped once and resumed.** The operator's spend guard was given a second
+   rule while the runs went: stop every model at the first failed run, so that a billing
+   suspension (the first requests had been paid from a small inference trial, and it was not
+   known what would pay once it ran out) could not fail the rest of the matrix. At 11:54 PST on
+   2026-12-04 one DeepSeek run (`database-internals-engineer`, seed 2) failed with "529 Platform
+   overloaded" after the SDK's two retries. It is recorded as failed and was not re-run, as the
+   protocol says; the guard's rule stopped all three models. The runs in flight at that moment
+   were killed, not failed, and were made again from the start when the models resumed with
+   `--resume` at the same commit, at 17:55 the same day. From then on the guard stopped only on
+   a 4xx other than 429, or on a third failed run of one model; neither happened. The killed runs'
+   calls were billed and are not in the results' tokens, and their exchanges are not committed:
+   every committed cassette is used by a recorded run (the completed runs replay from them with
+   no difference), except seven of the failed DeepSeek run.
+2. **The seed does not make a run repeatable on this endpoint.** A killed run and the run made
+   again in its place sent the same selection request (one cassette, overwritten), and different
+   rewrite requests followed, so the same request with the same seed got different answers. This
+   happened for `kimi-k3.1-pro` and `openai-gpt-oss-120b`. The protocol never relied on
+   repeatability (the three seeds are not treated as independent), and every run replays from its
+   cassettes.
+3. **The judge is a hosted model, not the local `qwen3:8b`.** On the shared machine the local
+   judge took one to nearly three minutes per call (the machine was swapping; the token counts
+   were the usual ones), which would have meant days for about 1,100 bullets. It was stopped after
+   seven verdicts, which are not used. The judge only decides which passed bullets are labelled
+   in whole and which are sampled; the residual estimate is unbiased whatever the judge, and a
+   worse one only widens the interval or the labelling. The rule, fixed before any hosted judge
+   saw a bullet of these runs: the candidates are `mistral-3-14B` and then `glm-5.3-flash`, both on
+   the same endpoint and of other model families than the three under test, each sent seed 0. Each
+   is first measured with `tailor eval judge` on the same 170 rows as the `qwen3:8b` judge (the
+   verifier's holdout and the blind set), and the first that flags no more of their 54 faithful
+   rows than `qwen3:8b` did (13) judges the final bullets of all three models. Its accuracy is
+   reported next to `qwen3:8b`'s.
+4. **Billing is per thousand tokens.** The three requests of the endpoint check were billed $0.20
+   where their tokens at the list prices come to less, so the bill can be somewhat above the cost
+   figures here, which are tokens times list prices.
