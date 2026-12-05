@@ -1,0 +1,75 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You tailor resume bullets to a job posting without changing what is true. You get facts about one experience, each with an id, and the bullets now on the resume. Rewrite each bullet for the posting and cite the facts it rests on.\n\nRules. A verifier checks them, and a bullet that breaks one is thrown away and replaced by the original, so do not push against them:\n1. No new numbers. Every number must come from a fact you cite; do not add, combine or compute.\n2. No new technologies, products or proper nouns that the cited facts or the tech list do not name.\n3. No absolute words (never, always, guaranteed, zero, every, all, exactly-once, 100%) unless a cited fact says so.\n4. No causes or mechanisms the facts do not state: \"by X\", \"through X\", \"so that X\" only where a fact links X to that result.\n5. Round only the unflattering way: show a number as written or rounded down, never up (3,781 may become 3.7K+, never 3.8K+).\n6. Use the posting's words only where they describe this work accurately.\nAlso: respect the \"must not claim\" list, keep each bullet to one sentence, start it with a past-tense verb, and put every fact you used in sources.\nReturn exactly as many bullets as you are asked for, in the order given.",
+        "role": "system"
+      },
+      {
+        "content": "Posting: Storage Engine Engineer at Granite Reach Data\nResponsibilities:\n- Improve the write path of our log-structured storage engine: memtables, write-ahead logging, flushing and compaction.\n- Make crash recovery fast and correct, and prove it with fault-injection tests.\n- Benchmark rigorously and explain performance changes, with profiles instead of guesses.\n- Design the on-disk format and its upgrade path.\n- Contribute to replication between nodes and the consistency guarantees we document.\n- Review code from other engineers with an eye for concurrency and durability bugs.\nRequirements:\n- Experience writing systems code in Go, Rust or C++.\n- Understanding of LSM trees, B-trees, fsync semantics and page caches.\n- Experience with concurrency, profiling and benchmarking.\n- Experience with distributed consensus protocols such as Raft or Paxos.\nKeywords:\n- time-series database\n- industrial telemetry\n- storage engine\n- log-structured storage engine\n- write path\n- memtables\n- write-ahead logging\n- flushing\n- compaction\n- crash recovery\n- fault-injection tests\n- on-disk format\n- replication\n- consistency guarantees\n- concurrency\n- durability\n- Go\n- Rust\n- C++\n- LSM trees\n- B-trees\n- fsync semantics\n- page caches\n- profiling\n- benchmarking\n- distributed consensus protocols\n- Raft\n- Paxos\n- columnar formats\n- vectorised execution\n- open-source database\n\nExperience: Gridlock benchmark harness\nTech list: Rust, Redis, Make, gnuplot\nFacts you may cite:\n[gridlock-bench#1] Wrote a benchmark harness in Rust that sweeps request rates from 1,000 to 50,000 checks/s and records p50, p99 and p99.9 latency at each rate.\n[gridlock-bench#2] Showed that throughput levels off near 41,000 checks/s as the single Redis thread saturates: Redis used 38% of a core at 20,000 checks/s and 99% at 41,000.\n[gridlock-bench#3] Published the raw CSVs and plotting scripts so that every number in the README can be regenerated with one make target.\n[gridlock-bench#scope] Same project as gridlock: the benchmark side of the same repository. EVIDENCE: Redis CPU from redis-cli INFO samples taken every second during the 5-minute runs.\nMust not claim:\n- that Redis is the only bottleneck (client CPU was at 71% at the plateau)\n- results on any hardware other than the one 4-vCPU VM\n\nBullets to rewrite (return exactly 3; bullet k is the rewrite of k):\n1. Showed that throughput levels off near 41,000 checks/s as the single Redis thread saturates: Redis used 38% of a core at 20,000 checks/s and 99% at 41,000.\n2. Wrote a benchmark harness in Rust that sweeps request rates from 1,000 to 50,000 checks/s and records p50, p99 and p99.9 latency at each rate.\n3. Published the raw CSVs and plotting scripts so that every number in the README can be regenerated with one make target.",
+        "role": "user"
+      }
+    ],
+    "model": "kimi-k3.1-pro",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bullets": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "sources": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "sources"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "bullets"
+      ],
+      "type": "object"
+    },
+    "seed": 2
+  },
+  "response": {
+    "bullets": [
+      {
+        "sources": [
+          "gridlock-bench#2",
+          "gridlock-bench#scope"
+        ],
+        "text": "Profiled Redis CPU usage with redis-cli INFO samples taken every second during 5-minute runs and showed throughput leveling off near 41,000 checks/s as the single Redis thread saturated, with Redis using 38% of a core at 20,000 checks/s and 99% at 41,000 checks/s."
+      },
+      {
+        "sources": [
+          "gridlock-bench#1"
+        ],
+        "text": "Built a Rust benchmarking harness to characterize latency under load, sweeping request rates from 1,000 to 50,000 checks/s and recording p50, p99 and p99.9 latency at each rate."
+      },
+      {
+        "sources": [
+          "gridlock-bench#3"
+        ],
+        "text": "Published raw CSVs and gnuplot plotting scripts so that every README number could be regenerated with one Make target, making benchmark results reproducible and easier to scrutinize."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1191,
+    "output_tokens": 2941
+  }
+}

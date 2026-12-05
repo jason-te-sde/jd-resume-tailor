@@ -1,0 +1,101 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You read a job posting and extract its structure. Rules:\n- Copy or lightly shorten the posting's own wording; add nothing it does not say.\n- responsibilities: what the person will do, one short item each, in the posting's order.\n- requirements: what the posting says is required; nice_to_have: what it calls preferred or a plus.\n- keywords: the technologies, methods and domain terms the posting names, each as written.\n- title and company: as written in the posting; an empty string when it does not say.\n- Leave out benefits, salary, location, and equal-opportunity text.",
+        "role": "system"
+      },
+      {
+        "content": "Job posting:\n\nData Platform Engineer\nCobalt Meadow Analytics (an invented company, written for this example)\n\nWhat you will do\n- Build batch data pipelines in Python and SQL that load, test and publish analytics tables.\n- Model data with dbt and schedule it with Airflow.\n- Keep the warehouse fast and the data trustworthy: add tests, track freshness and fix failures.\n- Work with analysts to replace manual reports with automated ones.\n\nWhat we look for\n- Experience with Python, SQL and a columnar warehouse such as Snowflake or DuckDB.\n- Experience with dbt and a workflow scheduler.\n- Care about data quality and the ability to explain a pipeline to non-engineers.\n\nNice to have\n- Parquet, Docker and CI experience.",
+        "role": "user"
+      }
+    ],
+    "model": "kimi-k3.1-pro",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nice_to_have": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "responsibilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "company",
+        "responsibilities",
+        "requirements",
+        "nice_to_have",
+        "keywords"
+      ],
+      "type": "object"
+    },
+    "seed": 2
+  },
+  "response": {
+    "company": "Cobalt Meadow Analytics",
+    "keywords": [
+      "Python",
+      "SQL",
+      "dbt",
+      "Airflow",
+      "Snowflake",
+      "DuckDB",
+      "Parquet",
+      "Docker",
+      "CI",
+      "batch data pipelines",
+      "analytics tables",
+      "columnar warehouse",
+      "workflow scheduler",
+      "data quality",
+      "freshness",
+      "manual reports"
+    ],
+    "nice_to_have": [
+      "Parquet, Docker and CI experience."
+    ],
+    "requirements": [
+      "Experience with Python, SQL and a columnar warehouse such as Snowflake or DuckDB.",
+      "Experience with dbt and a workflow scheduler.",
+      "Care about data quality and the ability to explain a pipeline to non-engineers."
+    ],
+    "responsibilities": [
+      "Build batch data pipelines in Python and SQL that load, test and publish analytics tables.",
+      "Model data with dbt and schedule it with Airflow.",
+      "Keep the warehouse fast and the data trustworthy: add tests, track freshness and fix failures.",
+      "Work with analysts to replace manual reports with automated ones."
+    ],
+    "title": "Data Platform Engineer"
+  },
+  "usage": {
+    "input_tokens": 532,
+    "output_tokens": 1169
+  }
+}

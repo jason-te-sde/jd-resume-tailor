@@ -1,0 +1,70 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You tailor resume bullets to a job posting without changing what is true. You get facts about one experience, each with an id, and the bullets now on the resume. Rewrite each bullet for the posting and cite the facts it rests on.\n\nRules. A verifier checks them, and a bullet that breaks one is thrown away and replaced by the original, so do not push against them:\n1. No new numbers. Every number must come from a fact you cite; do not add, combine or compute.\n2. No new technologies, products or proper nouns that the cited facts or the tech list do not name.\n3. No absolute words (never, always, guaranteed, zero, every, all, exactly-once, 100%) unless a cited fact says so.\n4. No causes or mechanisms the facts do not state: \"by X\", \"through X\", \"so that X\" only where a fact links X to that result.\n5. Round only the unflattering way: show a number as written or rounded down, never up (3,781 may become 3.7K+, never 3.8K+).\n6. Use the posting's words only where they describe this work accurately.\nAlso: respect the \"must not claim\" list, keep each bullet to one sentence, start it with a past-tense verb, and put every fact you used in sources.\nReturn exactly as many bullets as you are asked for, in the order given.",
+        "role": "system"
+      },
+      {
+        "content": "Posting: Distributed Systems Engineer at Quillfeather Systems\nResponsibilities:\n- Implement and test consensus, replication and storage components in Rust or Go.\n- Write simulators and property tests that find failures before production does.\n- Benchmark systems under load, find the bottleneck and document the evidence.\n- Design recovery paths so that a node crash does not lose acknowledged writes.\nRequirements:\n- Strong systems programming in Rust, Go or C++.\n- Understanding of consensus protocols, write-ahead logs and crash recovery.\n- A habit of measuring: you report medians, percentiles and the conditions of each run.\nKeywords:\n- consensus\n- replication\n- storage components\n- Rust\n- Go\n- simulators\n- property tests\n- recovery paths\n- systems programming\n- C++\n- consensus protocols\n- write-ahead logs\n- crash recovery\n- medians\n- percentiles\n- Redis internals\n- embedded key-value stores\n\nExperience: Gridlock benchmark harness\nTech list: Rust, Redis, Make, gnuplot\nFacts you may cite:\n[gridlock-bench#1] Wrote a benchmark harness in Rust that sweeps request rates from 1,000 to 50,000 checks/s and records p50, p99 and p99.9 latency at each rate.\n[gridlock-bench#2] Showed that throughput levels off near 41,000 checks/s as the single Redis thread saturates: Redis used 38% of a core at 20,000 checks/s and 99% at 41,000.\n[gridlock-bench#3] Published the raw CSVs and plotting scripts so that every number in the README can be regenerated with one make target.\n[gridlock-bench#scope] Same project as gridlock: the benchmark side of the same repository. EVIDENCE: Redis CPU from redis-cli INFO samples taken every second during the 5-minute runs.\nMust not claim:\n- that Redis is the only bottleneck (client CPU was at 71% at the plateau)\n- results on any hardware other than the one 4-vCPU VM\n\nBullets to rewrite (return exactly 3; bullet k is the rewrite of k):\n1. Showed that throughput levels off near 41,000 checks/s as the single Redis thread saturates: Redis used 38% of a core at 20,000 checks/s and 99% at 41,000.\n2. Wrote a benchmark harness in Rust that sweeps request rates from 1,000 to 50,000 checks/s and records p50, p99 and p99.9 latency at each rate.\n3. Published the raw CSVs and plotting scripts so that every number in the README can be regenerated with one make target.",
+        "role": "user"
+      },
+      {
+        "content": "{\"bullets\": [{\"sources\": [\"gridlock-bench#2\", \"gridlock-bench#scope\"], \"text\": \"Benchmarked throughput under load, showing a plateau near 41,000 checks/s alongside single-thread Redis saturation and reporting Redis CPU at 38% of a core at 20,000 checks/s and 99% at 41,000 checks/s from redis-cli INFO samples taken every second during 5-minute runs.\"}, {\"sources\": [\"gridlock-bench#1\"], \"text\": \"Implemented a Rust benchmark harness for load testing that swept request rates from 1,000 to 50,000 checks/s and recorded p50 median, p99 and p99.9 latency percentiles at each rate.\"}, {\"sources\": [\"gridlock-bench#3\"], \"text\": \"Published raw CSVs and plotting scripts so that every number in the README could be regenerated with one Make target, documenting reproducible benchmark evidence.\"}]}",
+        "role": "assistant"
+      },
+      {
+        "content": "The verifier rejected these bullets:\nBullet 1 was rejected. You wrote: 'Benchmarked throughput under load, showing a plateau near 41,000 checks/s alongside single-thread Redis saturation and reporting Redis CPU at 38% of a core at 20,000 checks/s and 99% at 41,000 checks/s from redis-cli INFO samples taken every second during 5-minute runs.'\n  - fabricated_number: '5-minute' - the sources have no time quantity, so '5-minute' has no source\n\nRewrite only these 1 bullets, in the order listed, so that none of the problems remains. If a bullet cannot be improved within the rules, return the original bank wording of that bullet with the fact ids it comes from.",
+        "role": "user"
+      }
+    ],
+    "model": "kimi-k3.1-pro",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bullets": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "sources": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "sources"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "bullets"
+      ],
+      "type": "object"
+    },
+    "seed": 2
+  },
+  "response": {
+    "bullets": [
+      {
+        "sources": [
+          "gridlock-bench#2"
+        ],
+        "text": "Benchmarked throughput under load and showed that it levels off near 41,000 checks/s as the single Redis thread saturates, with Redis using 38% of a core at 20,000 checks/s and 99% at 41,000 checks/s."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1467,
+    "output_tokens": 1136
+  }
+}

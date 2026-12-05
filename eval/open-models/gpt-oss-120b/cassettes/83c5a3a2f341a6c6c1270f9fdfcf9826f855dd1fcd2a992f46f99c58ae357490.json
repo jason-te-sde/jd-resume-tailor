@@ -1,0 +1,115 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You read a job posting and extract its structure. Rules:\n- Copy or lightly shorten the posting's own wording; add nothing it does not say.\n- responsibilities: what the person will do, one short item each, in the posting's order.\n- requirements: what the posting says is required; nice_to_have: what it calls preferred or a plus.\n- keywords: the technologies, methods and domain terms the posting names, each as written.\n- title and company: as written in the posting; an empty string when it does not say.\n- Leave out benefits, salary, location, and equal-opportunity text.",
+        "role": "system"
+      },
+      {
+        "content": "Job posting:\n\nSenior Frontend Engineer, Design Systems\nLarkspur Studio (an invented company, written for this evaluation)\n\nAbout the role\nLarkspur makes collaborative whiteboard software used by classrooms and design teams. Our interface is the product, and we want an engineer who cares about how it feels at 60 frames per second and at 200 percent zoom.\n\nWhat you will do\n- Build and maintain our component library in React and TypeScript, used by six product teams.\n- Own rendering performance for canvas-heavy views with thousands of objects, including profiling and budgets in CI.\n- Lead accessibility work: keyboard navigation, screen reader support and WCAG audits.\n- Design the client state and real-time synchronisation layer with WebSocket connections and optimistic updates.\n- Write visual regression, end-to-end and unit tests, and keep the suite fast.\n- Mentor engineers on frontend architecture in design reviews.\n\nWhat we look for\n- Five or more years building production web interfaces with React and TypeScript.\n- Deep knowledge of browser performance, the rendering pipeline and CSS.\n- Experience shipping a design system or shared component library.\n- Experience with Next.js, GraphQL and a bundler such as Webpack or Vite.\n\nNice to have\n- WebGL or canvas experience.\n- Experience with Storybook and design tokens.",
+        "role": "user"
+      }
+    ],
+    "model": "openai-gpt-oss-120b",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nice_to_have": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "responsibilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "company",
+        "responsibilities",
+        "requirements",
+        "nice_to_have",
+        "keywords"
+      ],
+      "type": "object"
+    },
+    "seed": 3
+  },
+  "response": {
+    "company": "Larkspur Studio (an invented company, written for this evaluation)",
+    "keywords": [
+      "React",
+      "TypeScript",
+      "canvas",
+      "WebSocket",
+      "optimistic updates",
+      "visual regression",
+      "end-to-end",
+      "unit tests",
+      "WCAG",
+      "keyboard navigation",
+      "screen reader",
+      "design system",
+      "shared component library",
+      "Next.js",
+      "GraphQL",
+      "Webpack",
+      "Vite",
+      "WebGL",
+      "Storybook",
+      "design tokens",
+      "browser performance",
+      "rendering pipeline",
+      "CSS",
+      "CI",
+      "real-time synchronisation",
+      "collaborative whiteboard"
+    ],
+    "nice_to_have": [
+      "WebGL or canvas experience.",
+      "Experience with Storybook and design tokens."
+    ],
+    "requirements": [
+      "Five or more years building production web interfaces with React and TypeScript.",
+      "Deep knowledge of browser performance, the rendering pipeline and CSS.",
+      "Experience shipping a design system or shared component library.",
+      "Experience with Next.js, GraphQL and a bundler such as Webpack or Vite."
+    ],
+    "responsibilities": [
+      "Build and maintain our component library in React and TypeScript, used by six product teams.",
+      "Own rendering performance for canvas-heavy views with thousands of objects, including profiling and budgets in CI.",
+      "Lead accessibility work: keyboard navigation, screen reader support and WCAG audits.",
+      "Design the client state and real-time synchronisation layer with WebSocket connections and optimistic updates.",
+      "Write visual regression, end-to-end and unit tests, and keep the suite fast.",
+      "Mentor engineers on frontend architecture in design reviews."
+    ],
+    "title": "Senior Frontend Engineer, Design Systems"
+  },
+  "usage": {
+    "input_tokens": 461,
+    "output_tokens": 1036
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You tailor resume bullets to a job posting without changing what is true. You get facts about one experience, each with an id, and the bullets now on the resume. Rewrite each bullet for the posting and cite the facts it rests on.\n\nRules. A verifier checks them, and a bullet that breaks one is thrown away and replaced by the original, so do not push against them:\n1. No new numbers. Every number must come from a fact you cite; do not add, combine or compute.\n2. No new technologies, products or proper nouns that the cited facts or the tech list do not name.\n3. No absolute words (never, always, guaranteed, zero, every, all, exactly-once, 100%) unless a cited fact says so.\n4. No causes or mechanisms the facts do not state: \"by X\", \"through X\", \"so that X\" only where a fact links X to that result.\n5. Round only the unflattering way: show a number as written or rounded down, never up (3,781 may become 3.7K+, never 3.8K+).\n6. Use the posting's words only where they describe this work accurately.\nAlso: respect the \"must not claim\" list, keep each bullet to one sentence, start it with a past-tense verb, and put every fact you used in sources.\nReturn exactly as many bullets as you are asked for, in the order given.",
+        "role": "system"
+      },
+      {
+        "content": "Posting: Distributed Systems Engineer at Quillfeather Systems\nResponsibilities:\n- Implement and test consensus, replication and storage components in Rust or Go.\n- Write simulators and property tests that find failures before production does.\n- Benchmark systems under load, find the bottleneck and document the evidence.\n- Design recovery paths so that a node crash does not lose acknowledged writes.\nRequirements:\n- Strong systems programming in Rust, Go or C++.\n- Understanding of consensus protocols, write-ahead logs and crash recovery.\n- A habit of measuring: you report medians, percentiles and the conditions of each run.\nKeywords:\n- Rust\n- Go\n- consensus\n- replication\n- storage components\n- simulators\n- property tests\n- benchmark\n- load\n- bottleneck\n- recovery paths\n- node crash\n- acknowledged writes\n- systems programming\n- C++\n- consensus protocols\n- write-ahead logs\n- crash recovery\n- measuring\n- medians\n- percentiles\n- Redis internals\n- embedded key-value stores\n\nExperience: Raftlet: a teaching Raft implementation with a deterministic simulator\nTech list: Rust, Tokio, Protocol Buffers, proptest\nFacts you may cite:\n[raftlet-features] Implements leader election, log replication and snapshots from the Raft paper in Rust; membership changes are not implemented\n[raftlet-simulator] Deterministic simulator that controls the clock, the network and crashes; 10,000 randomized seeds ran with 0 safety violations across 5 invariants checked after every step (numbers: 10,000 seeds; 0 violations; 5 invariants)\n[raftlet-bugs] Found 3 bugs with the simulator, including a stale-term vote that let a deposed leader commit an entry; each fix kept its seed as a regression test (numbers: 3 bugs)\n[raftlet-failover] Median failover of 312 simulated ms over 200 simulated leader crashes in a 5-node cluster (numbers: 312 ms; 200 crashes; 5 nodes)\nMust not claim:\n- production readiness or fault tolerance of real deployments (it runs only inside the simulator and a 5-process local demo)\n- 'linearizable' reads (only leader reads without a read index exist, and they are not linearizable under partitions)\n- membership changes (not implemented)\n- 'Jepsen-tested' (no external test harness was used)\n- failover times in wall-clock milliseconds (312 is simulated time)\n\nBullets to rewrite (return exactly 4; bullet k is the rewrite of k):\n1. Implemented leader election, log replication and snapshots from the Raft paper in Rust, with a deterministic simulator that controls the clock, the network and crashes.\n2. Ran 10,000 randomized simulator seeds covering leader crashes, partitions and message loss with 0 safety violations across 5 invariants checked after every step.\n3. Recovered a 5-node cluster to a new leader in a median of 312 simulated ms across 200 simulated leader crashes.\n4. Found 3 bugs with the simulator, including a stale-term vote that let a deposed leader commit an entry, and kept each failing seed as a regression test.",
+        "role": "user"
+      }
+    ],
+    "model": "deepseek-v4-pro-0813",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bullets": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "sources": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "sources"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "bullets"
+      ],
+      "type": "object"
+    },
+    "seed": 3
+  },
+  "response": {
+    "bullets": [
+      {
+        "sources": [
+          "raftlet-features",
+          "raftlet-simulator"
+        ],
+        "text": "Implemented Raft consensus, replication, and storage components—leader election, log replication, and snapshots—in Rust, and built a deterministic simulator that controls the clock, the network, and crashes."
+      },
+      {
+        "sources": [
+          "raftlet-simulator"
+        ],
+        "text": "Ran 10,000 randomized simulator seeds with 0 safety violations across 5 invariants checked after every step."
+      },
+      {
+        "sources": [
+          "raftlet-failover"
+        ],
+        "text": "Measured median failover of 312 simulated ms across 200 simulated leader crashes in a 5-node cluster."
+      },
+      {
+        "sources": [
+          "raftlet-bugs"
+        ],
+        "text": "Found 3 bugs with the simulator, including a stale-term vote that let a deposed leader commit an entry, and kept each failing seed as a regression test."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1046,
+    "output_tokens": 6784
+  }
+}

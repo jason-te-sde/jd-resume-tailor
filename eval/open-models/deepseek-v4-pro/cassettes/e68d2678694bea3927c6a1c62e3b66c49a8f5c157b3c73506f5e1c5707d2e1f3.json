@@ -1,0 +1,122 @@
+{
+  "request": {
+    "messages": [
+      {
+        "content": "You read a job posting and extract its structure. Rules:\n- Copy or lightly shorten the posting's own wording; add nothing it does not say.\n- responsibilities: what the person will do, one short item each, in the posting's order.\n- requirements: what the posting says is required; nice_to_have: what it calls preferred or a plus.\n- keywords: the technologies, methods and domain terms the posting names, each as written.\n- title and company: as written in the posting; an empty string when it does not say.\n- Leave out benefits, salary, location, and equal-opportunity text.",
+        "role": "system"
+      },
+      {
+        "content": "Job posting:\n\nStorage Engine Engineer\nGranite Reach Data (an invented company, written for this evaluation)\n\nAbout the role\nGranite Reach builds a time-series database for industrial telemetry. The storage engine decides how fast we write, how quickly we recover and how much disk we use, and we are hiring a second engineer to work on it.\n\nWhat you will do\n- Improve the write path of our log-structured storage engine: memtables, write-ahead logging, flushing and compaction.\n- Make crash recovery fast and correct, and prove it with fault-injection tests.\n- Benchmark rigorously and explain performance changes, with profiles instead of guesses.\n- Design the on-disk format and its upgrade path.\n- Contribute to replication between nodes and the consistency guarantees we document.\n- Review code from other engineers with an eye for concurrency and durability bugs.\n\nWhat we look for\n- Experience writing systems code in Go, Rust or C++.\n- Understanding of LSM trees, B-trees, fsync semantics and page caches.\n- Experience with concurrency, profiling and benchmarking.\n- Experience with distributed consensus protocols such as Raft or Paxos.\n\nNice to have\n- Experience with columnar formats or vectorised execution.\n- Contributions to an open-source database.",
+        "role": "user"
+      }
+    ],
+    "model": "deepseek-v4-pro-0813",
+    "provider": "openai",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nice_to_have": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "responsibilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "company",
+        "responsibilities",
+        "requirements",
+        "nice_to_have",
+        "keywords"
+      ],
+      "type": "object"
+    },
+    "seed": 2
+  },
+  "response": {
+    "company": "Granite Reach Data",
+    "keywords": [
+      "time-series database",
+      "industrial telemetry",
+      "storage engine",
+      "log-structured storage engine",
+      "write path",
+      "memtables",
+      "write-ahead logging",
+      "flushing",
+      "compaction",
+      "crash recovery",
+      "fault-injection tests",
+      "benchmarking",
+      "profiling",
+      "on-disk format",
+      "upgrade path",
+      "replication",
+      "consistency guarantees",
+      "concurrency",
+      "durability",
+      "systems code",
+      "Go",
+      "Rust",
+      "C++",
+      "LSM trees",
+      "B-trees",
+      "fsync semantics",
+      "page caches",
+      "distributed consensus protocols",
+      "Raft",
+      "Paxos",
+      "columnar formats",
+      "vectorised execution",
+      "open-source database"
+    ],
+    "nice_to_have": [
+      "Experience with columnar formats or vectorised execution.",
+      "Contributions to an open-source database."
+    ],
+    "requirements": [
+      "Experience writing systems code in Go, Rust or C++.",
+      "Understanding of LSM trees, B-trees, fsync semantics and page caches.",
+      "Experience with concurrency, profiling and benchmarking.",
+      "Experience with distributed consensus protocols such as Raft or Paxos."
+    ],
+    "responsibilities": [
+      "Improve the write path of our log-structured storage engine: memtables, write-ahead logging, flushing and compaction.",
+      "Make crash recovery fast and correct, and prove it with fault-injection tests.",
+      "Benchmark rigorously and explain performance changes, with profiles instead of guesses.",
+      "Design the on-disk format and its upgrade path.",
+      "Contribute to replication between nodes and the consistency guarantees we document.",
+      "Review code from other engineers with an eye for concurrency and durability bugs."
+    ],
+    "title": "Storage Engine Engineer"
+  },
+  "usage": {
+    "input_tokens": 467,
+    "output_tokens": 4139
+  }
+}
