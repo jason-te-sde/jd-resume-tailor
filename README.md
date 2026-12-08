@@ -1,12 +1,18 @@
 # jd-resume-tailor
 
-Tailors a one-page resume to a job description from a bank of facts. Every rewritten bullet is
-checked against the facts it cites, and one that fails twice is replaced by the bank's own sentence.
+Built to cut the time a job search spends on one task: turning the same experience into a resume
+that matches each posting. Give it a job description (a file, or a Greenhouse, Lever or Ashby link)
+and a bank of facts about your own work, and it returns a one-page PDF tailored to that posting.
 
-The idea: every bullet of a tailored resume must trace back to a fact you wrote down, and a
-program, not the model's good intentions, checks each rewrite for numbers, technologies and claims
-its facts do not hold. Rewriting is where tailoring tools invent things (0.875 becomes 88%,
-at-least-once becomes exactly-once), so the checker is the point of the project.
+Saving time is only worth it if the resume stays true. Every bullet traces back to a fact you wrote
+down about your own work: what the repository holds, what was measured, and on a team project,
+which part was yours and which the team owned. A program, not the model's good intentions, checks
+each rewrite for numbers, technologies, team claims and absolutes its facts do not hold, and a
+rewrite that fails twice is replaced by your own sentence from the bank. No rewrite reaches the PDF
+unchecked.
+
+Rewriting is where tailoring tools invent things (0.875 becomes 88%, at-least-once becomes
+exactly-once), so the checker is the point of the project.
 
 ## Status
 
