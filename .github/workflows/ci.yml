@@ -160,7 +160,7 @@ jobs:
         # pooled labelling, the judge candidates and the comparison, and one replayed run each.
         run: bash scripts/check_open_models.sh
       - name: Every figure in the READMEs' measured sections is a value of the files they name
-        # The top-level README and every eval/**/README.md.
+        # The top-level README, docs/evaluation.md and every eval/**/README.md.
         run: uv run python scripts/readme_numbers.py
 
   render:

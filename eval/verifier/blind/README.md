@@ -26,7 +26,7 @@ rule was fitted to these rows. The only edit to the rows is that the figures of 
 were changed (the same substitution in the bank, the main dataset and here, in the rows' sources
 and bullets), which does not change what the verifier says about any row; that was checked row by
 row. The numbers moved for the worse on false alarms (8 of 27 faithful rows flagged, now 11); see
-the top-level README.
+[docs/evaluation.md](../../../docs/evaluation.md#a-blind-set).
 <!-- measured:end -->
 
 To reproduce them, without writing anything:

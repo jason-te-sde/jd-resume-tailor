@@ -22,6 +22,12 @@ minor versions.
   of `eval/pipeline/` is checked by the same commands.
 - The meta of a live pipeline or judge run records the endpoint (`base_url`).
 
+### Changed
+
+- The README is shorter. Usage, the verifier's rules and the measured results moved to
+  `docs/usage.md`, `docs/verifier.md` and `docs/evaluation.md`, and the figure check covers
+  `docs/evaluation.md`.
+
 ## 0.1.0 - 2026-11-23
 
 ### Added
