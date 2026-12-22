@@ -179,9 +179,10 @@ def test_a_header_may_run_over_several_lines(tmp_path: Path) -> None:
     assert check(tmp_path, readme) == []
 
 
-def test_the_readmes_checked_by_default_are_the_top_one_and_every_eval_readme() -> None:
+def test_the_files_checked_by_default_are_the_readmes_and_the_evaluation_doc() -> None:
     found = [path.relative_to(ROOT).as_posix() for path in readme_numbers.default_readmes(ROOT)]
     assert found[0] == "README.md"
+    assert "docs/evaluation.md" in found
     assert "eval/pipeline/README.md" in found
     assert "eval/verifier/README.md" in found
     assert "eval/verifier/blind/README.md" in found

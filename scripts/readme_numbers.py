@@ -23,9 +23,9 @@ twice cannot pass. A date (``2026-03``, ``2026-11-21``) must be the date, or
 the start of the date, of a date or timestamp string in the sources.
 
 Usage: ``python scripts/readme_numbers.py [--root DIR] [README ...]`` checks the given READMEs, or
-by default the top-level one and every ``eval/**/README.md``, each of which must have a measured
-section. ``--mutations`` instead changes every checked figure of those READMEs by one in its last
-digit, one at a time, and reports how many changes the check rejects.
+by default the top-level one, ``docs/evaluation.md`` and every ``eval/**/README.md``, each of which
+must have a measured section. ``--mutations`` instead changes every checked figure of those files by
+one in its last digit, one at a time, and reports how many changes the check rejects.
 
 Exit codes: 0 all numbers found, 1 some are not, 2 the check could not run.
 """
@@ -322,8 +322,12 @@ def check(readme: Path, root: Path) -> list[str]:
 
 
 def default_readmes(root: Path) -> list[Path]:
-    """The top-level README and every README under ``eval/``."""
-    return [root / "README.md", *sorted((root / "eval").glob("**/README.md"))]
+    """The top-level README, ``docs/evaluation.md`` and every README under ``eval/``."""
+    return [
+        root / "README.md",
+        root / "docs" / "evaluation.md",
+        *sorted((root / "eval").glob("**/README.md")),
+    ]
 
 
 # ---- mutations -------------------------------------------------------------------------------

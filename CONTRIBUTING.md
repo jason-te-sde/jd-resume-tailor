@@ -19,8 +19,8 @@ bash scripts/preflight.sh
 That is the repository hygiene check, `ruff check`, `ruff format --check`, `mypy` in strict mode, the
 test suite, the verifier gate (`tailor eval verifier --check`), the `--check` of every committed
 scored file of the evaluation (each is recomputed from its committed inputs, with no model), the
-replay of one evaluation run, and the check that every figure in the READMEs' measured sections is
-a value of the files they name. All of it must pass with no warnings: pytest turns warnings into
+replay of one evaluation run, and the check that every figure in the measured sections of the
+READMEs and `docs/evaluation.md` is a value of the files they name. All of it must pass with no warnings: pytest turns warnings into
 errors.
 Maintainers also set `TAILOR_FORBIDDEN` to a private list of strings that must never appear in the
 repository; contributors can leave it unset.
@@ -122,12 +122,12 @@ pdftoppm -r 100 -png -singlefile -x 0 -y 0 -W 850 -H 560 \
 
 ## Figures in the READMEs
 
-A measured section of a README names its sources in its header, for example
-`<!-- measured:begin gate eval/pipeline/results.json#scores.gate_off -->`, and every figure in it
-must be a value under those paths (`scripts/readme_numbers.py`, run by preflight and CI). To quote
-a new figure, have the scorer write it and name its file and path in the header; do not compute it
-by hand. A percentage is quoted from a `percent` value, which the scorers write exactly from the
-counts.
+A measured section of a README or of `docs/evaluation.md` names its sources in its header, for
+example `<!-- measured:begin gate eval/pipeline/results.json#scores.gate_off -->`, and every figure
+in it must be a value under those paths (`scripts/readme_numbers.py`, run by preflight and CI). To
+quote a new figure, have the scorer write it and name its file and path in the header; do not
+compute it by hand. A percentage is quoted from a `percent` value, which the scorers write exactly
+from the counts.
 
 ## The verifier and its dataset
 

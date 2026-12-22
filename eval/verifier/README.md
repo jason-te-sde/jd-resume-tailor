@@ -132,7 +132,8 @@ The dev set grew from 190 to 222 rows, 32 of them written for the new rules, and
 lost a little recall on it, partly because of `synth-binding-05`.
 <!-- measured:end -->
 
-The blind set (`blind/`) is scored the same way and reported in the top-level README: it was
+The blind set (`blind/`) is scored the same way and reported in
+[docs/evaluation.md](../../docs/evaluation.md#a-blind-set): it was
 re-scored, not re-labelled, after these changes, and it got worse on false alarms.
 
 ### Against the design's targets
@@ -152,7 +153,7 @@ Read these with the sample sizes in mind: the holdout has 5 to 18 rows per class
 The dev numbers (more rows, and the rules were fitted to them) are a more stable estimate, and
 they are lower for causal and do-not-claim. The author wrote both the rules and the rows, which
 makes every number here optimistic for text the author did not anticipate: on the blind set the
-same rules score lower (see the top-level README). The pipeline evaluation
+same rules score lower (see [docs/evaluation.md](../../docs/evaluation.md#a-blind-set)). The pipeline evaluation
 ([eval/pipeline/](../pipeline/README.md), a model rewriting the bank's bullets) is the test of that.
 
 <!-- measured:begin weak-class

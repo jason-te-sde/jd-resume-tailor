@@ -117,11 +117,11 @@ def test_the_readme_shows_the_output_the_command_really_prints(
     assert printed in blocks, f"README output blocks are stale; the command prints:\n{printed}"
 
 
-def test_the_readme_shows_the_error_the_command_really_prints(
+def test_the_usage_doc_shows_the_error_the_command_really_prints(
     capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    readme = (EXAMPLE.parents[1] / "README.md").read_text(encoding="utf-8")
-    shown = re.findall(r"```text\n(invalid fact bank.*?)```", readme, flags=re.DOTALL)
+    usage = (EXAMPLE.parents[1] / "docs" / "usage.md").read_text(encoding="utf-8")
+    shown = re.findall(r"```text\n(invalid fact bank.*?)```", usage, flags=re.DOTALL)
     assert len(shown) == 1
     project = {"id": "p", "type": "project", "title": "t", "has_code": False, "bullets": ["one"]}
     work = {"type": "work", "title": "t", "company": "c", "bullets": ["one"]}
